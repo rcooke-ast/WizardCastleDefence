@@ -3,7 +3,8 @@
     "allow": [
       "WebSearch",
       "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python3 *)",
-      "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python *)"
+      "Bash(SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy python *)",
+      "Bash(conda run *)"
     ]
   }
 }

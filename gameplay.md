@@ -4,8 +4,8 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** ninth draft, 24 December 2026, updated with RJC's answers to the Stage 2
-queries (`claude_prompts/WCD_basegame_stage2.md`). It follows question sessions in Prompts
+**Status:** tenth draft, 24 December 2026, updated with RJC's answers to the Stage 3
+queries (`claude_prompts/WCD_basegame_stage3.md`). It follows question sessions in Prompts
 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8. Items
 under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals for RJC
 to change. No queries are open. New ones go in "Queries", near the end of this file, just
@@ -106,9 +106,20 @@ and a new kind of baddie.
 - The numbers that set the game's pace go in one tuning file, `config/tuning.toml`, so RJC
   can adjust them without changing code (see "Numbers to tune").
 - Everything is spoken. Every screen has a speaker button, always in the same place, that
-  repeats the spoken words whenever the child presses it. One warm UK voice speaks for
-  every friend, and each friend's own little sound plays as it starts to speak (RJC,
-  Prompt 8).
+  repeats the spoken words whenever the child presses it. The mouse comes first: a click
+  anywhere in the top left corner counts, the button glows while the friend speaks, and
+  the S key does the same (RJC, Stage 3, Query 2).
+- One warm voice speaks for every friend (RJC, Prompt 8). It starts as Joelle (Enhanced),
+  which RJC chose, and each player can choose another voice in their settings (RJC, Stage
+  3, Query 1). Each friend's own little sound plays as the friend starts to speak after a
+  quiet moment, but not before every sentence in a row. Numbers are always said the
+  British way ("one hundred and forty-four"), whichever voice speaks.
+- Nothing is recorded by hand. A line is spoken by the Mac's voice the first time it is
+  needed and then kept, so RJC can change any line, and a child's typed name is spoken
+  straight away (RJC, Stage 3, Query 1). The lines are in `config/script.toml`.
+- Captions show the friend's words in a speech bubble beside the friend, unless a player
+  turns them off. Words already on the screen, such as a fact on a question screen, are
+  not captioned twice. With the sound off, captions always show (RJC, Stage 3, Query 2).
 - The child chooses one of ten animal friends, who guides them through the whole
   game, and designs and names their own wizard. The child can change the wizard's look,
   the friend, and the names at any time with the magic mirror (RJC, Prompts 5 and 7).
@@ -625,8 +636,8 @@ Practice for the multiplication tables check that Year 4 pupils in England take 
   same place on every screen. The speaker button repeats what was just said: the
   question, the instruction, or the friend's last words.
 - **Settings:** font (Andika or OpenDyslexic), text size, colour theme, separate volumes
-  for speech, effects, and music, reduce motion, battle speed, and school check practice on
-  or off. Every change shows and speaks its effect straight away. The magic mirror is here
+  for speech, effects, and music, the friend's voice, words on screen (captions, on to
+  start), reduce motion, battle speed, and school check practice on or off. Every change shows and speaks its effect straight away. The magic mirror is here
   too, so the child can change their wizard from any screen.
 - **Grown-ups area:** a simple screen, not an account or login. It is behind a 4-digit
   passcode that RJC sets in the tuning file. This only stops children wandering in by
@@ -722,6 +733,9 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | Answer speed helps choose questions once a fact is known with confidence (RJC, Stage 2) | Agreed |
 | No new facts while 5 or more are still being learned, and struggling tables come back (RJC, Stage 2) | Agreed |
 | A level waits until its table is known (RJC, Stage 2) | Agreed: 10 of 12 facts known, no more than 5 still being learned, and 30 battles at most |
+| The friend's voice: Joelle (Enhanced), and each player can choose another (RJC, Stage 3) | Agreed |
+| Lines made when first needed, so text changes and typed names are spoken straight away (RJC, Stage 3) | Agreed |
+| Captions on to start, with a setting to turn them off, and the speaker button mouse first (RJC, Stage 3) | Agreed |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |
 | One narrator voice for every friend, with each friend's own sound | Agreed in Prompt 8 |

@@ -29,16 +29,23 @@ class Button:
         icon: str | None,
         action: Callable[[], None],
         label: str | None = None,
-        sound: str = 'tap',
+        sound: str | None = 'tap',
+        hit_area=None,
+        glow: Callable[[], bool] | None = None,
     ):
         self.rect = pygame.FRect(rect)
         self.icon = icon
         self.label = label
         self.action = action
         self.sound = sound
+        # Where a click counts, if bigger than the button itself.
+        self.hit_area = pygame.FRect(hit_area) if hit_area else self.rect
+        # Whether the button glows now, such as the speaker button
+        # while the friend is speaking.
+        self.glow = glow
 
     def contains(self, position) -> bool:
-        return self.rect.collidepoint(position)
+        return self.hit_area.collidepoint(position)
 
     def draw(
         self,
@@ -49,6 +56,18 @@ class Button:
         hovered: bool = False,
     ) -> None:
         corner = theme.size('corner_radius') * min(1.0, self.rect.height / 160)
+        if self.glow is not None and self.glow():
+            # A soft, still glow: it never pulses, so it never pulls
+            # attention away while the child is thinking.
+            reach = theme.size('glow')
+            if focused:
+                # Outside the focus ring, so both can be seen.
+                reach += 2 * theme.size('focus_ring') + 4
+            canvas.draw_rect(
+                theme.colour('highlight'),
+                self.rect.inflate(2 * reach, 2 * reach),
+                radius=corner + reach,
+            )
         if focused:
             ring = theme.size('focus_ring')
             gap = ring + 4

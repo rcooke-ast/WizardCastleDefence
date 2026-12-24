@@ -95,6 +95,10 @@ SIZES = {
     'focus_ring': 7,  # the ring that shows which button the keyboard is on
     'corner_radius': 28,
     'sky_strip': 120,  # the plain sky above the 16:9 field and map pictures
+    'caption_friend': 150,  # the friend beside the caption's speech bubble
+    'caption_width': 1500,  # the widest the caption's words can be
+    'caption_letters': 36,  # its width, in text sizes, if narrower
+    'glow': 12,  # how far the speaker button's glow reaches past it
 }
 WASH_ALPHA = (
     190  # how strongly the pause menu covers the screen behind it (0 to 255)

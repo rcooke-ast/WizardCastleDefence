@@ -68,6 +68,14 @@ class Canvas:
             self.px(width) if width else 0,
         )
 
+    def draw_polygon(self, colour, points, width: float = 0) -> None:
+        pygame.draw.polygon(
+            self.surface,
+            colour,
+            [self.point(point) for point in points],
+            self.px(width) if width else 0,
+        )
+
     def wash(self, colour, alpha: int) -> None:
         """Lay a see-through colour over the canvas."""
         # The full-screen layer is made once and kept, because making it

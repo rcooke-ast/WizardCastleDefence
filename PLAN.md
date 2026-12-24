@@ -110,25 +110,23 @@ answered.
 Make every word speakable before the screens are built, so no screen is ever made without
 narration.
 
-- One script file holding every spoken line, kept in step with the on-screen text.
-- Names come from `config/characters.toml`. When the game starts, it makes a clip for any
-  name that has changed, so RJC can rename characters at any time, even after the game is
-  finished.
-- Generate voice clips with one Mac UK voice, which speaks for every friend (RJC,
-  Prompt 8), and check that every line has a clip. Each friend's own little sound plays
-  as it starts to speak.
+- One script file, `config/script.toml`, holding every spoken line, kept in step with the
+  on-screen text. RJC can change any line at any time.
+- Nothing recorded by hand (RJC, Stage 3, Query 1): the Mac's voice makes each line the
+  first time it is needed, and the clip is kept. So a changed line, a renamed character,
+  or a name a child types is spoken straight away.
+- One voice for every friend (RJC, Prompt 8): Joelle (Enhanced) to start, and each player
+  can choose another. Each friend's own little sound plays as it starts to speak.
 - A speaker button on every screen, always in the same place, that repeats the spoken
-  words whenever the child presses it, and captions for every spoken line.
+  words whenever the child presses it, mouse first, and captions that a player can turn
+  off (RJC, Stage 3, Query 2).
 - Check all wording with `child-copy`.
 
 **Skills:** `narration-pipeline`, `audio-cues`, `child-copy`.
 
-**RJC input:** the queries in `claude_prompts/WCD_basegame_stage3.md`: which voice, and
-how fast (Query 1), and whether captions can be turned off (Query 2). Of the UK voices on
-this Mac now, only Daniel sounds natural. RJC could download one or two Enhanced or
-Premium UK voices (System Settings, Accessibility, Spoken Content, System voice, Manage
-Voices) to compare, and this stage checks that the narration tool can use them. Recorded
-human voices could replace it later.
+**RJC input:** the two queries in `claude_prompts/WCD_basegame_stage3.md`, both
+answered: the voice (Joelle (Enhanced), with a choice for each player), and captions (on
+to start, with a setting). Recorded human voices could replace the voice later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
@@ -255,8 +253,9 @@ baddies after the try-out in Stage 7.
 
 ## Stage 10 — Settings, grown-ups, and school check practice
 
-- The settings screen: font, text size, colour themes, volumes, reduce motion, and battle
-  speed.
+- The settings screen: font, text size, colour themes, volumes, the friend's voice (each
+  one speaking a sample as it is chosen), words on screen, reduce motion, and battle speed
+  (RJC, Stage 3).
 - The grown-ups area, behind the passcode in the tuning file: spell books, school check
   practice results, managing players, resetting progress, and opening division early. It
   also shows the private heatmap of how strong each fact is now, with the average time of

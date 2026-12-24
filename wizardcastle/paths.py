@@ -15,10 +15,13 @@ AUDIO_DIR = ASSETS_DIR / 'audio'
 CONFIG_DIR = PROJECT_ROOT / 'config'
 TUNING_FILE = CONFIG_DIR / 'tuning.toml'
 CHARACTERS_FILE = CONFIG_DIR / 'characters.toml'
+SCRIPT_FILE = CONFIG_DIR / 'script.toml'
 
 # Setting this environment variable moves the save folder, for tests and
 # the screen-check tool, so they never touch a child's real progress.
 SAVE_DIR_VARIABLE = 'WIZARDCASTLE_SAVE_DIR'
+# The same for the voice clips the game makes (Stage 3).
+VOICE_DIR_VARIABLE = 'WIZARDCASTLE_VOICE_DIR'
 
 
 def save_dir() -> Path:
@@ -32,3 +35,15 @@ def save_dir() -> Path:
     if override:
         return Path(override)
     return Path.home() / '.WizardCastleDefence'
+
+
+def voice_dir() -> Path:
+    """The folder for the voice clips the game makes (Stage 3).
+
+    It is ``assets/audio/voice/``, which git ignores, because every clip
+    can be made again.
+    """
+    override = os.environ.get(VOICE_DIR_VARIABLE)
+    if override:
+        return Path(override)
+    return AUDIO_DIR / 'voice'

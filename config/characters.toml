@@ -21,6 +21,9 @@
 #   names.
 # - Short names with regular spelling are easiest to read. Avoid names that
 #   start with b, d, p, or q, which are easy to mix up.
+# - If the voice says a wizard's name or a friend's kind wrongly, add a
+#   "sounds_like" line with a spelling the voice says rightly, such as
+#   sounds_like = "Roe-an". The name still shows as written (Stage 3).
 # - Keep the text plain: letters, numbers, spaces, and simple punctuation.
 # - The order of the levels is not set here. It is in gameplay.md for now, and
 #   will move to the tuning file (config/tuning.toml) in Stage 1.

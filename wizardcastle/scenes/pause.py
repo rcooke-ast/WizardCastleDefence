@@ -1,9 +1,12 @@
 """The pause menu: "keep going" or "stop here", over a softened screen.
 
 It opens from every screen, with the pause button or the Escape key, and
-nothing moves underneath while it is open. "Stop here" saves and closes
-the game (gameplay.md, "The core loop"); the friend's goodbye comes in
-Stage 3. Both choices are equally welcome.
+nothing moves underneath while it is open. The friend stops speaking and
+asks "Keep going, or stop here?", and the menu has its own speaker
+button. "Keep going" does not replay what the friend was saying, but the
+speaker button still repeats it. "Stop here" saves, and closes the game
+after the friend says goodbye (gameplay.md, "The core loop"). Both
+choices are equally welcome. The words come from config/script.toml.
 """
 
 import pygame
@@ -21,9 +24,18 @@ class PauseMenu(Scene):
     def __init__(self, app):
         super().__init__(app)
         theme = app.theme
+        words = app.script.line
         choices = (
-            ('Keep going', 'icons/icon_keep_going', self.keep_going),
-            ('Stop here', 'icons/icon_stop_here', self.stop_here),
+            (
+                words('pause.keep_going').words,
+                'icons/icon_keep_going',
+                self.keep_going,
+            ),
+            (
+                words('pause.stop_here').words,
+                'icons/icon_stop_here',
+                self.stop_here,
+            ),
         )
         # The buttons grow to fit their words, at every text size.
         widest = max(
@@ -36,6 +48,8 @@ class PauseMenu(Scene):
         gap = theme.spacing('xl')
         top = CANVAS_HEIGHT / 2 - height / 2 + theme.spacing('l')
         left = CANVAS_WIDTH / 2 - width - gap / 2
+        # The speaker button comes last, so "Keep going" has the focus
+        # and the menu's two choices come first with the Tab key.
         self.buttons = ButtonGroup(
             [
                 Button(
@@ -45,11 +59,28 @@ class PauseMenu(Scene):
                     label=label,
                 )
                 for number, (label, icon, action) in enumerate(choices)
-            ],
+            ]
+            + [self.speaker_button()],
             audio=app.audio,
             focus=0,
         )
+        self.heading = words('pause.heading').words
         self._backdrop = None
+        self._said_before = None
+
+    def enter(self) -> None:
+        narrator = self.app.narrator
+        self._said_before = narrator.last
+        narrator.stop()
+        narrator.say_line('pause.menu')
+
+    def exit(self) -> None:
+        # Back on the screen below, the speaker button repeats what the
+        # friend said there.
+        narrator = self.app.narrator
+        if not self.app.closing:
+            narrator.stop()
+            narrator.last = self._said_before
 
     def keep_going(self) -> None:
         self.app.scenes.pop()
@@ -78,7 +109,7 @@ class PauseMenu(Scene):
         else:
             canvas.surface.blit(self._backdrop, (0, 0))
         first = self.buttons.buttons[0].rect
-        last = self.buttons.buttons[-1].rect
+        last = self.buttons.buttons[1].rect
         padding = theme.spacing('l')
         heading_height = theme.text_px('heading') * theme_tokens.LINE_SPACING
         panel = pygame.FRect(
@@ -99,7 +130,7 @@ class PauseMenu(Scene):
         text.draw_text(
             canvas,
             theme,
-            'Paused',
+            self.heading,
             (panel.centerx, panel.y + padding * 0.6),
             role='heading',
             bold=True,

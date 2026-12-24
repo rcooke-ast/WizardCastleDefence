@@ -28,6 +28,10 @@ class Settings:
     reduce_motion: bool = False
     battle_speed: str = 'normal'
     school_check_practice: bool = False  # off by default (gameplay.md)
+    # The friend's voice; empty means the default in config/tuning.toml
+    # (Stage 3, Query 1).
+    voice: str = ''
+    captions: bool = True  # "words on screen" (Stage 3, Query 2)
 
     def theme(self) -> theme.Theme:
         return theme.Theme(
@@ -71,6 +75,14 @@ def _allowed(name: str, value) -> bool:
     }
     if name in choices:
         return isinstance(value, str) and value in choices[name]
+    if name == 'voice':
+        # Any voice name is kept: whether the voice is on this Mac is
+        # checked when the game starts (wizardcastle/speech/voice.py).
+        return (
+            isinstance(value, str)
+            and len(value) <= 100
+            and not any(ord(character) < 32 for character in value)
+        )
     if name.endswith('_volume'):
         return (
             isinstance(value, int)

@@ -69,9 +69,13 @@ def test_every_button_works_with_a_click(pygame_ready):
     app = make_app()
     played = []
     app.audio.play_effect = played.append
+    repeated = []
+    app.narrator.repeat = lambda: repeated.append(1)
     click(app, layout.SPEAKER_BUTTON.center)
+    # The speaker button makes no tap: the friend's voice answers.
+    assert repeated == [1]
     click(app, layout.SETTINGS_BUTTON.center)
-    assert played == ['tap', 'tap']
+    assert played == ['tap']
     click(app, layout.PAUSE_BUTTON.center)
     assert isinstance(app.scenes.top, PauseMenu)
 

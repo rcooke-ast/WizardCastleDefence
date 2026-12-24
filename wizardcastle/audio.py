@@ -98,10 +98,29 @@ class Audio:
         )
         channel.play(sound)
 
+    @property
+    def speech_on(self) -> bool:
+        """Whether spoken words can be heard."""
+        return self.enabled and self._volumes['speech'] > 0
+
+    def load_clip(self, path: Path) -> pygame.mixer.Sound | None:
+        """A voice clip from a file, or None if it can't be played."""
+        if not self.enabled:
+            return None
+        try:
+            return pygame.mixer.Sound(path)
+        except (pygame.error, FileNotFoundError) as error:
+            log.warning('The clip %s could not be loaded: %s', path, error)
+            return None
+
     def play_speech(self, sound: pygame.mixer.Sound) -> None:
         """Play a spoken clip, stopping any clip already playing."""
-        if self.enabled and sound is not None and self._volumes['speech'] > 0:
+        if self.speech_on and sound is not None:
             self.speech_channel.play(sound)
+
+    def stop_speech(self) -> None:
+        if self.enabled:
+            self.speech_channel.stop()
 
     def stop(self) -> None:
         if self.enabled:

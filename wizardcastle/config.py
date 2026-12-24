@@ -81,6 +81,10 @@ class Tuning:
     review_round_gaps: tuple[int, ...]
     review_day_gaps: tuple[int, ...]
     school_check_paces_seconds: tuple[int, ...]
+    voice_default: str
+    voice_choices: tuple[str, ...]
+    voice_fall_back: str
+    voice_words_per_minute: int
 
 
 # Each whole-number value: the field, its section and key in the file,
@@ -160,12 +164,18 @@ _WHOLE_NUMBERS = (
     ('speed_target_seconds', 'answer_speed', 'target_seconds', 1, 60),
     ('speed_from_strength', 'answer_speed', 'use_from_strength', 1, 5),
     ('speed_last_answers', 'answer_speed', 'last_answers', 1, 50),
+    ('voice_words_per_minute', 'voice', 'words_per_minute', 80, 300),
 )
 _LISTS = (
     ('level_order', 'levels', 'order'),
     ('school_check_paces_seconds', 'school_check', 'timed_paces_seconds'),
     ('review_round_gaps', 'review', 'round_gaps'),
     ('review_day_gaps', 'review', 'day_gaps'),
+)
+# Each voice name: the field, and its key in the [voice] section.
+_VOICE_NAMES = (
+    ('voice_default', 'default'),
+    ('voice_fall_back', 'fall_back'),
 )
 # A fact's strength runs from 1 to this, and each review list has one
 # gap for each strength.
@@ -181,6 +191,7 @@ def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
         expected.setdefault(section, set()).add(key)
     for field, section, key in _LISTS:
         expected.setdefault(section, set()).add(key)
+    expected['voice'] |= {key for _, key in _VOICE_NAMES} | {'choices'}
     _check_known(data, expected, name)
 
     values = {}
@@ -224,9 +235,49 @@ def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
     ):
         values[field] = _review_gaps(data, key, lowest, name)
 
+    values.update(_voices(data, name))
+
     tuning = Tuning(**values)
     _check_together(tuning, name)
     return tuning
+
+
+def _voices(data: dict, name: str) -> dict:
+    """Read the voice names in the [voice] section."""
+    values = {}
+    for field, key in _VOICE_NAMES:
+        value = _get(data, 'voice', key, name)
+        if not _is_voice_name(value):
+            raise ConfigError(
+                f'{name}, [voice] {key}: this must be the name of a voice '
+                f'in quotes, such as "Daniel", but it is {value!r}.'
+            )
+        values[field] = value
+    choices = _get(data, 'voice', 'choices', name)
+    if (
+        not isinstance(choices, list)
+        or not choices
+        or not all(_is_voice_name(choice) for choice in choices)
+    ):
+        raise ConfigError(
+            f'{name}, [voice] choices: this must be a list of voice names '
+            f'in quotes, such as ["Daniel"], but it is {choices!r}.'
+        )
+    if values['voice_default'] not in choices:
+        raise ConfigError(
+            f'{name}, [voice] default: "{values["voice_default"]}" must '
+            f'also be one of the choices.'
+        )
+    values['voice_choices'] = tuple(choices)
+    return values
+
+
+def _is_voice_name(value) -> bool:
+    return (
+        isinstance(value, str)
+        and bool(value.strip())
+        and not any(ord(character) < 32 for character in value)
+    )
 
 
 def _review_gaps(data: dict, key: str, lowest: int, name: str) -> tuple:
@@ -315,6 +366,8 @@ class Wizard:
     name: str
     picture: str
     spell: str
+    # How to say the name, if the voice says it wrongly (Stage 3).
+    sounds_like: str = ''
 
 
 @dataclass(frozen=True)
@@ -336,6 +389,7 @@ class Friend:
     status: str
     look: str = ''
     sound: str = ''
+    sounds_like: str = ''  # how to say "kind", if the voice says it wrongly
 
 
 @dataclass(frozen=True)
@@ -370,7 +424,11 @@ _REQUIRED = {
     ),
     'friend': ('kind', 'picture', 'status'),
 }
-_OPTIONAL = {'wizard': (), 'baddie': ('look',), 'friend': ('look', 'sound')}
+_OPTIONAL = {
+    'wizard': ('sounds_like',),
+    'baddie': ('look',),
+    'friend': ('look', 'sound', 'sounds_like'),
+}
 _PICTURES = {
     'wizard': ('picture',),
     'baddie': ('picture', 'turns_into_picture'),

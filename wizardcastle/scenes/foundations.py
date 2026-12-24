@@ -2,9 +2,10 @@
 
 It shows the field with its extra strip of sky, the castle, a line of
 text in the theme font, the strip of four steps, and the speaker, pause,
-and settings buttons in the places they keep on every screen. The
-speaker button is silent until Stage 3, and the settings screen comes in
-Stage 10, so for now those two buttons only make a soft tap.
+and settings buttons in the places they keep on every screen. The friend
+says the line of text when the screen opens, and the speaker button says
+it again (Stage 3). The settings screen comes in Stage 10, so for now
+the settings button only makes a soft tap.
 """
 
 import pygame
@@ -15,7 +16,7 @@ from wizardcastle.scenes.base import Scene
 from wizardcastle.ui import layout
 from wizardcastle.ui.button import Button, ButtonGroup
 
-MESSAGE = 'The castle is ready. The rest of the game is on its way!'
+MESSAGE_LINE = 'test_screen.message'
 CASTLE_WIDTH = 500
 CASTLE_CENTRE_X = 1650
 CASTLE_BOTTOM = 880
@@ -29,9 +30,7 @@ class FoundationsScreen(Scene):
         super().__init__(app)
         self.buttons = ButtonGroup(
             [
-                Button(
-                    layout.SPEAKER_BUTTON, 'icons/icon_speaker', self.speak
-                ),
+                self.speaker_button(),
                 Button(layout.PAUSE_BUTTON, 'icons/icon_pause', app.pause),
                 Button(
                     layout.SETTINGS_BUTTON,
@@ -42,8 +41,13 @@ class FoundationsScreen(Scene):
             audio=app.audio,
         )
 
-    def speak(self) -> None:
-        """Repeat the spoken words (voices come in Stage 3)."""
+    @property
+    def message(self) -> str:
+        return self.app.script.line(MESSAGE_LINE).words
+
+    def enter(self) -> None:
+        # The words are already on the screen, so there is no caption.
+        self.app.narrator.say_line(MESSAGE_LINE, show_caption=False)
 
     def open_settings(self) -> None:
         """The settings screen comes in Stage 10."""
@@ -77,7 +81,8 @@ class FoundationsScreen(Scene):
         theme = self.theme
         padding = theme.spacing('l')
         width = 760
-        _, height = text.measure_text(canvas, theme, MESSAGE, max_width=width)
+        message = self.message
+        _, height = text.measure_text(canvas, theme, message, max_width=width)
         panel = pygame.FRect(
             140, 420, width + 2 * padding, height + 2 * padding
         )
@@ -93,7 +98,7 @@ class FoundationsScreen(Scene):
         text.draw_text(
             canvas,
             theme,
-            MESSAGE,
+            message,
             (panel.x + padding, panel.y + padding),
             max_width=width,
         )

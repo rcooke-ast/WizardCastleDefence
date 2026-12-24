@@ -1,0 +1,328 @@
+# Wizard Castle Defence: every line the friend says.
+#
+# RJC edits this file. The friend says each line, and its words show on screen
+# as a caption, unless a player turns captions off. A change here is spoken the
+# next time the line is needed: the game makes the new voice clip by itself
+# (Stage 3, Query 1). The full gameplay is in gameplay.md.
+#
+# How to edit:
+# - Each line has a name in square brackets, such as [shield.start], with its
+#   words below it. Please do not change the names in square brackets: the game
+#   uses them to find each line. The words can be changed at any time.
+# - If the voice should say something different from the words shown, add a
+#   "spoken" line below the words. The words still show as written.
+# - Gaps in curly brackets are filled in when the line is spoken:
+#     {my_wizard}     the name the child gives their wizard
+#     {my_friend}     the friend's name
+#     {friend_kind}   what kind of animal the friend is, such as "Cat"
+#     {wizard}, {baddie}, {baddies}, {turns_into}
+#                     a level's wizard and baddies, and what a spell turns
+#                     the baddie into
+#     {old_wizard}, {old_baddies}
+#                     an earlier table's wizard and baddies, when they come
+#                     back in a mixed battle
+#     {fact}, {turned}
+#                     a fact, and the same fact the other way round
+# - Facts and numbers are not in this file. The game says them the same way
+#   every time: "six times seven", "six times seven is forty-two", and "one
+#   hundred and forty-four".
+# - Keep lines short and kind (the child-copy skill): one idea in each sentence,
+#   everyday words, and never "wrong", "hurry", or "quick".
+
+# ------------------------------------------------------- Stage 1 screens ---
+
+[test_screen.message]
+words = "The castle is ready. The rest of the game is on its way!"
+
+[pause.heading]
+words = "Paused"
+
+[pause.menu]
+words = "The game is paused. Keep going, or stop here?"
+
+[pause.keep_going]
+words = "Keep going"
+
+[pause.stop_here]
+words = "Stop here"
+
+[pause.goodbye]
+words = "Well done today! See you next time."
+
+# ---------------------------------------------------- First time playing ---
+
+[title.welcome]
+words = "Welcome to Wizard Castle Defence! Press Play to start."
+
+[title.play]
+words = "Play"
+
+[players.who]
+words = "Who is playing? Choose your wizard."
+
+[players.new]
+words = "New player"
+
+[players.name]
+words = "{my_wizard}"
+
+[friends.choose]
+words = "Choose a friend to help you."
+
+[friends.name]
+words = "{friend_kind}"
+
+[friends.hello]
+words = "Hello, {my_wizard}! I'm {my_friend}. I'll help you all the way."
+
+[design.start]
+words = "Let's make your wizard!"
+
+[design.skin]
+words = "Choose a skin colour."
+
+[design.hair]
+words = "Choose some hair, or a head covering."
+
+[design.hair_colour]
+words = "Choose a hair colour."
+
+[design.height]
+words = "Choose how tall your wizard is."
+
+[design.build]
+words = "Choose your wizard's shape."
+
+[design.robe]
+words = "Choose a robe colour."
+
+[design.hat]
+words = "Choose a hat."
+
+[design.extras]
+words = "Would you like anything else? You can choose more than one."
+
+[design.thats_me]
+words = "That's me!"
+
+[names.wizard]
+words = "What is your wizard's name? Choose one, or type one."
+
+[names.friend]
+words = "What would you like to call me? Choose a name, or type one."
+
+[names.lovely]
+words = "{my_wizard}! What a lovely name."
+
+[story.castle]
+words = "This is the wizards' castle."
+
+[story.baddies]
+words = "Silly baddies keep coming to bother it!"
+
+[story.help]
+words = "The wizards need your help. Let's keep the castle safe!"
+
+[tutorial.shield]
+words = "First, we charge the shield. It keeps the castle safe."
+
+[tutorial.wand]
+words = "Next, we charge the wands, so the wizards can cast spells."
+
+[tutorial.place]
+words = "Now choose where {wizard} stands."
+
+[tutorial.battle]
+words = "Now let's watch the battle!"
+
+# ----------------------------------------------------------- Coming back ---
+
+[back.welcome]
+words = "Welcome back, {my_wizard}!"
+
+[back.continue]
+words = "Continue"
+
+[map.here]
+words = "Here is the castle map. The glowing tower is next."
+
+[map.tower]
+words = "This is {wizard}."
+
+[map.spell_book]
+words = "Your spell book"
+
+[map.mirror]
+words = "The magic mirror"
+
+[mirror.open]
+words = "Change anything you like, then press That's me!"
+
+[mirror.new_friend]
+words = "Hello, {my_wizard}! I'm {my_friend}, your new friend."
+
+[book.open]
+words = "This is your spell book. Each fact lights up when you know it."
+
+# ---------------------------------------------------- Charging the shield ---
+
+[shield.start]
+words = "Let's charge the shield!"
+
+# After the fact and its answer: "One times one is one. Now you try!"
+[shield.now_you_try]
+words = "Now you try!"
+
+[shield.by_yourself]
+words = "Now try it by yourself!"
+
+# After a slip in the last step, when the answer comes back to copy.
+[shield.look_again]
+words = "Here it is again. Copy it once more."
+
+# RJC's words (gameplay.md, "Charging the shield").
+[shield.done]
+words = "You now have a protective shield! Now let's charge your wands!"
+
+# ----------------------------------------------------- Charging the wands ---
+
+[wand.start]
+words = "Let's charge your wands!"
+
+[wand.swapped]
+words = "Those are the right numbers! Look at the order."
+
+[wand.full]
+words = "Your wand is full! Choose an upgrade."
+
+# Cheers after an answer. "Good try" follows an answer found with Help.
+[cheer.well_done]
+words = "Well done!"
+
+[cheer.thats_right]
+words = "That's right!"
+
+[cheer.brilliant]
+words = "Brilliant!"
+
+[cheer.you_got_it]
+words = "You got it!"
+
+[cheer.good_try]
+words = "Good try! You got there."
+
+[help.picture]
+words = "Here is a picture to help."
+
+[help.choices]
+words = "Which one is right?"
+
+[help.type_it]
+words = "Now you type it in."
+
+# RJC's words (Stage 2, Query 1), for a fact seen before the other way round.
+[help.turn_around]
+words = "{fact} is the same as {turned}! And you've seen that one before! Can you remember it?"
+
+[upgrade.stronger]
+words = "Stronger: each spell pops more bubbles."
+
+[upgrade.further]
+words = "Further: spells reach further."
+
+[upgrade.more_often]
+words = "More often: spells come more often."
+
+# If the child waits a while (gameplay.md, "Choosing an upgrade").
+[upgrade.explain]
+words = "You can choose Stronger, Further, or More often. Any one is a good choice."
+
+[upgrade.suggest_stronger]
+words = "How about Stronger?"
+
+[upgrade.suggest_further]
+words = "How about Further?"
+
+[upgrade.suggest_more_often]
+words = "How about More often?"
+
+# ------------------------------------------------- Placing, and the battle ---
+
+[place.choose]
+words = "Where should {wizard} stand? Choose a stone."
+
+[place.mixed]
+words = "{old_wizard} has come back to help! Choose a stone for each wizard."
+
+[place.try_here]
+words = "Try here!"
+
+[place.for_me]
+words = "Place for me"
+
+[place.ready]
+words = "Ready"
+
+[battle.charge_shield]
+words = "We need to charge the shield!"
+
+[battle.mixed]
+words = "The {baddies} have invited some {old_baddies}! {old_wizard} has come back to help with the {old_baddies}!"
+
+# When an earlier table needs more practice (RJC, Stage 2, Query 4).
+[battle.coming_back]
+words = "Oh no, the {old_baddies} are coming back! Let's help {old_wizard} protect the castle!"
+
+[battle.turned]
+words = "Hah! The {baddie} turned into {turns_into}!"
+
+[battle.beaten]
+words = "Hooray! Every baddie has gone!"
+
+[battle.after]
+words = "Well done! Keep going, or stop here?"
+
+[level.celebrate]
+words = "You did it! The castle is safe!"
+
+[level.new_wizard]
+words = "Look! {wizard} has come to help you."
+
+[level.next_baddies]
+words = "Next time, {baddies} are coming!"
+
+# ------------------------------------------------- School check practice ---
+
+[school.start]
+words = "Let's practise for the school check."
+
+[school.pace]
+words = "Choose how long the candle lasts. You can choose no candle."
+
+[school.finished]
+words = "Well done for finishing!"
+
+# -------------------------------------------------------------- Settings ---
+
+[settings.open]
+words = "Settings. Change anything you like."
+
+[settings.voice]
+words = "Hello! This is how I sound."
+
+[settings.captions_on]
+words = "Words on screen are on."
+
+[settings.captions_off]
+words = "Words on screen are off."
+
+# ---------------------------------------------------------------- Buttons ---
+
+[common.pick_for_me]
+words = "Pick for me"
+
+[common.back]
+words = "Back"
+
+[common.skip]
+words = "Skip"

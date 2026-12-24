@@ -7,6 +7,8 @@
 #
 # Values still to come are added in the stage that needs them: how much each bump
 # shrinks the shield (Stage 5), and the grown-ups passcode (Stage 10).
+#
+# The [voice] section, at the end, chooses the friend's voice.
 
 [levels]
 # The order the times tables are learned in, following English schools.
@@ -110,3 +112,16 @@ day_gaps = [0, 0, 1, 3, 7]
 # The timed paces for school check practice, in seconds per question. "No timer" is
 # always offered first, before these.
 timed_paces_seconds = [12, 9, 6]
+
+[voice]
+# The voice the friend speaks with (RJC, Stage 3, Query 1). More voices can be
+# added to this Mac in System Settings, Accessibility, Spoken Content, System
+# voice, Manage Voices. Write the name exactly as it shows there.
+default = "Joelle (Enhanced)"
+# The voices a player can choose from in their settings.
+choices = ["Joelle (Enhanced)", "Daniel"]
+# The voice to use if a player's voice isn't on this Mac.
+fall_back = "Daniel"
+# How fast the friend speaks, in words a minute. The Mac's usual speed is
+# about 175 to 200.
+words_per_minute = 160

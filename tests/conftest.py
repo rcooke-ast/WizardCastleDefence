@@ -47,3 +47,16 @@ def pygame_started():
 def pygame_ready(pygame_started):
     """pygame is running, with a hidden window."""
     return pygame_started
+
+
+@pytest.fixture(autouse=True)
+def pretend_voice(tmp_path, monkeypatch):
+    """Every test pretends to have the voices, and makes silent clips
+    straight away in its own folder, so no test uses the Mac's voice
+    (Stage 3)."""
+    from wizardcastle.speech import voice
+
+    monkeypatch.setenv(voice.PRETEND_VARIABLE, '1')
+    folder = tmp_path / 'voice'
+    monkeypatch.setenv(paths.VOICE_DIR_VARIABLE, str(folder))
+    return folder

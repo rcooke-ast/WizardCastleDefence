@@ -3,6 +3,8 @@
 The loop moves the game on in fixed steps of 1/60 of a second, whatever
 the frame rate, so a slow frame never changes how the game plays. Pause
 opens from every screen, and every way of leaving the game saves first.
+The friend speaks through the narrator, and its captions are drawn over
+every screen (Stage 3).
 """
 
 import logging
@@ -16,6 +18,9 @@ from wizardcastle.display import Display
 from wizardcastle.saves import Profile, SaveStore
 from wizardcastle.scenes.manager import SceneManager
 from wizardcastle.scenes.pause import PauseMenu
+from wizardcastle.speech import names, script as scripts, voice as voices
+from wizardcastle.speech.narrator import Narrator
+from wizardcastle.ui import caption
 
 log = logging.getLogger(__name__)
 
@@ -29,6 +34,9 @@ MOUSE_EVENTS = (
     pygame.MOUSEBUTTONDOWN,
     pygame.MOUSEBUTTONUP,
 )
+# After "Stop here", the game closes once the friend has said goodbye,
+# or after this many seconds at most.
+LONGEST_GOODBYE = 8.0
 
 
 class App:
@@ -46,6 +54,7 @@ class App:
         assets: Assets,
         profile: Profile | None = None,
         audio: Audio | None = None,
+        script: scripts.Script | None = None,
     ):
         self.display = display
         self.tuning = tuning
@@ -57,8 +66,12 @@ class App:
         self.settings = self.profile.settings
         self.theme = self.settings.theme()
         self.audio = audio or Audio(self.settings)
+        self.script = script or scripts.load_script()
+        self.narrator = self._make_narrator()
         self.scenes = SceneManager()
         self.running = False
+        self.closing = False
+        self._closing_time = 0.0
         self.game_time = 0.0
 
     @classmethod
@@ -75,18 +88,75 @@ class App:
         """
         tuning = config.load_tuning()
         characters = config.load_characters()
+        script = scripts.load_script()
         pygame.init()
         display = display or Display.open(windowed=windowed, hidden=hidden)
-        app = cls(display, tuning, characters, SaveStore(), Assets())
+        app = cls(
+            display, tuning, characters, SaveStore(), Assets(), script=script
+        )
         from wizardcastle.scenes.foundations import FoundationsScreen
 
         app.scenes.switch(FoundationsScreen(app))
+        # Make any missing clips in the background, so the friend rarely
+        # keeps a child waiting.
+        app.narrator.warm_up(app.everything_to_say())
         return app
+
+    # --- The friend's voice
+    # ---------------------------------------------
+
+    @property
+    def friend(self) -> config.Friend:
+        """The child's friend. Until the child chooses one (Stage 8),
+        the first friend in config/characters.toml."""
+        return self.characters.approved_friends()[0]
+
+    def friend_picture(self) -> str:
+        return self.assets.character_picture('friend', self.friend.picture)
+
+    def _make_narrator(self) -> Narrator:
+        friend = self.friend
+        return Narrator(
+            self.script,
+            voices.ClipMaker(),
+            self.audio,
+            self._choose_voice(),
+            self.tuning.voice_words_per_minute,
+            captions=self.settings.captions,
+            friend_sound='friend_' + friend.kind.replace(' ', '_'),
+            gaps=names.player_gaps(friend),
+        )
+
+    def _choose_voice(self) -> str | None:
+        return voices.choose_voice(
+            self.settings.voice,
+            self.tuning.voice_default,
+            self.tuning.voice_fall_back,
+            voices.installed_voices(),
+        )
+
+    def everything_to_say(self) -> list[scripts.Speech]:
+        """Every line, fact, and number, in the order to make their
+        clips: the plain lines first, then the facts, then the lines
+        filled in for every level and fact."""
+        script = self.script
+        player = self.narrator.gaps
+        plain = [
+            i for i in script.lines if script.line(i).gaps() <= player.keys()
+        ]
+        others = [i for i in script.lines if i not in plain]
+        return (
+            names.every_line(script, self.characters, player, plain)
+            + scripts.every_fact_speech()
+            + names.every_line(script, self.characters, player, others)
+        )
 
     def apply_settings(self) -> None:
         """Use the current settings everywhere straight away."""
         self.theme = self.settings.theme()
         self.audio.set_volumes(self.settings)
+        self.narrator.voice = self._choose_voice()
+        self.narrator.captions = self.settings.captions
 
     # --- The loop -----------------------------------------------------
 
@@ -112,8 +182,16 @@ class App:
             waiting += min(elapsed, LONGEST_CATCH_UP)
             while waiting >= STEP and self.running:
                 self.scenes.update(STEP)
+                self.narrator.update(STEP)
                 self.game_time += STEP
                 waiting -= STEP
+                if self.closing:
+                    self._closing_time += STEP
+                    if (
+                        not self.narrator.busy
+                        or self._closing_time >= LONGEST_GOODBYE
+                    ):
+                        self.running = False
             if self.running:
                 self.draw()
             frames += 1
@@ -123,9 +201,12 @@ class App:
     def handle_event(self, event) -> None:
         if event.type in (pygame.QUIT, pygame.WINDOWCLOSE):
             # Closing the game any other way, such as with Cmd+Q, saves
-            # first too.
-            self.stop_here()
+            # first too, and closes straight away.
+            self.save()
+            self.running = False
             return
+        if self.closing:
+            return  # the friend is saying goodbye
         if event.type in MOUSE_EVENTS:
             event = pygame.event.Event(
                 event.type,
@@ -135,11 +216,25 @@ class App:
             if not isinstance(self.scenes.top, PauseMenu):
                 self.pause()
                 return
+        top = self.scenes.top
+        if (
+            event.type == pygame.KEYDOWN
+            and event.key == pygame.K_s
+            and not (top is not None and top.uses_letter_keys)
+        ):
+            self.narrator.repeat()  # the same as the speaker button
+            return
         self.scenes.handle_event(event)
 
     def draw(self) -> None:
         self.display.fill_gaps(self.theme.colour('background'))
-        self.scenes.draw(self.display.canvas)
+        canvas = self.display.canvas
+        self.scenes.draw(canvas)
+        words = self.narrator.caption
+        if words:
+            caption.draw_caption(
+                canvas, self.theme, self.assets, words, self.friend_picture()
+            )
         self.display.flip()
 
     # --- Pause, save, stop --------------------------------------------
@@ -159,11 +254,19 @@ class App:
         self.store.save_last_profile(self.profile.id)
 
     def stop_here(self) -> None:
-        """Save, and close the game. (A goodbye comes in Stage 3.)"""
+        """Save, and close the game after the friend says goodbye."""
         self.save()
-        self.running = False
+        if self.closing:
+            return
+        self.narrator.say_line('pause.goodbye')
+        if self.narrator.busy:
+            self.closing = True
+            self._closing_time = 0.0
+        else:
+            self.running = False
 
     def close(self) -> None:
+        self.narrator.close()
         self.audio.stop()
         self.display.close()
         text.FONTS.clear()

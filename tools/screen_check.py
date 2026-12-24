@@ -30,6 +30,12 @@ os.environ.setdefault('PYGAME_HIDE_SUPPORT_PROMPT', '1')
 os.environ['WIZARDCASTLE_SAVE_DIR'] = tempfile.mkdtemp(
     prefix='wizardcastle-screens-'
 )
+# The friend speaks with a pretend voice here, making silent clips in a
+# throwaway folder, so the pictures never wait for the Mac's voice.
+os.environ['WIZARDCASTLE_PRETEND_VOICE'] = '1'
+os.environ['WIZARDCASTLE_VOICE_DIR'] = tempfile.mkdtemp(
+    prefix='wizardcastle-voice-'
+)
 
 import numpy as np  # noqa: E402
 import pygame  # noqa: E402
@@ -40,6 +46,7 @@ from wizardcastle.assets import Assets  # noqa: E402
 from wizardcastle.display import Display  # noqa: E402
 from wizardcastle.saves import SaveStore  # noqa: E402
 from wizardcastle.scenes.foundations import FoundationsScreen  # noqa: E402
+from wizardcastle.speech import names  # noqa: E402
 
 OUT_DIR = paths.PROJECT_ROOT / 'screen_checks'
 SIZES = {'standard': (1920, 1200), 'retina': (3456, 2234)}
@@ -77,7 +84,14 @@ COLOUR_VISION = {
 
 
 def test_screen(app: App) -> None:
-    """The Stage 1 test screen, just opened."""
+    """The Stage 1 test screen, just opened: the friend is speaking, so
+    the speaker button glows and the caption shows."""
+
+
+def test_screen_quiet(app: App) -> None:
+    """The test screen once the friend has finished speaking."""
+    for _ in range(60 * 30):
+        app.narrator.update(1 / 60)
 
 
 def test_screen_keyboard_focus(app: App) -> None:
@@ -88,14 +102,42 @@ def test_screen_keyboard_focus(app: App) -> None:
 
 
 def pause_menu(app: App) -> None:
-    """The pause menu over the test screen."""
+    """The pause menu over the test screen, with its caption."""
     app.pause()
+
+
+def goodbye(app: App) -> None:
+    """After "Stop here": the friend says goodbye before closing."""
+    app.pause()
+    app.stop_here()
+
+
+def long_caption(app: App) -> None:
+    """The longest caption in the script, to check it wraps and fits."""
+    characters = app.characters
+    longest = max(
+        (
+            app.narrator.speech(
+                'battle.mixed',
+                **names.level_gaps(characters, table),
+                **names.returning_gaps(characters, old),
+            )
+            for table in range(1, 13)
+            for old in range(1, 13)
+            if old != table
+        ),
+        key=lambda speech: len(speech.caption),
+    )
+    app.narrator.say(longest)
 
 
 MOMENTS = {
     'test_screen': test_screen,
+    'test_screen_quiet': test_screen_quiet,
     'test_screen_focus': test_screen_keyboard_focus,
     'pause_menu': pause_menu,
+    'goodbye': goodbye,
+    'long_caption': long_caption,
 }
 
 
