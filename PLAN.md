@@ -82,15 +82,19 @@ grass).
 
 ## Stage 2 — Learning engine
 
+**Done** (24 December 2026): see `claude_prompts/WCD_basegame_stage2.md` and its log.
+
 All the maths logic, with no graphics, so it can be fully tested.
 
 - Facts and turn-around facts (78 in total), the heatmap, and saving progress.
 - Choosing questions for shield rounds (4 spells: new facts and shaky facts) and wand
   rounds (the same 4 facts again, plus the new facts from the round before), with spaced
-  review and look-alike facts kept apart.
+  review and look-alike facts kept apart. No new facts while 5 or more are still being
+  learned (RJC, Stage 2, Query 4).
 - Choosing the earlier table for a mixed battle from the heatmap.
-- The rule for ending a level, the rule for opening division, and the level order read
-  from the tuning file.
+- The rule for ending a level (10 of the table's 12 facts known, and no more than 5 still
+  being learned, RJC, Stage 2, Query 5), the rule for opening division, and the level
+  order read from the tuning file.
 - Recording when Help was used, and the rule that every completed question charges the
   wand equally.
 - Tests that use simulated children of different abilities.
@@ -98,9 +102,8 @@ All the maths logic, with no graphics, so it can be fully tested.
 **Skills:** `stage-workflow`, `maths-pedagogy`, `progress-mastery`, `pygame-testing`,
 `level-balance` (the simulated children).
 
-**RJC input:** the three queries in `claude_prompts/WCD_basegame_stage2.md`: which way
-round a fact is asked, whether a lit fact in the spell book can go out, and whether answer
-speed helps choose questions yet.
+**RJC input:** the five queries in `claude_prompts/WCD_basegame_stage2.md`, all
+answered.
 
 ## Stage 3 — Voice and words
 
@@ -254,7 +257,9 @@ baddies after the try-out in Stage 7.
 - The settings screen: font, text size, colour themes, volumes, reduce motion, and battle
   speed.
 - The grown-ups area, behind the passcode in the tuning file: spell books, school check
-  practice results, managing players, resetting progress, and opening division early.
+  practice results, managing players, resetting progress, and opening division early. It
+  also shows the private heatmap of how strong each fact is now, with the average time of
+  its last 10 answers (RJC, Stage 2, Query 2).
 - School check practice, as a calm practice battle (RJC, Prompt 7): the child's own wizard
   alone on a stone spot of their choice, and for each question one baddie, from the level
   that teaches that fact, which waits while the candle shows the time. A right answer

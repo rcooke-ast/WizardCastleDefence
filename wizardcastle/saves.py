@@ -29,7 +29,7 @@ from wizardcastle.settings import Settings
 
 log = logging.getLogger(__name__)
 
-PROFILE_VERSION = 1
+PROFILE_VERSION = 2
 GAME_VERSION = 1
 
 
@@ -73,11 +73,14 @@ def keep_damaged_copy(path: Path) -> Path:
 
 @dataclass
 class Profile:
-    """One player: their settings now, and progress in later stages."""
+    """One player: their settings, and their learning progress."""
 
     id: str
     created: str = field(default_factory=lambda: date.today().isoformat())
     settings: Settings = field(default_factory=Settings)
+    # The learning engine's progress (wizardcastle/learning/learner.py):
+    # the heatmap, and where the child is, down to the question.
+    progress: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -85,27 +88,39 @@ class Profile:
             'id': self.id,
             'created': self.created,
             'settings': self.settings.to_dict(),
+            'progress': self.progress,
         }
 
     @classmethod
     def from_dict(cls, data: dict, profile_id: str) -> 'Profile':
-        version = data.get('version')
-        if version != PROFILE_VERSION:
-            # Later versions will be upgraded here, step by step, so no
-            # progress is lost.
-            log.warning(
-                'Profile %s has version %r; reading what can be read.',
-                profile_id,
-                version,
-            )
+        data = _upgrade(dict(data), profile_id)
         created = data.get('created')
+        progress = data.get('progress')
         return cls(
             id=profile_id,
             created=created
             if isinstance(created, str)
             else date.today().isoformat(),
             settings=Settings.from_dict(data.get('settings')),
+            progress=progress if isinstance(progress, dict) else {},
         )
+
+
+def _upgrade(data: dict, profile_id: str) -> dict:
+    """Bring an older profile up to date, losing nothing."""
+    version = data.get('version')
+    if version == 1:
+        # Version 2 (Stage 2) added learning progress, empty to begin
+        # with.
+        data['progress'] = {}
+        data['version'] = version = 2
+    if version != PROFILE_VERSION:
+        log.warning(
+            'Profile %s has version %r; reading what can be read.',
+            profile_id,
+            version,
+        )
+    return data
 
 
 class SaveStore:

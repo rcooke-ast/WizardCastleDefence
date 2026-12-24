@@ -55,10 +55,15 @@ class Tuning:
     shield_spells: int
     shield_new_facts: int
     shield_new_facts_first_level: int
+    most_still_learning: int
+    one_new_fact_after_rounds: int
     wand_questions: int
     wand_rounds_per_new_fact: int
+    facts_known_to_move_on: int
+    ends_anyway_after_battles: int
     mixed_from_level: int
     mixed_about_one_battle_in: int
+    bring_back_when_still_learning: int
     upgrade_times_per_level: int
     battle_length_seconds: int
     first_wave: int
@@ -70,6 +75,11 @@ class Tuning:
     friend_first_wait_seconds: int
     friend_second_wait_seconds: int
     ignore_pauses_over_seconds: int
+    speed_target_seconds: int
+    speed_from_strength: int
+    speed_last_answers: int
+    review_round_gaps: tuple[int, ...]
+    review_day_gaps: tuple[int, ...]
     school_check_paces_seconds: tuple[int, ...]
 
 
@@ -85,6 +95,14 @@ _WHOLE_NUMBERS = (
         1,
         12,
     ),
+    ('most_still_learning', 'shield_round', 'most_still_learning', 1, 20),
+    (
+        'one_new_fact_after_rounds',
+        'shield_round',
+        'one_new_fact_after_rounds',
+        1,
+        20,
+    ),
     ('wand_questions', 'wand_round', 'questions', 1, 24),
     (
         'wand_rounds_per_new_fact',
@@ -93,6 +111,14 @@ _WHOLE_NUMBERS = (
         1,
         10,
     ),
+    ('facts_known_to_move_on', 'level_end', 'facts_known_to_move_on', 1, 12),
+    (
+        'ends_anyway_after_battles',
+        'level_end',
+        'ends_anyway_after_battles',
+        2,
+        500,
+    ),
     ('mixed_from_level', 'mixed_battles', 'from_level', 2, 12),
     (
         'mixed_about_one_battle_in',
@@ -100,6 +126,13 @@ _WHOLE_NUMBERS = (
         'about_one_battle_in',
         1,
         10,
+    ),
+    (
+        'bring_back_when_still_learning',
+        'mixed_battles',
+        'bring_back_when_still_learning',
+        1,
+        12,
     ),
     ('upgrade_times_per_level', 'upgrades', 'times_per_level', 1, 10),
     ('battle_length_seconds', 'battle', 'length_seconds', 10, 600),
@@ -124,11 +157,19 @@ _WHOLE_NUMBERS = (
         1,
         600,
     ),
+    ('speed_target_seconds', 'answer_speed', 'target_seconds', 1, 60),
+    ('speed_from_strength', 'answer_speed', 'use_from_strength', 1, 5),
+    ('speed_last_answers', 'answer_speed', 'last_answers', 1, 50),
 )
 _LISTS = (
     ('level_order', 'levels', 'order'),
     ('school_check_paces_seconds', 'school_check', 'timed_paces_seconds'),
+    ('review_round_gaps', 'review', 'round_gaps'),
+    ('review_day_gaps', 'review', 'day_gaps'),
 )
+# A fact's strength runs from 1 to this, and each review list has one
+# gap for each strength.
+STRENGTHS = 5
 
 
 def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
@@ -177,9 +218,33 @@ def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
         )
     values['school_check_paces_seconds'] = tuple(paces)
 
+    for field, key, lowest in (
+        ('review_round_gaps', 'round_gaps', 1),
+        ('review_day_gaps', 'day_gaps', 0),
+    ):
+        values[field] = _review_gaps(data, key, lowest, name)
+
     tuning = Tuning(**values)
     _check_together(tuning, name)
     return tuning
+
+
+def _review_gaps(data: dict, key: str, lowest: int, name: str) -> tuple:
+    """Read one list of review gaps: one for each strength, never
+    shrinking as a fact gets stronger."""
+    gaps = _get(data, 'review', key, name)
+    if (
+        not isinstance(gaps, list)
+        or len(gaps) != STRENGTHS
+        or not all(_is_whole_number(n) and lowest <= n <= 365 for n in gaps)
+        or gaps != sorted(gaps)
+    ):
+        raise ConfigError(
+            f'{name}, [review] {key}: this must be a list of {STRENGTHS} '
+            f'whole numbers from {lowest} to 365, one for each strength, '
+            f'each at least as big as the one before, but it is {gaps!r}.'
+        )
+    return tuple(gaps)
 
 
 def _check_known(data: dict, expected: dict[str, set[str]], name: str) -> None:

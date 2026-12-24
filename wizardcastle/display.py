@@ -20,6 +20,9 @@ WINDOW_SIZE = (1440, 900)
 class Display:
     """A window's surface, or an off-screen one, holding the canvas."""
 
+    # The hidden window that off-screen displays share (see offscreen).
+    _helper: pygame.Window | None = None
+
     def __init__(
         self, surface: pygame.Surface, window: pygame.Window | None = None
     ):
@@ -63,13 +66,12 @@ class Display:
         """A display with no window, for tests and screen pictures.
 
         pygame can only convert pictures once a window surface exists,
-        so a tiny hidden window is made first.
+        so one tiny hidden window is made, the first time, and shared.
         """
-        helper = pygame.Window('helper', (16, 16), hidden=True)
-        helper.get_surface()
-        display = cls(pygame.Surface(size))
-        display._helper = helper  # kept alive so converted pictures stay valid
-        return display
+        if Display._helper is None:
+            Display._helper = pygame.Window('helper', (16, 16), hidden=True)
+            Display._helper.get_surface()
+        return cls(pygame.Surface(size))
 
     def to_canvas(self, window_position) -> tuple[float, float]:
         """Turn a mouse position into a logical canvas position."""

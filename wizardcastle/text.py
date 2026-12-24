@@ -29,6 +29,9 @@ class Fonts:
     """Loaded fonts and drawn letters, each made only once."""
 
     def __init__(self):
+        # The caches use the font itself as the key, which keeps it
+        # alive. (A font's id could be reused by a new font once it is
+        # gone.)
         self._fonts = {}
         self._glyphs = {}
         self._spacing = {}
@@ -48,7 +51,7 @@ class Fonts:
     def glyph(
         self, font: pygame.font.Font, character: str, colour
     ) -> pygame.Surface:
-        key = (id(font), character, tuple(colour))
+        key = (font, character, tuple(colour))
         if key not in self._glyphs:
             self._glyphs[key] = font.render(character, True, colour)
         return self._glyphs[key]
@@ -67,7 +70,7 @@ class Fonts:
         58%), so the spacing only tops it up: OpenDyslexic, which is
         already spaced out, gets nothing added.
         """
-        if id(font) not in self._spacing:
+        if font not in self._spacing:
             metrics = [font.metrics(c)[0] for c in LOWERCASE]
             ink = sum(m[1] - m[0] for m in metrics) / len(metrics)
             built_in = sum(m[4] for m in metrics) / len(metrics) - ink
@@ -76,8 +79,8 @@ class Fonts:
             # word spacing.
             word_gap = theme_tokens.WORD_SPACING * (built_in + letter)
             word = max(self.advance(font, ' '), word_gap - built_in)
-            self._spacing[id(font)] = (letter, word)
-        return self._spacing[id(font)]
+            self._spacing[font] = (letter, word)
+        return self._spacing[font]
 
 
 FONTS = Fonts()

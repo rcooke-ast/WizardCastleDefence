@@ -52,12 +52,14 @@ def test_the_loop_runs_in_real_time(pygame_ready):
     assert app.game_time == pytest.approx(elapsed, abs=0.3)
 
 
-def test_the_game_starts_from_its_own_start_up(pygame_ready):
+def test_the_game_starts_from_its_own_start_up(pygame_ready, monkeypatch):
+    # Closing the game stops pygame, which the other tests still need.
+    monkeypatch.setattr(pygame, 'quit', lambda: None)
     app = App.create(windowed=True, hidden=True)
     app.run(max_frames=5, realtime=False)
     assert app.scenes.top is not None
     app.close()
-    pygame.init()  # the fixture closes pygame again afterwards
+    assert app.display.window is None
 
 
 def test_a_long_frame_does_not_race_ahead(pygame_ready):

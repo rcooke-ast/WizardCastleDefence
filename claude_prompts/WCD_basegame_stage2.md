@@ -1,5 +1,8 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 2
 
+**Status:** complete, 24 December 2026 (Prompt 3). The log is
+`claude_prompts/logs/WCD_basegame_stage2_log.md`.
+
 **Stage 2 — Learning engine.** All the maths logic, with no graphics, so it can be fully
 tested. By the end of this stage, the game knows:
 
@@ -41,7 +44,11 @@ its own.
    - its stage: new, taught, learning, known, or remembered on a later day;
    - how strong it is now, and when it is next due (Task 3);
    - how often it was answered with and without help;
-   - recent answer times (see Query 3).
+   - the best stage it has ever reached, which the spell book shows, so a lit fact
+     never goes out (Query 2);
+   - the times of its last 10 answers without help, leaving out answers over 30
+     seconds (Queries 2 and 3);
+   - which way round it has been seen, for the turn-around hint (Query 1).
 
    It moves from stage to stage like this:
    - **taught:** after its shield spell;
@@ -52,7 +59,7 @@ its own.
 
    A swapped-digit answer that the child then corrects counts as answered without help,
    because it is not a mistake (`gameplay.md`). A known fact that needs help again goes
-   back to learning; Query 2 asks what the spell book shows when that happens.
+   back to learning, but its best stage stays where it was (Query 2).
 
    *Done when:* tests walk a fact through every stage and back.
 
@@ -64,6 +71,11 @@ its own.
      in days (for example 1, 2, 4, 7, then 14 days).
    - The gaps go in a new `[review]` section of `config/tuning.toml`, with plain comments
      for RJC, and are checked like the other values.
+   - **Answer speed** (Query 3): once a fact is known and answered right without help
+     several times running, a slow average (over 6 seconds, the school check's pace)
+     brings it back sooner, until it is quicker. Speed never changes a fact's stage,
+     never locks a level, and is never shown to the child. Its values go in the tuning
+     file too.
    - Today's date is passed in, not read from the clock inside the engine, so tests can
      move time on.
 
@@ -86,7 +98,11 @@ its own.
    - with facts that need practice filling any gap;
    - and never a new fact.
 
-   Which way round each question is written follows Query 1.
+   Which way round each question is written (Query 1): with the level's table first in
+   its own level, and either way round, about half the time each, when a fact comes back
+   from review or in a mixed battle. A fact keeps the same order in the wand round as in
+   its shield spell. A question whose turn-around has been seen before, but not itself, is
+   marked, so the friend can give the hint.
 
    *Done when:* tests check the mix and the new order, and that no wand round ever asks a
    new fact.
@@ -187,43 +203,101 @@ its own.
 
 ## Queries
 
-Each query has Claude's recommendation. Please answer on its RJC line. A query keeps its
-number until it is settled.
+No queries are open. A new query gets its own heading here, with Claude's
+recommendation and an RJC line, and keeps its number until it is settled. Queries 1 to 5
+were all settled (see the record below).
 
-### Query 1: Which way round a fact is asked
+### Record of RJC's answers
 
-`6 × 7` and `7 × 6` share one place on the heatmap, but a child needs to know both: the
-school check asks either. Recommendation: in its own level, a fact is written with that
-level's table first (in the 6s level, `6 × 7`; in the 7s level, `7 × 6`, with the friend
-pointing out the turn-around), so each level's facts look like one family. When a fact
-comes back later, in review or a mixed battle, it is asked either way round, about half
-the time each. The alternative is to always ask it the way it was first taught. That is
-more predictable, but leaves the other order unpractised until school check practice.
+RJC's words, kept as written.
 
-RJC: I agree with the recommended approach. In its own level, a fact is written with that level's table first, and when a fact comes back later, it is asked either way round, about half the time each. If a fact has been seen before, the friend could give the hint, "6 × 7 is the same as 7 × 6! and you've seen that one before! Can you remember it?" to help the child recall the turn-around.
+#### Prompt 3
 
-### Query 2: Can a lit fact in the spell book go out?
+- When can a level end?: "For now, I'd encourage a slightly stricter rule. For a child to
+  get to the next wizard they need to know at least 10 of the 12 facts in the current
+  wizard's table. This means that a child can move on to the next wizard when they have
+  learned at least 10 of the 12 facts in the current wizard's table, and no more than 5
+  facts are still being learned. The goal is not to rush through the game, but to play many
+  battles to gain confidence in each of the times tables. As you would have read in the
+  online material. Children spend year 2 learning some times tables facts, then year 3 they
+  learn more times tables, and then year 4 they learn the remaining times tables. So, it is
+  more important that a child has a really solid grasp of their current times tables before
+  moving on to new challenges. This will ensure that children have a good grasp of most
+  facts before moving on to any new facts, while still allowing them to progress through
+  the game." (Built as RJC asked. A level ends once every new fact is taught and has had
+  its 2 wand rounds, at least 10 of the 12 facts in the table are known, and no more than 5
+  facts are still being learned. So that no child is stuck, a level ends anyway after 30
+  battles, and the facts still being learned follow the child; any facts not yet taught are
+  taught first in the next level. The numbers are in the tuning file. See the Stage 2 log
+  for the simulations.)
 
-A known fact that needs help again goes back to learning, so it comes back sooner.
-Recommendation: the spell book (Stage 9) shows the best a child has ever reached for each
-fact, so a lit fact never goes out and a reward is never taken away. The heatmap privately
-keeps how strong each fact is now, and uses that only to choose questions. The
-alternative is for the spell book to show how strong each fact is now. That is more
-accurate, but a lit fact could fade after a hard day.
+#### Prompt 2
 
-RJC: I agree with the recommended approach. The spell book should only ever display the best a child has ever reached for each fact, so a lit fact never goes out and a reward is never taken away. A secret heatmap (visible in the grown-ups section) can keep track of how strong each fact is now. How strong each fact is now should be used to choose questions that need more practice, and also show the grown up where more support is required for the child. The grown up should also be able to see the average answer speed for the past 10 questions of that fact, so they can see if the child is struggling with that fact, and can get an idea of which facts need a little more practice to get the child's times below the 6 seconds per question required for the school practice check.
+- Fewer new facts when a child is struggling: "I agree with the recommendation, but it is
+  better to make sure that the child has a good grasp on most facts before moving on to any
+  new facts. If they are struggling with more than 5 facts, then we should not move onto
+  learning new facts. For this reason, there should be a maximum number of facts that the
+  child is still learning before moving on to learning any new facts. I suggest that if the
+  child is still learning 5 or more facts, then we should not move onto learning any new
+  facts. We should focus on getting these 5 facts more familiar before moving on to any new
+  facts. Remember, they will also need to remember all the facts from a previously learned
+  times table while they start learning a new set of times tables. For example, the player
+  may need to return back to previously learned tables to make sure these stay in their
+  memory as well. For example, if they are struggling to recall the 2x tables, then we
+  might be able to say "Oh no, the trolls are coming back, let's help <wizard_02_name>
+  protect the castle!". By makign sure a child has a firm grip on the Times Tables they are
+  currently learning, will ensure they don't get overwhelmed or confused, and this is so
+  important for children with dyscalculia and issues with retaining things in working
+  memory. Please consider this with evidence available online to ensure that we are not
+  overloading the children that this game is designed for. We should try to find a balance,
+  and my feeling is the 5 facts in the learning stage is probably as high as we want to go.
+  Ideally, we shouldn't be moving onto new times tables until the child has a good grasp of
+  all the current times tables. This will ensure that the child has a good grasp on most
+  facts before moving on to any new facts." (No new facts are taught while 5 or more facts
+  are still being learned (taught, or needing help last time), and new facts never take the
+  number past 5. So that no child is stuck, one new fact is taught anyway after 3 shield
+  rounds in a row with none. A battle is also mixed when an earlier table has 2 or more
+  facts still being learned, so its baddies come back and its wizard helps. All three
+  numbers are in the tuning file. The evidence Claude found supports a limit of about 5
+  (see `gameplay.md`, "How questions are chosen", and the Stage 2 log). Whether a level
+  should also wait until its table is known became Query 5.)
 
-### Query 3: Does answer speed help choose questions yet?
+#### Prompt 1
 
-`gameplay.md` says answer speed "may" be recorded privately to help choose questions.
-Recommendation: record how long each answer takes from now on, leaving out pauses over
-30 seconds, but don't use it to choose questions yet. A child who listens first, finds
-the keys slowly, or reads slowly would otherwise look as if they didn't know a fact. Look
-at the times after the try-out (Stage 7), and decide then. The alternative is to use it
-now, for example by bringing a slow right answer back a little sooner.
-
-RJC: I think it is OK to record how long each answer takes, particularly for the school practice check. The most important thing is that the child knows the answer, and can answer it correctly. Once they know the facts with some confidence, we should then use the answer speed to help choose questions. This will help the child to get their times below the 6 seconds per question required for the school practice check.
+- Query 1: Which way round a fact is asked: "I agree with the recommended approach. In its
+  own level, a fact is written with that level's table first, and when a fact comes back
+  later, it is asked either way round, about half the time each. If a fact has been seen
+  before, the friend could give the hint, "6 × 7 is the same as 7 × 6! and you've seen that
+  one before! Can you remember it?" to help the child recall the turn-around." (Written
+  with the level's table first in its own level, and either way round, about half the time
+  each, when it comes back later. The engine marks a question whose turn-around has been
+  seen before, so the friend can give the hint. The hint's wording goes into the script in
+  Stage 3.)
+- Query 2: Can a lit fact in the spell book go out?: "I agree with the recommended
+  approach. The spell book should only ever display the best a child has ever reached for
+  each fact, so a lit fact never goes out and a reward is never taken away. A secret
+  heatmap (visible in the grown-ups section) can keep track of how strong each fact is now.
+  How strong each fact is now should be used to choose questions that need more practice,
+  and also show the grown up where more support is required for the child. The grown up
+  should also be able to see the average answer speed for the past 10 questions of that
+  fact, so they can see if the child is struggling with that fact, and can get an idea of
+  which facts need a little more practice to get the child's times below the 6 seconds per
+  question required for the school practice check." (The heatmap keeps the best stage each
+  fact has ever reached, for the spell book (Stage 9), and how strong it is now, for
+  choosing questions and for the grown-ups area (Stage 10). It keeps the times of the last
+  10 answers to each fact, so the grown-ups area can show their average.)
+- Query 3: Does answer speed help choose questions yet?: "I think it is OK to record how
+  long each answer takes, particularly for the school practice check. The most important
+  thing is that the child knows the answer, and can answer it correctly. Once they know the
+  facts with some confidence, we should then use the answer speed to help choose questions.
+  This will help the child to get their times below the 6 seconds per question required for
+  the school practice check." (Times are recorded from now on. Once a fact is known with
+  some confidence (known, and answered right without help several times running), a slow
+  average brings it back sooner, until it is quicker than 6 seconds. Speed never changes a
+  fact's stage, never locks a level, and is never shown to the child.)
 
 ## Prompts
 
 1. I have responded to your queries. Please read my responses to your queries and ask further questions if you need clarification. Then, please implement all tasks in order. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond.
+2. I have responded to your latest query, and suggested that we need a little more evidence or careful thought about how many facts we should allow to be "still learning" before we try to move on to the next levels or introducing new facts. Please read my responses to your query and ask further questions if you need clarification. Then, please implement any changes that are needed to complete this stage, and update any of the `gameplay.md` or `PLAN.md` files to account for my responses to the queries. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond. Please assess if we have now completed the tasks for Stage 2, and if so, please finalise the log, close the stage, and write the stage 3 document. Otherwise, if there are still some tasks that we need to complete, or queries that need to be resolved before these tasks can be completed, please ask your queries in the Queries section.
+3. I have responded to query 5. Please read my response to your query and ask further questions if you need clarification. Then, please implement any changes that are needed to complete this stage, and update any of the `gameplay.md` or `PLAN.md` files to account for my responses to the queries. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond. Please assess if we have now completed the tasks for Stage 2, and if so, please finalise the log, close the stage, and write the stage 3 document. Otherwise, if there are still some tasks that we need to complete, or queries that need to be resolved before these tasks can be completed, please ask your queries in the Queries section.

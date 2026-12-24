@@ -25,9 +25,15 @@ def save_dir(tmp_path, monkeypatch):
     return folder
 
 
-@pytest.fixture
-def pygame_ready():
-    """Start pygame with a hidden window, so pictures can be drawn."""
+@pytest.fixture(scope='session')
+def pygame_started():
+    """Start pygame once for all the tests, with a hidden window so
+    pictures can be converted and drawn.
+
+    pygame is started only once, as the game does. Stopping and starting
+    it again between tests can leave windows behind that later crash
+    the tests (found in Stage 2).
+    """
     pygame.init()
     window = pygame.Window('test', (64, 40), hidden=True)
     window.get_surface()
@@ -35,3 +41,9 @@ def pygame_ready():
     window.destroy()
     text.FONTS.clear()
     pygame.quit()
+
+
+@pytest.fixture
+def pygame_ready(pygame_started):
+    """pygame is running, with a hidden window."""
+    return pygame_started

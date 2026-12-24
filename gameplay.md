@@ -4,8 +4,9 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** eighth draft, 24 December 2026, updated in Prompt 8. It follows question
-sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8. Items
+**Status:** ninth draft, 24 December 2026, updated with RJC's answers to the Stage 2
+queries (`claude_prompts/WCD_basegame_stage2.md`). It follows question sessions in Prompts
+1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8. Items
 under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals for RJC
 to change. No queries are open. New ones go in "Queries", near the end of this file, just
 before "Record of RJC's answers", each with its own heading.
@@ -29,7 +30,8 @@ and a new kind of baddie.
 - **The shield round is for learning.** It has 4 shield spells. Each fact is shown with
   its answer, the child copies it, and then answers it again without the answer showing.
   New facts are taught only here. A shield round comes before every battle and teaches up
-  to 2 new facts (up to 4 in the 1 times table level).
+  to 2 new facts (up to 4 in the 1 times table level), but none while the child is still
+  learning 5 or more facts (RJC, Stage 2, Query 4).
 - **The wand round is for remembering.** It asks the same 4 facts again from memory, in a
   new order, plus the new facts from the shield round before, so there is little to hold
   in mind. The child answers on a number pad, with one Help button. Every question ends
@@ -42,13 +44,19 @@ and a new kind of baddie.
   The explanation shows the groups of sparks and counts them up one row at a time.
 - When a question is asked, the fact is always spoken as "six times seven". "Six groups of
   seven" is used only in the explanation.
-- A level ends after the battle in which every new fact has been taught and then answered
-  in two later wand rounds, with or without help. Facts that are still shaky keep coming
-  back in later levels.
-- The child is never held back. Unlocking the next wizard, baddie, and times table is the
-  main reason to keep playing.
-- A heatmap of facts records which are strong and which need practice. Answer speed may
-  help choose questions, but it never locks a level and the child never sees it.
+- A child moves on to the next wizard only with a solid grasp of the current table (RJC,
+  Stage 2, Query 5). A level ends after the battle in which every new fact has been taught
+  and answered in two later wand rounds, at least 10 of the 12 facts in the level's table
+  are known (answered right without help last time), and no more than 5 facts are still
+  being learned. The goal is not to rush, but to play many battles and grow confident in
+  each table. Facts that are still shaky keep coming back in later levels.
+- The child is never stuck. Unlocking the next wizard, baddie, and times table is the main
+  reason to keep playing, so a level ends anyway after 30 battles, and any facts still
+  being learned follow the child into the next level.
+- A heatmap of facts records which are strong and which need practice. Once a fact is
+  known with some confidence, answer speed helps choose questions, so slow facts get a
+  little more practice towards the school check's 6 seconds (RJC, Stage 2, Query 3). Speed
+  never locks a level, and the child never sees it.
 - The level order follows English schools: 1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12. The 1
   times table level is the tutorial.
 
@@ -238,11 +246,16 @@ The order follows the times tables taught in English schools in Year 2 (2, 5, 10
 Year 3 (3, 4, 8) (Department for Education, national curriculum for mathematics). Because
 `3 × 4` is the same fact as `4 × 3`, each level has fewer new facts than the one before.
 When a turn-around fact comes up, the friend says so: "Remember, `3 × 4` is the same as
-`4 × 3`, which you've done before!"
+`4 × 3`, which you've done before!" In its own level, a fact is written with that level's
+table first (`6 × 7` in the 6s level, and `7 × 6` in the 7s level). When it comes back
+later, in review or a mixed battle, it is asked either way round, about half the time each.
+If its turn-around has been seen before, the friend gives a hint, such as "`6 × 7` is the
+same as `7 × 6`, and you've seen that one before! Can you remember it?" (RJC, Stage 2,
+Query 1).
 
-| Level | Table | New facts | Already known | Battles (about) |
+| Level | Table | New facts | Already known | Battles (at least) |
 |---|---|---|---|---|
-| 1 | 1 | 12 | 0 | 4 |
+| 1 | 1 | 12 | 0 | 5 |
 | 2 | 2 | 11 | 1 | 7 |
 | 3 | 10 | 10 | 2 | 6 |
 | 4 | 5 | 9 | 3 | 6 |
@@ -258,8 +271,13 @@ When a turn-around fact comes up, the friend says so: "Remember, `3 × 4` is the
 There are 78 different facts in all. The battle counts assume up to 4 new facts per shield
 round in level 1 and up to 2 in every other level. A level needs one battle for each
 shield round that teaches new facts, plus one more, so that the last new facts are
-practised in two wand rounds. Mixed battles do not change this, because their shield
-rounds still teach new facts. That makes about 50 battles in the whole game.
+practised in two wand rounds. Level 1 needs one battle more again: a wand round has room
+for only 2 of the 4 new facts from the round before, so the others wait a round (found by
+the simulated children in Stage 2). Mixed battles do not change this, because their shield
+rounds still teach new facts. That makes at least 52 battles in the whole game, for a
+child who is always right. A child who needs more practice plays more battles in a level
+before moving on, by design: in Stage 2's simulations, a child who started weak but
+improved with practice played 62 battles in all (RJC, Stage 2, Query 5).
 
 ### Wizards and baddies
 
@@ -521,9 +539,10 @@ back sooner, later in the same session.
 - **A new wizard joins** after the celebration. The next baddie is shown in a friendly
   way: "Next time, goblins are coming!"
 - **The spell book** is a 12 by 12 times table grid that belongs to the child. Each fact
-  lights up as the child gets to know it. Facts not yet known are plain, never red or
-  marked as missing. Tapping a fact reads it aloud. The child can open the book from the
-  castle map at any time.
+  lights up as the child gets to know it, and a lit fact never goes out: the book shows the
+  best the child has ever reached (RJC, Stage 2, Query 2). Facts not yet known are plain,
+  never red or marked as missing. Tapping a fact reads it aloud. The child can open the
+  book from the castle map at any time.
 - There are no wizard stars, coins, shops, scores, leaderboards, or lives, and no free play
   or replaying of levels.
 
@@ -535,19 +554,37 @@ back sooner, later in the same session.
 - **Shield rounds:** the first shield spell of a session is a known fact, when there is
   one. Then come up to 2 new facts (4 in the 1 times table level), facts that needed help
   recently, facts taught recently, and known facts.
+- **No more than 5 facts are learned at once** (RJC, Stage 2, Query 4). While 5 or more
+  facts are still being learned (taught, or needing help last time), no new facts are
+  taught, and the shield rounds practise those facts instead. New facts never take the
+  number past 5. So that no child is ever stuck, one new fact is taught anyway after 3
+  shield rounds in a row with none. This fits the evidence: children learning
+  multiplication facts can each take in only a few new facts at a time, about 4 on
+  average, and taking in more lowers how many they remember (Burns and others 2016).
+  Practice also works best when most of what is practised is already known, about 90%,
+  and poorly when under half is (Burns 2004).
 - **Wand rounds:** no new facts. The 4 facts from the shield round just before, plus the new
   facts from the shield round before that, or facts that need practice.
 - **Mixed battles** bring back the earlier table that needs the most practice, using the
   heatmap. This keeps older tables strong (the 2s while learning the 7s), which also
-  prepares children for the mixed questions in the school check.
+  prepares children for the mixed questions in the school check. A battle is also mixed
+  whenever an earlier table has 2 or more facts still being learned: "Oh no, the trolls
+  are coming back! Let's help Tam protect the castle!" (RJC, Stage 2, Query 4).
 - Facts come back after longer and longer gaps as they get stronger, and sooner after help
   was used.
 - **Weak facts follow the child** into later levels. A child can finish a level without
   knowing every fact, and those facts keep coming back until they are known.
 - Look-alike facts, such as `6 × 4 = 24` and `6 × 7 = 42`, are not taught in the same
   shield round or the one after.
-- Answer speed may be recorded privately to help choose questions. It never locks a level,
-  long pauses are ignored, and the child never sees it.
+- **Answer speed** is recorded privately for every answer given without help, leaving out
+  answers that took over 30 seconds (the child may have looked away). Once a fact is known
+  and has been answered right without help several times running, a slow average (over 6
+  seconds, the school check's pace) brings it back a little sooner, until it is quicker
+  (RJC, Stage 2, Query 3). Speed never changes how known a fact is, never locks a level,
+  and the child never sees it.
+- **How strong each fact is now** is kept privately, separately from the spell book. It
+  chooses the facts that need more practice, and the grown-ups area shows it (RJC, Stage
+  2, Query 2).
 
 ## School check practice
 
@@ -596,7 +633,9 @@ Practice for the multiplication tables check that Year 4 pupils in England take 
   accident: it is not secure, because anyone who opens the file can read it. It shows each
   child's spell book and school check practice results (the number correct and the time
   for each question), and lets a grown-up manage players, reset progress, and open
-  division early. Everything stays on this computer.
+  division early. It also shows a private heatmap of how strong each fact is now, with the
+  average time of its last 10 answers, so a grown-up can see where a child needs more
+  support (RJC, Stage 2, Query 2). Everything stays on this computer.
 
 ## Numbers to tune
 
@@ -609,9 +648,14 @@ and this table only records the starting values.
 | Level order | 1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12 |
 | Shield spells in a shield round | 4 |
 | New facts in a shield round | 2, or 4 in the 1 times table level |
+| Most facts still being learned before new facts pause | 5 |
+| Shield rounds without a new fact before one is taught anyway | 3 |
 | Questions in a wand round | 6: the 4 shield facts again, plus 2 |
 | Mixed battles | from level 3: at least one per level, about one battle in three, never the first |
+| Facts still being learned from an earlier table that bring it back | 2 |
 | Later wand rounds each new fact needs before a level can end | 2 |
+| Facts of the level's table known before moving on | 10 of 12 |
+| Most battles in a level, so no child is stuck | 30 |
 | Times each upgrade can be chosen in a level | 3 |
 | Battle length at normal speed | about 1 minute |
 | Baddies in a wave | 6 at first, then between 4 and 10 |
@@ -673,6 +717,11 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | "Wizard" for everyone, with no gender choice | Agreed in Prompt 7, to check with children |
 | The twelve wizards' parts kept in `config/characters.toml` (RJC, Prompt 7) | Agreed. RJC chooses them in Stage 8 |
 | A practice battle in school check practice (RJC, Prompt 7) | Agreed: the baddie waits while the candle times, and a miss just wanders off |
+| A fact written table first in its own level, either way round later, with a turn-around hint (RJC, Stage 2) | Agreed |
+| The spell book never dims, and a private heatmap of current strength and answer times for grown-ups (RJC, Stage 2) | Agreed |
+| Answer speed helps choose questions once a fact is known with confidence (RJC, Stage 2) | Agreed |
+| No new facts while 5 or more are still being learned, and struggling tables come back (RJC, Stage 2) | Agreed |
+| A level waits until its table is known (RJC, Stage 2) | Agreed: 10 of 12 facts known, no more than 5 still being learned, and 30 battles at most |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |
 | One narrator voice for every friend, with each friend's own sound | Agreed in Prompt 8 |
@@ -1015,6 +1064,12 @@ RJC asked Claude to look through everything before the stage documents are writt
 - Woodward, J. (2006). Developing automaticity in multiplication facts: integrating
   strategy instruction with timed practice drills. *Learning Disability Quarterly*, 29(4),
   269–289.
+- Burns, M. K. (2004). Empirical analysis of drill ratio research: refining the
+  instructional level for drill tasks. *Remedial and Special Education*, 25, 167–173.
+- Burns, M. K., Zaslofsky, A. F., Maki, K. E., and Kwong, E. (2016). Effect of modifying
+  intervention set size with acquisition rate data (single-digit multiplication facts).
+  *Assessment for Effective Intervention*, 41(3).
+  <https://experts.umn.edu/en/publications/effect-of-modifying-intervention-set-size-with-acquisition-rate-d-3/>
 
 ## Prompts
 
