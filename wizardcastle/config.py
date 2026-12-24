@@ -390,6 +390,7 @@ class Friend:
     look: str = ''
     sound: str = ''
     sounds_like: str = ''  # how to say "kind", if the voice says it wrongly
+    says: str = ''  # its word when it introduces itself, such as "Meow"
 
 
 @dataclass(frozen=True)
@@ -427,7 +428,7 @@ _REQUIRED = {
 _OPTIONAL = {
     'wizard': ('sounds_like',),
     'baddie': ('look',),
-    'friend': ('look', 'sound', 'sounds_like'),
+    'friend': ('look', 'sound', 'sounds_like', 'says'),
 }
 _PICTURES = {
     'wizard': ('picture',),

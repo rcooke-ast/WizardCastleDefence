@@ -1,5 +1,8 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 3
 
+**Status:** complete, 24 December 2026 (Prompt 2). The log is
+`claude_prompts/logs/WCD_basegame_stage3_log.md`.
+
 **Stage 3 — Voice and words.** Make every word speakable before the screens are built,
 so no screen is ever made without narration. By the end of this stage:
 
@@ -184,11 +187,40 @@ If a clip isn't ready, the caption shows straight away and the words follow when
 
 No queries are open. A new query gets its own heading here, with Claude's
 recommendation and an RJC line, and keeps its number until it is settled. Queries 1 and
-2 were settled in Prompt 1 (see the record below).
+2 were settled in Prompt 1, and RJC's Prompt 2 needed no new query (see the record
+below).
 
 ### Record of RJC's answers
 
 RJC's words, kept as written.
+
+#### Prompt 2
+
+- "Joelle sounds good, and is the closest and clearest child-like voice that I could find.
+  It's not perfect, so it would be good to leave open the possibility to have a different
+  voice in the future. We don't need to have the animal noise (e.g. the cat 'meowing')
+  every time something is spoken, but the noise could be made when the player is selecting
+  their friend to reinforce the idea of the animal, and the animal could say "meow... I'm a
+  cat!". Also, I've added all files to the git repository. Shall I add all the audio
+  assets, as well, or could these change during the development? I presume that I can make
+  changes to the `script.toml` file to change the text that is spoken, and the audio will
+  be regenerated  from this file. Is that correct? We should avoid committing audio files
+  to the repository until we have a final version of the game and the audio files are
+  finalised. When a child enters their name, we should make sure that there is a button for
+  the child to hear their name as they type it in, so that they can check that it is
+  pronounced correctly, and change it if they want to provide a more phonetic way of
+  spelling their name. If this is all clear, and nothing else needs to change at this
+  point, we can close the stage and generate the stage 4 document. If there is anything
+  else that needs to be clarified, please let me know before closing this stage." (What
+  changed: a friend's own sound now plays only when it introduces itself, with its word and
+  what it is ("Meow... I'm a cat!"), and each friend's word is "says" in
+  `config/characters.toml`. Answers: the voice clips should not be added to git, and git
+  already ignores them, because they are made on this Mac from `config/script.toml`; but
+  the code folder `wizardcastle/speech/` is not audio and still needs adding. Yes, a
+  changed line in `config/script.toml` is spoken with its new words the next time the game
+  starts and the line comes up, and `python -m tools.make_voice --tidy` deletes the old
+  clips. The button to hear a typed name is in `gameplay.md` and Stage 8 of `PLAN.md`; how
+  a child changes how it sounds is `gameplay.md` Query 10, needed before Stage 8.)
 
 #### Prompt 1
 
@@ -219,4 +251,4 @@ RJC's words, kept as written.
 ## Prompts
 
 1. I have responded to your queries. Please read my responses to your queries and ask further questions if you need clarification. Then, please implement all tasks in order. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond.
-2. Joelle sounds good, and is the closest and clearest child-like voice that I could find. It's not perfect, so it would be good to leave open the possibility to have a different voice in the future. We don't need to have the animal noise (e.g. the cat 'meowing') every time something is spoken, but the noise could be made when the player is selecting their friend to reinforce the idea of the animal, and the animal could say "meow... I'm a cat!". Also, I've added all files to the git repository. Shall I add all the audio assets, as well, or could these change during the development? I presume that I can make changes to the `script.toml` file to change the text that is spoken, and the audio will be regenerated  from this file. Is that correct? We should avoid committing audio files to the repository until we have a final version of the game and the audio files are finalised. When a child enters their name, we should make sure that there is a button for the child to hear their name as they type it in, so that they can check that it is pronounced correctly, and change it if they want to provide a more phonetic way of spelling their name.
+2. Joelle sounds good, and is the closest and clearest child-like voice that I could find. It's not perfect, so it would be good to leave open the possibility to have a different voice in the future. We don't need to have the animal noise (e.g. the cat 'meowing') every time something is spoken, but the noise could be made when the player is selecting their friend to reinforce the idea of the animal, and the animal could say "meow... I'm a cat!". Also, I've added all files to the git repository. Shall I add all the audio assets, as well, or could these change during the development? I presume that I can make changes to the `script.toml` file to change the text that is spoken, and the audio will be regenerated  from this file. Is that correct? We should avoid committing audio files to the repository until we have a final version of the game and the audio files are finalised. When a child enters their name, we should make sure that there is a button for the child to hear their name as they type it in, so that they can check that it is pronounced correctly, and change it if they want to provide a more phonetic way of spelling their name. If this is all clear, and nothing else needs to change at this point, we can close the stage and generate the stage 4 document. If there is anything else that needs to be clarified, please let me know before closing this stage.

@@ -4,12 +4,13 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** tenth draft, 24 December 2026, updated with RJC's answers to the Stage 3
-queries (`claude_prompts/WCD_basegame_stage3.md`). It follows question sessions in Prompts
-1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8. Items
-under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals for RJC
-to change. No queries are open. New ones go in "Queries", near the end of this file, just
-before "Record of RJC's answers", each with its own heading.
+**Status:** eleventh draft, 24 December 2026, updated with RJC's answers to the Stage 3
+queries and Prompt 2 (`claude_prompts/WCD_basegame_stage3.md`). It follows question
+sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8.
+Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals
+for RJC to change. Query 10, on a typed name that sounds wrong, is open. New queries go in
+"Queries", near the end of this file, just before "Record of RJC's answers", each with its
+own heading.
 
 ## The game in a few sentences
 
@@ -111,9 +112,14 @@ and a new kind of baddie.
   the S key does the same (RJC, Stage 3, Query 2).
 - One warm voice speaks for every friend (RJC, Prompt 8). It starts as Joelle (Enhanced),
   which RJC chose, and each player can choose another voice in their settings (RJC, Stage
-  3, Query 1). Each friend's own little sound plays as the friend starts to speak after a
-  quiet moment, but not before every sentence in a row. Numbers are always said the
-  British way ("one hundred and forty-four"), whichever voice speaks.
+  3, Query 1). Joelle is the clearest child-like voice RJC found, but not perfect, so the
+  voice can be changed at any time in `config/tuning.toml`, and recorded voices could
+  replace it later (RJC, Stage 3, Prompt 2). Numbers are always said the British way
+  ("one hundred and forty-four"), whichever voice speaks.
+- A friend's own sound plays when the friend introduces itself, not every time it speaks:
+  when the child points at it to choose a friend, and when a new friend says hello. The
+  friend then says its own word and what it is: "Meow... I'm a cat!" (RJC, Stage 3,
+  Prompt 2). Each friend's word is in `config/characters.toml`.
 - Nothing is recorded by hand. A line is spoken by the Mac's voice the first time it is
   needed and then kept, so RJC can change any line, and a child's typed name is spoken
   straight away (RJC, Stage 3, Query 1). The lines are in `config/script.toml`.
@@ -165,9 +171,9 @@ and Back always works.
 2. **Who is playing?** A picture of each child's wizard, plus a "new player" picture. No
    typing and no reading are needed.
 3. **Choose a friend.** The ten animal friends, shown as large pictures in two rows (see
-   "The animal friends"). Pointing at one says its name and plays its short sound, and
-   "pick for me" is there too. The friend is the child's guide for the whole game: the
-   friend gives instructions, help, and cheers.
+   "The animal friends"). Pointing at one plays its short sound, and the friend
+   introduces itself: "Meow... I'm a cat!" "Pick for me" is there too. The friend is the
+   child's guide for the whole game: the friend gives instructions, help, and cheers.
 4. **Design your wizard.** One choice at a time, with a live picture: skin tone, hair
    (including head coverings), hair colour, height, build, robe colour, hat, and extras (a
    beard, glasses, a hearing aid, a wheelchair). Each choice is shown as pictures of the
@@ -176,7 +182,9 @@ and Back always works.
    dice picture, which RJC called "Random") is always there. Nothing is tied to a gender.
    RJC agreed the eight steps in Prompt 7. See "Wizard pictures, built from parts".
 5. **Names.** Pick a name for the wizard and the friend from a spoken list of pictures, or
-   type one. Typed names are never corrected.
+   type one. Typed names are never corrected. A speaker button beside a typed name says it
+   aloud at any time while it is typed, so the child can check how it sounds, and change
+   it if they like (RJC, Stage 3, Prompt 2; see Query 10).
 6. **The story.** Three short spoken pictures: the castle, the baddies, and "the wizards
    need your help". The child can skip this.
 7. **First level.** The 1 times table level teaches each step, one at a time.
@@ -198,7 +206,8 @@ the magic mirror (see "Coming back").
   shows straight away everywhere: in battle, on the castle map, and on the "Who is
   playing?" screen.
 - The mirror also lets the child choose a different friend, or change the wizard's or the
-  friend's name (RJC, Prompt 7). A new friend says hello, and nothing else changes.
+  friend's name (RJC, Prompt 7). A new friend introduces itself and says hello, and
+  nothing else changes.
 - The mirror is also in the settings, which are on every screen, so the child can reach it
   at any time. Opening it during a round or a battle pauses it, and the child carries on
   exactly where they were. There is no mirror button on the round and battle screens
@@ -245,8 +254,13 @@ How the six friends added in Prompt 5 were chosen:
   nothing like the pony on the normal speed button.
 - Every sound is short, soft, and never startling.
 
+Each friend's word, when it introduces itself, is: cat "Meow", bat "Squeak, squeak", baby
+dragon "Puff, puff", owl "Hoo, hoo", dog "Woof, woof", rabbit "Sniff, sniff", unicorn
+"Neigh", panda "Munch, munch", penguin "Honk, honk", and elephant "Toot, toot". These are
+Claude's suggestions, in `config/characters.toml` for RJC to change.
+
 Ten pictures is a lot to choose from for a child with ADHD. The pictures are large, each
-friend says its own name, "pick for me" is always there, and the friend can be changed
+friend introduces itself, "pick for me" is always there, and the friend can be changed
 later with the magic mirror, so the choice never feels final.
 
 ## Levels: the twelve wizards and baddies
@@ -736,6 +750,8 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | The friend's voice: Joelle (Enhanced), and each player can choose another (RJC, Stage 3) | Agreed |
 | Lines made when first needed, so text changes and typed names are spoken straight away (RJC, Stage 3) | Agreed |
 | Captions on to start, with a setting to turn them off, and the speaker button mouse first (RJC, Stage 3) | Agreed |
+| A friend's sound only when it introduces itself: "Meow... I'm a cat!" (RJC, Stage 3) | Agreed |
+| A button to hear a typed name, and change its spelling (RJC, Stage 3) | Agreed; how the change works is Query 10 |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |
 | One narrator voice for every friend, with each friend's own sound | Agreed in Prompt 8 |
@@ -779,9 +795,29 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 
 ## Queries
 
-No queries are open. A new query gets its own heading here, with Claude's recommendation
-and an RJC line, and keeps its number until it is settled. Queries 1 to 9 were all settled
-by Prompt 7 (see the record below), so the next new query will be query 10.
+A new query gets its own heading here, with Claude's recommendation and an RJC line, and
+keeps its number until it is settled. Queries 1 to 9 were all settled by Prompt 7 (see the
+record below). Query 10 is open. It is needed by Stage 8, which builds the names screen,
+so it does not hold up the stages before.
+
+### Query 10: When a typed name sounds wrong
+
+RJC asked for a speaker button beside a name the child types, so the child can hear it
+and check how it sounds, and change it to a more phonetic spelling if they want to (Stage
+3, Prompt 2). The question is what that change does, because the same name is also shown
+on screen: on the "Who is playing?" screen, and in captions such as "Welcome back, Rowan!"
+
+Recommendation: keep the name as the child spells it for everything shown, and let the
+child, or a grown-up helping, type a second spelling that is used only for speaking, "say
+it like this". A child called Siobhan sees "Siobhan" everywhere, and hears "Shi-vawn". This
+is how `sounds_like` already works for the wizards' names. The second spelling sits
+behind a small "say it like this" button, so the names screen stays simple, and the
+speaker button says the name the new way straight away.
+
+The alternative is simpler: the child just types the name again, spelt the way it sounds,
+and that spelling is then shown everywhere too.
+
+RJC: I agree with your recommendation. But, it should not be displayed by default. If the child listens to their name and it sounds wrong to them, the voice over can say "Does that sound right? If not, you can change how we say the name by clicking on the microphone button, and write a phonetic spelling of the name that sounds right to you." The child can then type a second spelling that is used only for speaking, "say it like this". This is how `sounds_like` already works for the wizards' names. The second spelling sits behind a small "say it like this" button, so the names screen stays simple, and the speaker button says the name the new way straight away.
 
 ### Record of RJC's answers
 

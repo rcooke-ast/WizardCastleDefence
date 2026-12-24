@@ -123,7 +123,6 @@ class App:
             self._choose_voice(),
             self.tuning.voice_words_per_minute,
             captions=self.settings.captions,
-            friend_sound='friend_' + friend.kind.replace(' ', '_'),
             gaps=names.player_gaps(friend),
         )
 

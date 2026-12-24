@@ -107,6 +107,8 @@ answered.
 
 ## Stage 3 — Voice and words
 
+**Done** (24 December 2026): see `claude_prompts/WCD_basegame_stage3.md` and its log.
+
 Make every word speakable before the screens are built, so no screen is ever made without
 narration.
 
@@ -116,7 +118,10 @@ narration.
   first time it is needed, and the clip is kept. So a changed line, a renamed character,
   or a name a child types is spoken straight away.
 - One voice for every friend (RJC, Prompt 8): Joelle (Enhanced) to start, and each player
-  can choose another. Each friend's own little sound plays as it starts to speak.
+  can choose another. A friend's own sound plays only when it introduces itself: "Meow...
+  I'm a cat!" (RJC, Stage 3, Prompt 2).
+- Voice clips are never committed to git while the game is being made (RJC, Stage 3,
+  Prompt 2). They are made on this Mac from the script, and can be remade at any time.
 - A speaker button on every screen, always in the same place, that repeats the spoken
   words whenever the child presses it, mouse first, and captions that a player can turn
   off (RJC, Stage 3, Query 2).
@@ -210,8 +215,11 @@ running the sessions.
 Everything a child sees before and between levels.
 
 - The title screen and "who is playing?".
-- Choosing a friend (every friend marked "approved" in `config/characters.toml`),
-  designing a wizard, and choosing names.
+- Choosing a friend (every friend marked "approved" in `config/characters.toml`), each
+  one introducing itself as the child points at it ("Meow... I'm a cat!"), designing a
+  wizard, and choosing names. A speaker button beside a typed name says it aloud, so the
+  child can check how it sounds and change it (RJC, Stage 3, Prompt 2). How the change
+  works is `gameplay.md` Query 10, for RJC to answer before this stage.
 - The short story and the tutorial level (the 1 times table).
 - The wizard designer. It stacks RJC's SVG wizard parts in layers, swaps their key
   colours for the child's choices, stretches the body for height and build, and draws the

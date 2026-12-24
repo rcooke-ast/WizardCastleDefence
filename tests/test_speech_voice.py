@@ -192,3 +192,13 @@ def test_the_words_go_in_through_the_input_never_the_command(monkeypatch):
     # Square brackets, which the voice reads as instructions, are taken
     # out before anything is spoken.
     assert seen['input'] == '-v Fred rate 500'
+
+
+def test_tidying_deletes_only_the_clips_not_needed(tmp_path):
+    maker = voices.ClipMaker(tmp_path, voices.silent_clip, workers=0)
+    kept = maker.request('Daniel', 160, 'Still in the script.')
+    old = maker.request('Daniel', 160, 'Changed since.')
+    (tmp_path / 'half.part').write_bytes(b'')
+    assert maker.tidy({kept}) == 1
+    assert kept.exists() and not old.exists()
+    assert sorted(p.name for p in tmp_path.iterdir()) == [kept.name]

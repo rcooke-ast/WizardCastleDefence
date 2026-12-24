@@ -189,6 +189,23 @@ def test_a_renamed_wizard_and_a_typed_name_are_spoken():
     )
 
 
+def test_every_friend_introduces_itself():
+    said = {
+        f.kind: names.friend_introduction(SCRIPT, f).caption
+        for f in CHARACTERS.friends
+    }
+    assert said['cat'] == "Meow... I'm a cat!"
+    assert said['owl'] == "Hoo, hoo... I'm an owl!"
+    assert said['elephant'].endswith("I'm an elephant!")
+    assert said['unicorn'].endswith("I'm a unicorn!")
+    assert said['baby dragon'].endswith("I'm a baby dragon!")
+    quiet = replace(CHARACTERS.friends[0], says='')
+    assert names.friend_introduction(SCRIPT, quiet).caption == (
+        "Hello! I'm a cat!"
+    )
+    assert names.friend_sound(CHARACTERS.friends[2]) == 'friend_baby_dragon'
+
+
 def test_a_friend_not_yet_named_is_called_by_its_kind():
     dragon = next(f for f in CHARACTERS.friends if f.kind == 'baby dragon')
     gaps = names.player_gaps(dragon)

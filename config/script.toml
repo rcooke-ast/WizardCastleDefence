@@ -15,6 +15,9 @@
 #     {my_wizard}     the name the child gives their wizard
 #     {my_friend}     the friend's name
 #     {friend_kind}   what kind of animal the friend is, such as "Cat"
+#     {friend_a_kind} the same, with "a" or "an", such as "an owl"
+#     {friend_says}   the friend's word when it introduces itself, such as
+#                     "Meow"
 #     {wizard}, {baddie}, {baddies}, {turns_into}
 #                     a level's wizard and baddies, and what a spell turns
 #                     the baddie into
@@ -69,8 +72,14 @@ words = "{my_wizard}"
 [friends.choose]
 words = "Choose a friend to help you."
 
-[friends.name]
-words = "{friend_kind}"
+# When the child points at a friend, after its sound (RJC, Stage 3, Prompt 2).
+# {friend_says} is the friend's "says" in config/characters.toml.
+[friends.introduce]
+words = "{friend_says}... I'm {friend_a_kind}!"
+
+# The same, for a friend with no "says".
+[friends.introduce_plain]
+words = "Hello! I'm {friend_a_kind}!"
 
 [friends.hello]
 words = "Hello, {my_wizard}! I'm {my_friend}. I'll help you all the way."

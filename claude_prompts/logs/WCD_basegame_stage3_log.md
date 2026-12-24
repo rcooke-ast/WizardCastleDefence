@@ -348,3 +348,97 @@ screen's message, and the pause menu speaks and says goodbye.
 Nothing is committed. A good point to commit is now. `.claude/settings.local.json` also
 shows as changed, by Claude Code's own settings rather than by this stage. It holds local
 settings, so it should not be committed.
+
+## 24 December 2026: Prompt 2
+
+RJC listened to Joelle and kept her, and answered with five points. Their words are
+recorded in the stage document. No new query was needed for this stage.
+
+### What changed
+
+- **The friend's sound.** RJC: "We don't need to have the animal noise ... every time
+  something is spoken." A friend's own sound now plays only when the friend introduces
+  itself, followed by its word and what it is: "Meow... I'm a cat!"
+  - The narrator no longer plays a sound before speaking. `say(..., sound=...)` plays one
+    when asked, and `narrator.introduce(friend)` does both.
+  - Each friend has a `says` word in `config/characters.toml`, Claude's suggestions for
+    RJC to change: cat "Meow", bat "Squeak, squeak", baby dragon "Puff, puff", owl
+    "Hoo, hoo", dog "Woof, woof", rabbit "Sniff, sniff", unicorn "Neigh", panda "Munch,
+    munch", penguin "Honk, honk", and elephant "Toot, toot".
+  - Two lines in the script: `friends.introduce`, "{friend_says}... I'm {friend_a_kind}!",
+    and `friends.introduce_plain`, for a friend with no word. The gap `{friend_a_kind}`
+    adds "a" or "an": "an owl", "an elephant", but "a unicorn".
+  - It will be used when the child points at a friend to choose one, and when a new
+    friend says hello (Stage 8). The cat's temporary sound is still a purr; the final
+    sounds come in Stage 11.
+- **Tidying old clips.** `python -m tools.make_voice --tidy` deletes every clip that no
+  line needs now, in any voice a player can choose. Run for real, it left 1,188 clips
+  (Joelle's 1,184, and 4 of Daniel's samples that the game also uses), and none missing.
+- **Typed names.** RJC asked for a button to hear a typed name while it is typed, so the
+  child can check how it sounds and change it. That is now in `gameplay.md` ("First time
+  playing", step 5) and in Stage 8 of `PLAN.md`. Whether the change replaces the name
+  shown, or is kept as a second spelling used only for speaking, is `gameplay.md` Query
+  10. Stage 8 builds the names screen, so it does not hold up Stage 4. The speech code
+  already supports either answer.
+- **Documents.**
+  - `gameplay.md`, the eleventh draft:
+    - "Decided so far": the friend's sound, and that the voice can change later;
+    - "First time playing" and "Coming back": the friend introducing itself, and the
+      button to hear a typed name;
+    - each friend's word;
+    - two rows in "Suggestions and decisions";
+    - Query 10.
+  - `PLAN.md`: Stage 3 marked Done; the friend's sound; voice clips not committed; and
+    Stage 8's names.
+  - The `narration-pipeline` skill was rewritten to match what was built: clips made
+    when first needed, the friend's sound only on introductions, the narrator, and the
+    check.
+
+### RJC's questions, answered
+
+- **Should the audio be added to git?** No. The voice clips are made on this Mac from
+  `config/script.toml`, and git already ignores `assets/audio/voice/`, as RJC wants until
+  the game is finished. Whether to add them then is worth deciding later: another Mac
+  would need Joelle downloaded to make them itself. The friends' sounds and the chimes
+  are made in code, so there are no other sound files yet.
+- **Does changing `config/script.toml` change what is spoken?** Yes. The game reads the
+  script when it starts, so a changed line is spoken with its new words the next time
+  the game starts and the line comes up. Its new clip is made then, in about half a
+  second. Old clips stay in the folder until `--tidy` deletes them.
+- **Not audio, but missing from git:** the code folder `wizardcastle/speech/` (six
+  files) is not in the "finalise stage 3" commit, though the committed `app.py` needs
+  it. Nothing ignores it. RJC will need to add it, or the game in the commit will not
+  start.
+
+### Tests and checks
+
+New tests:
+- no animal sound before the friend speaks;
+- a friend introducing itself with its own sound first;
+- every friend's introduction, with "a" and "an";
+- tidying clips.
+
+`conda run -n py313 python -m pytest` gives 429 passed, with one warning (the lines not
+used yet), three runs in a row. `ruff check` passes, `ruff format --check` reports nothing
+to change, and lines are within the limits.
+
+### Stage 3 is complete
+
+All eight tasks are done, both queries are answered, and RJC has listened to the voice and
+accepted it. Stage 3 is marked complete in its stage document and in `PLAN.md`. Nothing a
+child sees changed in Prompt 2, so the screen-check pictures and the accessibility review
+from Prompt 1 still stand. The introduction is spoken and captioned like every other line.
+
+Carried forward:
+- **To Stage 4:** the caption's corner, facts not captioned, and the counting in step with
+  the voice (see Prompt 1's "Carried forward").
+- **To Stage 8:** each friend introducing itself; the button to hear a typed name; and
+  `gameplay.md` Query 10.
+- **To Stage 10:** the voice and caption settings.
+- **To Stage 11:** the final friends' sounds, such as the cat's meow.
+
+The Stage 4 document is `claude_prompts/WCD_basegame_stage4.md`, with two queries for RJC:
+how the round screen is laid out, and what the friend does when a child waits on a
+question.
+
+Nothing is committed. A good point to commit is now, including `wizardcastle/speech/`.

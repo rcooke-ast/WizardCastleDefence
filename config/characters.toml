@@ -24,6 +24,8 @@
 # - If the voice says a wizard's name or a friend's kind wrongly, add a
 #   "sounds_like" line with a spelling the voice says rightly, such as
 #   sounds_like = "Roe-an". The name still shows as written (Stage 3).
+# - Each friend's "says" is the word the friend says when it introduces
+#   itself, after its sound: "Meow... I'm a cat!" (RJC, Stage 3, Prompt 2).
 # - Keep the text plain: letters, numbers, spaces, and simple punctuation.
 # - The order of the levels is not set here. It is in gameplay.md for now, and
 #   will move to the tuning file (config/tuning.toml) in Stage 1.
@@ -257,6 +259,7 @@ kind = "cat"
 picture = "friend_cat.png"
 look = "A small, round ginger cat with cream paws and a long curly tail."
 sound = "A soft purr."
+says = "Meow"
 status = "approved"
 
 [[friend]]
@@ -264,6 +267,7 @@ kind = "bat"
 picture = "friend_bat.png"
 look = "A round, fluffy lavender fruit bat, wings folded like a cape."
 sound = "A tiny, happy squeak."
+says = "Squeak, squeak"
 status = "approved"
 
 [[friend]]
@@ -271,6 +275,7 @@ kind = "baby dragon"
 picture = "friend_dragon.png"
 look = "A mint-green baby dragon with tiny wings and a curled tail. No fire."
 sound = "A little puff of warm air, like a happy sigh."
+says = "Puff, puff"
 status = "approved"
 
 [[friend]]
@@ -278,6 +283,7 @@ kind = "owl"
 picture = "friend_owl.png"
 look = "A round owl with soft brown and cream feathers and big round eyes."
 sound = "A soft hoot."
+says = "Hoo, hoo"
 status = "approved"
 
 [[friend]]
@@ -285,6 +291,7 @@ kind = "dog"
 picture = "friend_dog.png"
 look = "A sandy-gold puppy with long, floppy caramel ears and a wagging tail."
 sound = "A soft, happy woof."
+says = "Woof, woof"
 status = "approved"
 
 [[friend]]
@@ -292,6 +299,7 @@ kind = "rabbit"
 picture = "friend_rabbit.png"
 look = "A soft grey rabbit with long ears and a fluffy cream tail."
 sound = "A quick, soft sniff-sniff."
+says = "Sniff, sniff"
 status = "approved"
 
 [[friend]]
@@ -299,6 +307,7 @@ kind = "unicorn"
 picture = "friend_unicorn.png"
 look = "A young cream unicorn with a golden horn and a pink and sky-blue mane."
 sound = "A soft twinkle of little bells."
+says = "Neigh"
 status = "approved"
 
 [[friend]]
@@ -306,6 +315,7 @@ kind = "panda"
 picture = "friend_panda.png"
 look = "A round panda cub in cream and soft charcoal."
 sound = "A happy little munch."
+says = "Munch, munch"
 status = "approved"
 
 [[friend]]
@@ -313,6 +323,7 @@ kind = "penguin"
 picture = "friend_penguin.png"
 look = "A small, round slate-blue and cream penguin with orange feet."
 sound = "A cheerful little honk."
+says = "Honk, honk"
 status = "approved"
 
 [[friend]]
@@ -320,4 +331,5 @@ kind = "elephant"
 picture = "friend_elephant.png"
 look = "A young blue-grey elephant with big round ears and a curled-up trunk."
 sound = "A gentle, quiet trumpet."
+says = "Toot, toot"
 status = "approved"

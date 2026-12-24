@@ -57,23 +57,28 @@ def test_the_test_screen_speaks_when_it_opens(pygame_ready):
     assert not narrator.speaking
 
 
-def test_the_friends_sound_comes_first_but_not_before_every_line(
-    pygame_ready,
-):
+def test_no_animal_sound_comes_before_the_friend_speaks(pygame_ready):
     app = make_app()
     narrator = app.narrator
     run_until_quiet(narrator)
-    run_for(narrator, narrators.FRIEND_SOUND_AFTER_QUIET)
     played = recorder(app)
-    purr = app.audio.sound('friend_cat')
     narrator.say_line('shield.start')
-    assert played == [purr]  # the little sound, then the words
-    run_for(narrator, purr.get_length() + 0.05)
+    narrator.update(STEP)
+    assert len(played) == 1  # the words only (RJC, Stage 3, Prompt 2)
+    assert played[0] is not app.audio.sound('friend_cat')
+
+
+def test_a_friend_introduces_itself_with_its_sound(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    played = recorder(app)
+    owl = next(f for f in app.characters.friends if f.kind == 'owl')
+    narrator.introduce(owl)
+    hoot = app.audio.sound('friend_owl')
+    assert played == [hoot]  # its own sound first
+    assert narrator.caption == "Hoo, hoo... I'm an owl!"
+    run_for(narrator, hoot.get_length() + 0.05)
     assert len(played) == 2 and narrator.state == narrators.PLAYING
-    run_for(narrator, 2)
-    # Straight after, the next line has no little sound first.
-    narrator.say_line('shield.by_yourself')
-    assert len(played) == 3 and played[-1] is not purr
 
 
 def test_speeches_are_said_one_after_another(pygame_ready):
@@ -81,13 +86,12 @@ def test_speeches_are_said_one_after_another(pygame_ready):
     narrator = app.narrator
     played = recorder(app)
     run_until_quiet(narrator)
-    run_for(narrator, narrators.FRIEND_SOUND_AFTER_QUIET)
     played.clear()
     narrator.say(
         Speech.same('One.'), Speech.same('Two.'), Speech.same('Three.')
     )
     run_until_quiet(narrator)
-    assert len(played) == 4  # the little sound and three clips
+    assert len(played) == 3
     assert narrator.last.caption == 'One. Two. Three.'
 
 

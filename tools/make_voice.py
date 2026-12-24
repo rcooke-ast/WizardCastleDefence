@@ -10,9 +10,14 @@ run -n py313`` in front of each command):
     python -m tools.make_voice                 # make every missing clip
     python -m tools.make_voice --check         # count what is missing
     python -m tools.make_voice --voice Daniel  # for another voice
+    python -m tools.make_voice --tidy          # delete clips not needed
 
-The clips go in assets/audio/voice/, which git ignores. That folder can
-be emptied at any time: the clips are simply made again.
+The clips go in assets/audio/voice/, which git ignores. Changing a line
+in config/script.toml leaves its old clip behind, so --tidy deletes
+every clip that no line needs now, in any voice a player can choose.
+Clips for names children have typed go too, and are made again when
+they are next needed. The folder can even be emptied: every clip is
+simply made again.
 """
 
 import argparse
@@ -44,9 +49,20 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--voice', help='a voice other than the default')
+    parser.add_argument('--tidy', action='store_true')
     args = parser.parse_args(argv)
 
     tuning = config.load_tuning()
+    if args.tidy:
+        maker = voices.ClipMaker(workers=0)
+        speeches = everything_to_say()
+        keep = {
+            maker.path(voice, tuning.voice_words_per_minute, s.spoken)
+            for voice in tuning.voice_choices
+            for s in speeches
+        }
+        print(f'Deleted {maker.tidy(keep)} clips no line needs now.')
+        return 0
     voice = args.voice or tuning.voice_default
     rate = tuning.voice_words_per_minute
     if voice not in voices.installed_voices():
