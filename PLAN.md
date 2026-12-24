@@ -123,11 +123,12 @@ narration.
 
 **Skills:** `narration-pipeline`, `audio-cues`, `child-copy`.
 
-**RJC input:** choose the voice. Of the UK voices on this Mac now, only Daniel sounds
-natural. Before this stage, RJC could download one or two Enhanced or Premium UK voices
-(System Settings, Accessibility, Spoken Content, System voice, Manage Voices) to compare,
-and this stage checks that the narration tool can use them. Recorded human voices could
-replace it later.
+**RJC input:** the queries in `claude_prompts/WCD_basegame_stage3.md`: which voice, and
+how fast (Query 1), and whether captions can be turned off (Query 2). Of the UK voices on
+this Mac now, only Daniel sounds natural. RJC could download one or two Enhanced or
+Premium UK voices (System Settings, Accessibility, Spoken Content, System voice, Manage
+Voices) to compare, and this stage checks that the narration tool can use them. Recorded
+human voices could replace it later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
