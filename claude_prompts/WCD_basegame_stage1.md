@@ -202,7 +202,7 @@ The grown-ups area (Stage 10) can show where it is. The alternative is a `saves/
 inside the project, ignored by git. It is easier to find and back up, but it sits next
 to the code.
 
-RJC:
+RJC: Let's instead make a folder in `~/.WizardCastleDefence/` for the saves. It is hidden, so children won't see it, and it is easier to find than `~/Library/Application Support/`. It is also outside the project folder, so switching or reverting a branch can never touch a child's progress, and it can never be committed by mistake. It also won't be in an application bundle folder, so this is preferred.
 
 ### Query 2: A `.gitignore` file
 
@@ -220,7 +220,7 @@ You would then unstage the two `.DS_Store` files with
 `git restore --staged .claude/skills/.DS_Store assets/images/.DS_Store`. Say if you
 would rather keep `.idea/` in git.
 
-RJC:
+RJC: Yes, please add the `.gitignore` file with the recommended entries, and unstage the two `.DS_Store` files. I prefer to keep `.idea/` out of git.
 
 ### Query 3: Where the speaker, settings, and pause buttons go
 
@@ -231,8 +231,8 @@ top centre, as in `assets/art_prompts/scene/check_shield_layout.png`. The altern
 all three buttons together in the top right. That leaves the left side free, but puts
 the speaker button further from the words it reads.
 
-RJC:
+RJC: I agree with this plan.
 
 ## Prompts
 
-> RJC will be responsible for writing this section.
+1. I have responded to your queries. Please read my responses to your queries and ask further questions if you need clarification. Then, please implement all tasks in order. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond.
