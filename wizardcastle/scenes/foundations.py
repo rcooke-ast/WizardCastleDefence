@@ -11,9 +11,9 @@ the settings button only makes a soft tap.
 import pygame
 
 from wizardcastle import text
-from wizardcastle.canvas import CANVAS_WIDTH, Canvas
+from wizardcastle.canvas import Canvas
 from wizardcastle.scenes.base import Scene
-from wizardcastle.ui import layout
+from wizardcastle.ui import layout, scenery
 from wizardcastle.ui.button import Button, ButtonGroup
 
 MESSAGE_LINE = 'test_screen.message'
@@ -57,15 +57,7 @@ class FoundationsScreen(Scene):
 
     def draw(self, canvas: Canvas) -> None:
         theme = self.theme
-        canvas.draw_rect(
-            theme.colour('sky'), (0, 0, CANVAS_WIDTH, layout.SKY_STRIP)
-        )
-        self.picture(
-            canvas,
-            'scene/field',
-            layout.FIELD.topleft,
-            width=layout.FIELD.width,
-        )
+        scenery.draw_field(canvas, theme, self.app.assets)
         self.picture(
             canvas,
             'scene/castle',
@@ -74,7 +66,7 @@ class FoundationsScreen(Scene):
             anchor='midbottom',
         )
         self._draw_message(canvas)
-        self._draw_steps(canvas)
+        scenery.draw_steps(canvas, theme, self.app.assets, CURRENT_STEP)
         self.buttons.draw(canvas, theme, self.app.assets)
 
     def _draw_message(self, canvas: Canvas) -> None:
@@ -102,19 +94,3 @@ class FoundationsScreen(Scene):
             (panel.x + padding, panel.y + padding),
             max_width=width,
         )
-
-    def _draw_steps(self, canvas: Canvas) -> None:
-        theme = self.theme
-        for number, step in enumerate(layout.STEPS):
-            rect = layout.step_rect(number)
-            if number == CURRENT_STEP:
-                canvas.draw_circle(
-                    theme.colour('highlight'), rect.center, rect.width * 0.62
-                )
-            self.picture(
-                canvas,
-                f'icons/icon_step_{step}',
-                rect.center,
-                width=rect.width,
-                anchor='center',
-            )

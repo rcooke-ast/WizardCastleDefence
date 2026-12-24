@@ -15,10 +15,16 @@ wands", "School check practice") has the agreed rules; read it before changing a
 - One question at a time. The fact is written large (`6 × 7`) and spoken by the friend
   ("six times seven"). The speaker button repeats it whenever the child presses it.
 - The child answers on a big number pad laid out like a phone (1, 2, 3 on the top row),
-  with "rub out" and a tick. The typed answer shows large and can be changed until the
-  tick is pressed. Number keys, Backspace, and Enter work too.
-- There is no time limit and nothing moves while the child thinks. If the child goes
-  quiet, one gentle prompt is enough. A pause is normal.
+  with "rub out" and a tick. The typed answer shows large in a box in the question itself
+  (`6 × 7 = ?`), and can be changed until the tick is pressed. Number keys, Backspace,
+  and Enter work too. Enter is the tick, unless the child moved round the pad with the
+  keyboard.
+- There is no time limit and nothing moves while the child thinks. In the wand round, a
+  child who waits 15 quiet seconds hears once "Take your time. You can press Help if you
+  like.", and Help glows on and off (RJC, Stage 4, Query 2). A pause is normal.
+- The screen layout is shared by both rounds (RJC, Stage 4, Query 1): the fact on the
+  left, the pad in the middle, the castle on the right. The answer to copy is always on
+  the top line in a gold box, and the child's answer on the line below.
 - Progress is saved after every answer, so a child can stop at any moment and return to
   exactly the same question.
 
@@ -45,7 +51,9 @@ answer.
   This is not counted as a mistake.
 - **One Help button.** Each press goes one step further: the picture, then three choices
   from the same times table (never trick answers such as swapped digits), then the
-  friend's explanation, which counts up to the answer (see `quantity-visuals`). Help
+  friend's explanation, which counts up to the answer (see `quantity-visuals`). A choice
+  goes into the answer box, and the tick confirms it. Resting on a choice says its
+  number. The shield round has no Help button: the answer is there to copy. Help
   stops as soon as the child gets the answer. It never costs anything the child can see;
   the heatmap notes it, so the fact comes back sooner (`progress-mastery`).
 - For a turn-around fact, the friend says so: "Remember, `3 × 4` is the same as `4 × 3`!"
@@ -66,7 +74,10 @@ is not decided yet: the real check has none, so raise it as a query in Stage 10.
 ## Build it so it can be tested
 
 Write the question flow as a small state machine with no drawing (showing, answering,
-checking, each Help step, done) that reports results to the learning engine. Test that
+checking, each Help step, done) that reports results to the learning engine. As built in
+Stage 4, it is `wizardcastle/play/questions.py` (the spells, the questions, the counting,
+and the wait), shown by `wizardcastle/scenes/round.py`, with the loop's place kept in
+`wizardcastle/play/journey.py`. Test that
 every path ends with the right answer, that swapped digits are handled, that Help goes
 in order, and that the child can never get stuck.
 

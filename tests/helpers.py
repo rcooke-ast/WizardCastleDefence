@@ -28,8 +28,8 @@ def key(app: App, key_code: int, mod: int = 0) -> None:
     app.handle_event(pygame.event.Event(pygame.KEYDOWN, key=key_code, mod=mod))
 
 
-def click(app: App, logical_position) -> None:
-    """Click at a logical position, sent as the window would send it."""
+def window_position(app: App, logical_position) -> tuple[float, float]:
+    """Where a logical position is in the window, as the window says."""
     display = app.display
     x = (
         logical_position[0] * display.scale + display.canvas_rect.x
@@ -37,5 +37,23 @@ def click(app: App, logical_position) -> None:
     y = (
         logical_position[1] * display.scale + display.canvas_rect.y
     ) / display.pixels_per_point
+    return x, y
+
+
+def click(app: App, logical_position) -> None:
+    """Click at a logical position, sent as the window would send it."""
+    position = window_position(app, logical_position)
     for kind in (pygame.MOUSEBUTTONDOWN, pygame.MOUSEBUTTONUP):
-        app.handle_event(pygame.event.Event(kind, pos=(x, y), button=1))
+        app.handle_event(pygame.event.Event(kind, pos=position, button=1))
+
+
+def point_at(app: App, logical_position) -> None:
+    """Move the mouse to a logical position."""
+    app.handle_event(
+        pygame.event.Event(
+            pygame.MOUSEMOTION,
+            pos=window_position(app, logical_position),
+            rel=(0, 0),
+            buttons=(0, 0, 0),
+        )
+    )

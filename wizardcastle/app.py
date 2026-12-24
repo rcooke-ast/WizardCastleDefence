@@ -4,10 +4,12 @@ The loop moves the game on in fixed steps of 1/60 of a second, whatever
 the frame rate, so a slow frame never changes how the game plays. Pause
 opens from every screen, and every way of leaving the game saves first.
 The friend speaks through the narrator, and its captions are drawn over
-every screen (Stage 3).
+every screen (Stage 3). The game opens straight into the child's current
+step of the loop, and everything is saved after every answer (Stage 4).
 """
 
 import logging
+from datetime import date
 
 import pygame
 
@@ -15,6 +17,7 @@ from wizardcastle import config, text
 from wizardcastle.assets import Assets
 from wizardcastle.audio import Audio
 from wizardcastle.display import Display
+from wizardcastle.play.journey import Journey
 from wizardcastle.saves import Profile, SaveStore
 from wizardcastle.scenes.manager import SceneManager
 from wizardcastle.scenes.pause import PauseMenu
@@ -68,6 +71,12 @@ class App:
         self.audio = audio or Audio(self.settings)
         self.script = script or scripts.load_script()
         self.narrator = self._make_narrator()
+        # Where the child is in the loop, with the learning engine.
+        today = date.today()
+        self.journey = Journey(
+            tuning, today, self.profile.progress, self.profile.play
+        )
+        self.journey.start_session(today)
         self.scenes = SceneManager()
         self.running = False
         self.closing = False
@@ -94,9 +103,10 @@ class App:
         app = cls(
             display, tuning, characters, SaveStore(), Assets(), script=script
         )
-        from wizardcastle.scenes.foundations import FoundationsScreen
-
-        app.scenes.switch(FoundationsScreen(app))
+        # Until the title screens come (Stage 8), the game opens
+        # straight into the child's current step.
+        app.journey.resume()
+        app.show_current_step()
         # Make any missing clips in the background, so the friend rarely
         # keeps a child waiting.
         app.narrator.warm_up(app.everything_to_say())
@@ -157,6 +167,15 @@ class App:
         self.narrator.voice = self._choose_voice()
         self.narrator.captions = self.settings.captions
 
+    # --- The play loop
+    # --------------------------------------------------
+
+    def show_current_step(self) -> None:
+        """Show the screen for the child's step in the loop."""
+        from wizardcastle.scenes.play import screen_for_step
+
+        self.scenes.switch(screen_for_step(self))
+
     # --- The loop -----------------------------------------------------
 
     def run(
@@ -180,22 +199,24 @@ class App:
                 self.handle_event(event)
             waiting += min(elapsed, LONGEST_CATCH_UP)
             while waiting >= STEP and self.running:
-                self.scenes.update(STEP)
-                self.narrator.update(STEP)
-                self.game_time += STEP
+                self.tick()
                 waiting -= STEP
-                if self.closing:
-                    self._closing_time += STEP
-                    if (
-                        not self.narrator.busy
-                        or self._closing_time >= LONGEST_GOODBYE
-                    ):
-                        self.running = False
             if self.running:
                 self.draw()
             frames += 1
             if max_frames is not None and frames >= max_frames:
                 break
+
+    def tick(self, dt: float = STEP) -> None:
+        """Move the game on by one step, without drawing. Tests use this
+        to play quickly."""
+        self.scenes.update(dt)
+        self.narrator.update(dt)
+        self.game_time += dt
+        if self.closing:
+            self._closing_time += dt
+            if not self.narrator.busy or self._closing_time >= LONGEST_GOODBYE:
+                self.running = False
 
     def handle_event(self, event) -> None:
         if event.type in (pygame.QUIT, pygame.WINDOWCLOSE):
@@ -249,6 +270,9 @@ class App:
             self.scenes.push(PauseMenu(self))
 
     def save(self) -> None:
+        """Save the settings, progress, and place in the loop."""
+        self.profile.progress = self.journey.progress()
+        self.profile.play = self.journey.to_dict()
         self.store.save_profile(self.profile)
         self.store.save_last_profile(self.profile.id)
 

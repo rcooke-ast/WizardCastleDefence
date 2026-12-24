@@ -46,8 +46,9 @@ def test_saved_files_are_readable_and_versioned(save_dir):
     data = json.loads(
         (save_dir / 'profiles' / f'{profile.id}.json').read_text()
     )
-    assert data['version'] == 2
+    assert data['version'] == 3
     assert data['settings']['font'] == 'andika'
+    assert data['play'] == {}
 
 
 def test_saving_leaves_no_half_written_file(save_dir):

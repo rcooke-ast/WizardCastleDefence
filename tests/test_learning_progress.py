@@ -67,8 +67,9 @@ def test_a_stage_1_profile_is_upgraded_with_nothing_lost(save_dir):
     assert profile.settings.reduce_motion is True
     assert profile.created == '2026-12-24'
     assert profile.progress == {}
+    assert profile.play == {}
     store.save_profile(profile)
-    assert json.loads(path.read_text())['version'] == 2
+    assert json.loads(path.read_text())['version'] == 3
 
 
 def test_a_new_profile_starts_at_the_first_level():

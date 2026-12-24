@@ -72,7 +72,8 @@ TEXT_ROLES = {
     'body': 1.0,
     'button': 1.0,
     'heading': 1.25,  # at least 20% bigger than body text
-    'fact': 3.0,  # a times tables fact on a question screen
+    'fact': 3.0,  # a times tables fact, up to SIZES['fact_largest']
+    'key': 1.6,  # a digit on the number pad, and Help's three choices
 }
 LINE_SPACING = 1.5  # line height, as a multiple of the text size
 LETTER_SPACING = (
@@ -99,6 +100,13 @@ SIZES = {
     'caption_width': 1500,  # the widest the caption's words can be
     'caption_letters': 36,  # its width, in text sizes, if narrower
     'glow': 12,  # how far the speaker button's glow reaches past it
+    # The question screens (Stage 4).
+    'fact_largest': 96,  # the largest a fact is written, at any text size
+    'pad_key': 128,  # each key of the number pad
+    'pad_gap': 18,  # the gap between the keys
+    'castle': 360,  # the castle on the right of the round screen
+    'wand_spark': 54,  # each spark in the wand's row
+    'upgrade_button': 300,  # each of the three upgrade buttons
 }
 WASH_ALPHA = (
     190  # how strongly the pause menu covers the screen behind it (0 to 255)

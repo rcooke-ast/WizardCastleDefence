@@ -4,13 +4,15 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** eleventh draft, 24 December 2026, updated with RJC's answers to the Stage 3
-queries and Prompt 2 (`claude_prompts/WCD_basegame_stage3.md`). It follows question
-sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8.
-Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals
-for RJC to change. Query 10, on a typed name that sounds wrong, is open. New queries go in
-"Queries", near the end of this file, just before "Record of RJC's answers", each with its
-own heading.
+**Status:** twelfth draft, 24 December 2026, updated with RJC's answers to the Stage 4
+queries (`claude_prompts/WCD_basegame_stage4.md`) and the rounds as built. It follows
+question sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1
+to 8. Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's
+proposals for RJC to change. Query 10, on a typed name that sounds wrong, is open here.
+Two details of the rounds are open in the Stage 4 document: what happens when a child
+waits in the shield round (Query 3), and swapped digits again and again (Query 4). New
+queries go in "Queries", near the end of this file, just before "Record of RJC's answers",
+each with its own heading.
 
 ## The game in a few sentences
 
@@ -41,6 +43,16 @@ and a new kind of baddie.
 - **Help** goes one step further with each press: the picture, then three answer choices,
   then the friend's explanation, which ends with the answer. A mistake moves to the next
   step by itself.
+- **The round screen** (RJC, Stage 4, Query 1): the fact on the left, with the answer box
+  in the question itself (`6 × 7 = ?`), the number pad in the middle, and the castle with
+  its shield and the wand's sparks on the right, so the eyes move from the question, to
+  the pad, to the reward. The answer to copy is always on the top line, in a gold box, and
+  the child's answer on the line below. Nothing moves while the child is thinking. RJC is
+  checking the pictures of every step.
+- **A child who waits on a question** (RJC, Stage 4, Query 2): after 15 seconds with
+  nothing typed, the friend says once, "Take your time. You can press Help if you like.",
+  and the Help button glows on and off until it is pressed or the question ends. The
+  friend doesn't say it again. With reduce motion on, Help glows steadily instead.
 - **No tricks and no split pictures.** Facts are committed to memory through repetition.
   The explanation shows the groups of sparks and counts them up one row at a time.
 - When a question is asked, the fact is always spoken as "six times seven". "Six groups of
@@ -298,7 +310,9 @@ round in level 1 and up to 2 in every other level. A level needs one battle for 
 shield round that teaches new facts, plus one more, so that the last new facts are
 practised in two wand rounds. Level 1 needs one battle more again: a wand round has room
 for only 2 of the 4 new facts from the round before, so the others wait a round (found by
-the simulated children in Stage 2). Mixed battles do not change this, because their shield
+the simulated children in Stage 2, playing three battles at a sitting). In one long
+sitting, level 1 can take 4 battles, because only a sitting's first shield spell must be a
+known fact (found in Stage 4). Mixed battles do not change this, because their shield
 rounds still teach new facts. That makes at least 52 battles in the whole game, for a
 child who is always right. A child who needs more practice plays more battles in a level
 before moving on, by design: in Stage 2's simulations, a child who started weak but
@@ -414,9 +428,13 @@ This is where new facts are taught. It follows RJC's design.
   2. **Copy it.** `1 × 1 = ?` appears in the centre, and the child types the answer while
      it is still showing at the top.
   3. **Remember it.** The friend says "Now try it by yourself!" The answer at the top
-     disappears, and the child answers again.
+     disappears, with its picture, and the child answers again.
 - If the child slips on step 3, the answer comes back at the top and they copy it again.
-  There is never a buzzer, a red cross, or the word "wrong".
+  There is never a buzzer, a red cross, or the word "wrong". A copy that doesn't match
+  gets "Look at the top. Type the same number."
+- A fact seen before the other way round says so after its answer: "Six times seven is
+  forty-two. Six times seven is the same as seven times six! Now you try!"
+- The shield round has no Help button, because the answer is there to copy.
 - Each finished shield spell makes the shield over the castle grow. When the round
   is done, the friend says "You now have a protective shield! Now let's charge your
   wands!"
@@ -452,7 +470,13 @@ This is where facts are practised from memory.
   with "rub out" and a tick to confirm. The typed answer shows large, and the child can
   change it before pressing the tick. Number keys, Backspace, and Enter work too.
 - **Swapped digits** (24 for 42) get "Those are the right numbers! Look at the order." This
-  does not count as a mistake.
+  does not count as a mistake. The 24 stays in the box, paler, to look at, and the next
+  digit typed starts a fresh answer.
+- A right answer gets a cheer from the friend ("Well done!", "Brilliant!") and a soft
+  chime, and one spark on the wand fills. After Help, the cheer is "Good try! You got
+  there."
+- Enter means the tick, unless the child has moved round the pad with the keyboard: then
+  Enter presses the key with the focus ring.
 
 ### Help
 
@@ -461,13 +485,17 @@ next step by itself. Help stops as soon as the child gets the answer.
 
 1. **The picture.** Rows of sparks appear: `6 × 7` is six rows of seven. Small gaps after
    every fifth spark and every fifth row show groups of five without counting.
-2. **Three choices.** Three answers from the same times table replace the number pad (for
-   `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42.
+2. **Three choices.** Three answers from the same times table replace the number keys (for
+   `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42. Pressing one
+   puts it in the answer box, and the tick confirms it, as with the number pad. Resting
+   the mouse on a choice, or moving to it with the keyboard, says its number.
 3. **Please explain.** The friend says "Six times seven means six groups of seven sparks."
    Then: "Let's count up in sevens!" Each row lights up in turn, with its running total
    written beside it, as the friend counts: "Seven... fourteen... twenty-one...
-   twenty-eight... thirty-five... forty-two! Six times seven is forty-two." The child then
-   types 42.
+   twenty-eight... thirty-five... forty-two! Six times seven is forty-two." Then `6 × 7 =
+   42` shows at the top, to copy, and the friend says "Now you type it in." Pressing Help
+   again says the explanation again. With reduce motion on, the rows light by brightening
+   only.
 
 Help never costs the child anything they can see. The heatmap notes it, so the fact comes
 back sooner, later in the same session.
@@ -476,9 +504,12 @@ back sooner, later in the same session.
 
 - When the wand is full, the child picks one upgrade from three picture buttons: Stronger
   (each spell pops more bubbles), Further (spells reach further), and More often (spells
-  are cast more often).
-- The friend stays quiet at first. If the child waits a while, the friend explains the
-  three choices. If they still wait, the friend suggests one.
+  are cast more often). Under each picture, three small circles fill as it is chosen in
+  the level, so there are no numbers.
+- The friend says "Your wand is full! Choose an upgrade." and then stays quiet. If the
+  child waits a while (15 seconds), the friend explains the three choices. If they still
+  wait (30 seconds), the friend suggests one, chosen least so far, and it glows. Resting
+  the mouse on a choice, or moving to it with the keyboard, says what it does.
 - Upgrades apply to all the wizards in the battle and show clearly, but they do not decide
   how the battle goes, because the battle balances itself. They give the child a choice
   and a sense of control.
@@ -751,6 +782,9 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | Lines made when first needed, so text changes and typed names are spoken straight away (RJC, Stage 3) | Agreed |
 | Captions on to start, with a setting to turn them off, and the speaker button mouse first (RJC, Stage 3) | Agreed |
 | A friend's sound only when it introduces itself: "Meow... I'm a cat!" (RJC, Stage 3) | Agreed |
+| The round screen: the fact, then the pad, then the castle, left to right (Stage 4) | Agreed in Stage 4 (Query 1); RJC is checking the pictures |
+| One gentle word, and Help glowing on and off, when a child waits on a question (Stage 4) | Agreed in Stage 4 (Query 2) |
+| Help's choices and the upgrades spoken when the child rests on them | Proposed in Stage 4 |
 | A button to hear a typed name, and change its spelling (RJC, Stage 3) | Agreed; how the change works is Query 10 |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |

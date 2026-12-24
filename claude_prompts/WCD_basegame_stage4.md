@@ -1,5 +1,9 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 4
 
+**Status:** all nine tasks done, 24 December 2026 (Prompt 1). Waiting for RJC to try it,
+to look at the screen-check pictures, and to answer Queries 3 and 4. The log is
+`claude_prompts/logs/WCD_basegame_stage4_log.md`.
+
 **Stage 4 — Charging the shield and the wands (first playable).** The question screens,
 which are the heart of the learning. A child will see them hundreds of times, so they
 must behave the same way every time, ask for one thing at a time, and make a mistake feel
@@ -187,50 +191,71 @@ with `screen-check` in both fonts, every text size, and every colour simulation.
 ## Queries
 
 Each query has Claude's recommendation and an RJC line. A query keeps its number until it
-is settled.
+is settled. Queries 1 and 2 were settled in Prompt 1 (see the record below). Queries 3 and
+4 came from the checks at the end of Prompt 1. Neither holds anything up: until RJC
+answers, the game works as it does now, and the speaker button and Help are always there.
 
-### Query 1: How the round screen is laid out
+### Query 3: A child who waits in the shield round
 
-The question screens are where children spend most of their time, so their layout matters
-more than any other. `gameplay.md` says the shield grows over the castle as each shield
-spell is finished, so the castle needs to be in view.
+RJC's answer to Query 2 covers the wand round, where the friend says "Take your time. You
+can press Help if you like." and Help glows on and off. The shield round has no Help
+button, because the answer is shown to copy, so those words don't fit there. At the
+moment, the friend says nothing in the shield round however long a child waits, and the
+speaker button repeats the last thing said.
 
-Recommendation, on the same calm field as the Stage 1 test screen, with nothing moving:
-- **On the left,** a large panel with the fact (with its answer and picture when they
-  show) and the typed answer below it. Help's picture appears here too.
-- **In the middle,** the number pad, or Help's three choices in its place.
-- **On the right,** the castle with its shield, and the wand's row of sparks beneath it.
-- **Along the top,** the speaker, the strip of steps, pause, and settings, as now.
-- **In the bottom left corner,** the friend and its caption.
+Recommendation: after the same quiet wait (15 seconds, `first_wait_seconds`), the friend
+says the step's instruction once more, and nothing after that:
+- **copying** (and copying again after a slip): "Take your time. Copy the answer from the
+  top.", and the gold answer at the top glows on and off, as Help does in the wand round;
+- **remembering:** "Take your time. Try it by yourself."
 
-The child's eyes move left to right: the question, then the pad, then the reward. The
-alternative is the question alone on a plain background, with a small castle in a corner,
-which is calmer still but shows the shield growing less clearly. Either way, Claude will
-send `screen-check` pictures of each step for RJC to look at before the stage ends.
+The alternative is to say nothing in the shield round.
 
-RJC: This sounds good, but we need to see the views to make sure they don't look too cluttered, everything should look simple and in a logical place. Please do send `screen-check` pictures that I can offer feedback on to ensure that the layout is clear and simple for children to understand.
+RJC: I agree with your recommendation.
 
-### Query 2: A child who waits on a question
+### Query 4: Swapped digits again and again
 
-`gameplay.md` says what the friend does when a child waits while choosing an upgrade or
-placing a wizard, but not when a child waits on a question. A child with ADHD may have
-drifted off, and a child with dyscalculia may be stuck but not want to press Help. But a
-prompt must never feel like being hurried.
+Swapped digits (24 for 42) get "Those are the right numbers! Look at the order." and don't
+count as a mistake, so Help doesn't move on (`gameplay.md`, "A question"). A child who
+doesn't understand "the order" could type 24 again and again, and hear the same words each
+time. Help is always there, but the child might not think of it.
 
-Recommendation: if nothing has been typed after 15 seconds (the tuning file's
-`first_wait_seconds`), the friend says once, "Take your time. You can press Help if you
-like.", and the Help button glows softly. Nothing more after that, however long the child
-waits: no repeats and no countdown. Waiting is never counted against the child, and an
-answer that took over 30 seconds is already left out of answer speed.
+Recommendation: the first swap on a question works as now. If the same question gets
+swapped digits a second time, the friend says the same words, and the picture (Help's
+first step) appears by itself. That counts as Help, so the fact comes back a little
+sooner, but the child never sees it as a mistake.
 
-The alternative is no prompt at all, because the Help button is always there.
+The alternative is to leave it as it is: a swap never moves Help on.
 
-RJC: I agree, after 15s of no response, the friend mentions exactly the phrase you have written, and the help button glows on and off. After that, the friend does not speak but the help button continues to glow on and off. 
+RJC: I agree with your recommendation. Let's see how it feels in playtesting. Eventually, it would be useful to write a list of tasks that you would like me to playtest, so that I can focus on those tasks and give you direct feedback on them. If there was a way to run the game, and you provide instructions for me to follow, I could give you feedback. This sounds like an example that needs to be playtested.
 
 ### Record of RJC's answers
 
 RJC's words, kept as written.
 
+#### Prompt 1
+
+- Query 1, How the round screen is laid out: "This sounds good, but we need to see the
+  views to make sure they don't look too cluttered, everything should look simple and in a
+  logical place. Please do send `screen-check` pictures that I can offer feedback on to
+  ensure that the layout is clear and simple for children to understand." (Built as
+  recommended. The answer box is part of the question, `6 × 7 = ?`, so the typed answer
+  is where the child is already looking. In both rounds, the fact with its answer to copy
+  is always on the top line, in a gold box, and the child's answer is always on the line
+  below, so nothing moves between the steps. In the wand round, the top line stays empty
+  until Help's explanation shows the answer. The pictures of every step are in
+  `screen_checks/overview.png`, with each step at every text size and font, and as seen
+  with colour blindness, in its own folder.)
+- Query 2, A child who waits on a question: "I agree, after 15s of no response, the friend
+  mentions exactly the phrase you have written, and the help button glows on and off. After
+  that, the friend does not speak but the help button continues to glow on and off." (Only
+  quiet time counts: not while the friend is speaking, and anything the child types or
+  presses starts the wait again. The glow goes on and off once every 2 seconds, slowly
+  enough never to flash, until Help is pressed or the question ends. With reduce motion on,
+  Help glows steadily instead. The shield round has no Help button, so what happens there
+  became Query 3.)
+
 ## Prompts
 
 1. I have responded to your queries. Please read my responses to your queries and ask further questions if you need clarification. Then, please implement all tasks in order. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond.
+2. For now, let's keep with Joelle for the playtesting and preparation. However, I have discovered that Microsoft Azure text to speech is an excellent utility to generate high quality audio files for the game, eventually. We would be allowed to generate 500000 characters per month for free. Perhaps, once we've decided on the wizard names to use and finalised the `script.toml` file, we can generate the audio files using Microsoft Azure and use them in the game. Please make a note that we will use Microsoft Azure to generate all the audio files for the game, and store them in the `assets/audio/` folder. The only issue with this is that the player's name cannot be made dynamically. It's OK, because I can just save one player name for the moment, as this will be the child that uses the game the most. Also, I have responded to query 3 and query 4, so please read my responses to those queries and implement them in the game. I have also playtested the game, and it worked well. There is a good variety of "Well done!" and "Good job!" cheers, and the friend is very encouraging. The only issue I encountered was when I fully charged the wand. The screen went to the upgrade screen, and my mouse hovered over one of the options and it cut off the explanation of what the player needs to do now, so it's not clear what the upgrade does. It would be good to make sure that no speech can be spoken while another speech is being spoken. That way, the player can hear the full explanation of what to do next. Please make sure that no speech can be spoken while another speech is being spoken, both for this example and for other instances of this during other parts of the game.

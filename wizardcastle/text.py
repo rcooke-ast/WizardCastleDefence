@@ -158,9 +158,15 @@ def make_block(
     role: str = 'body',
     bold: bool = False,
     max_width: float | None = None,
+    px: float | None = None,
 ) -> TextBlock:
-    """Lay out text at pixel size (``max_width`` is logical)."""
-    pixel_size = max(canvas.px(theme.text_px(role)), 1)
+    """Lay out text at pixel size (``max_width`` is logical).
+
+    ``px`` sets a logical text size in place of the role's, for text
+    that must fit a space, such as a fact on a question screen.
+    """
+    size = px if px is not None else theme.text_px(role)
+    pixel_size = max(canvas.px(size), 1)
     font = FONTS.font(theme.font_path(bold), pixel_size)
     return layout(text, font, canvas.px(max_width) if max_width else None)
 
@@ -175,13 +181,14 @@ def draw_text(
     bold: bool = False,
     max_width: float | None = None,
     anchor: str = 'topleft',
+    px: float | None = None,
 ) -> pygame.Rect:
     """Draw text, and return the logical rectangle it covers.
 
     ``position`` is where the ``anchor`` point of the whole block goes,
     in logical units. Lines are always left-aligned within the block.
     """
-    block = make_block(canvas, theme, text, role, bold, max_width)
+    block = make_block(canvas, theme, text, role, bold, max_width, px)
     pixel_rect = pygame.Rect(0, 0, round(block.width), round(block.height))
     setattr(pixel_rect, anchor, canvas.point(position))
     ink = theme.colour(colour)
@@ -215,9 +222,10 @@ def measure_text(
     role: str = 'body',
     bold: bool = False,
     max_width: float | None = None,
+    px: float | None = None,
 ) -> tuple[float, float]:
     """The logical width and height of text, without drawing it."""
-    block = make_block(canvas, theme, text, role, bold, max_width)
+    block = make_block(canvas, theme, text, role, bold, max_width, px)
     return block.width / canvas.scale, block.height / canvas.scale
 
 
@@ -238,6 +246,7 @@ def measure(
     role: str = 'body',
     bold: bool = False,
     max_width: float | None = None,
+    px: float | None = None,
 ) -> tuple[float, float]:
     """The logical size of text, for laying out a screen."""
-    return measure_text(_Ruler(), theme, text, role, bold, max_width)
+    return measure_text(_Ruler(), theme, text, role, bold, max_width, px)

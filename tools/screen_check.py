@@ -12,10 +12,13 @@ Run it from the project folder, in the py313 environment (put
     python -m tools.screen_check            # the usual set
     python -m tools.screen_check --full     # every text size
     python -m tools.screen_check --retina   # at this Mac's resolution
+    python -m tools.screen_check --only wand_question help_choices
 
 The pictures go in screen_checks/ (which git ignores), with a contact
-sheet for each moment. A throwaway save folder is used, so no real
-progress is touched.
+sheet for each moment, and overview.png: every moment at the usual
+settings on one sheet. A throwaway save folder is used, so no real
+progress is touched. The play screens' moments are in
+tools/play_moments.py.
 """
 
 import argparse
@@ -47,6 +50,7 @@ from wizardcastle.display import Display  # noqa: E402
 from wizardcastle.saves import SaveStore  # noqa: E402
 from wizardcastle.scenes.foundations import FoundationsScreen  # noqa: E402
 from wizardcastle.speech import names  # noqa: E402
+from tools import play_moments  # noqa: E402
 
 OUT_DIR = paths.PROJECT_ROOT / 'screen_checks'
 SIZES = {'standard': (1920, 1200), 'retina': (3456, 2234)}
@@ -131,6 +135,12 @@ def long_caption(app: App) -> None:
     app.narrator.say(longest)
 
 
+def pause_over_a_question(app: App) -> None:
+    """The pause menu over the wand round."""
+    play_moments.wand_question(app)
+    app.pause()
+
+
 MOMENTS = {
     'test_screen': test_screen,
     'test_screen_quiet': test_screen_quiet,
@@ -138,6 +148,8 @@ MOMENTS = {
     'pause_menu': pause_menu,
     'goodbye': goodbye,
     'long_caption': long_caption,
+    **play_moments.MOMENTS,
+    'pause_over_a_question': pause_over_a_question,
 }
 
 
@@ -234,12 +246,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         '--out', type=Path, default=OUT_DIR, help='where to save'
     )
+    parser.add_argument(
+        '--only',
+        nargs='+',
+        choices=sorted(MOMENTS),
+        metavar='MOMENT',
+        help='draw only these moments',
+    )
     arguments = parser.parse_args(argv)
 
     pygame.init()
     size = SIZES['retina' if arguments.retina else 'standard']
     saved = []
-    for moment_name, moment in MOMENTS.items():
+    overview = []
+    chosen = arguments.only or list(MOMENTS)
+    for moment_name in chosen:
+        moment = MOMENTS[moment_name]
         folder = arguments.out / moment_name
         folder.mkdir(parents=True, exist_ok=True)
         pictures = []
@@ -255,6 +277,8 @@ def main(argv: list[str] | None = None) -> int:
                 settings['font'] == theme.DEFAULT_FONT
                 and settings['text_size'] == theme.DEFAULT_TEXT_SIZE
             ):
+                if settings['colour_theme'] == theme.DEFAULT_PALETTE:
+                    overview.append((moment_name, picture))
                 for kind in (*COLOUR_VISION, 'greyscale'):
                     seen = simulate(picture, kind)
                     pygame.image.save(
@@ -267,6 +291,10 @@ def main(argv: list[str] | None = None) -> int:
         pygame.image.save(contact_sheet(pictures), sheet)
         saved.append(sheet)
         text.FONTS.clear()
+    if len(overview) > 1:
+        sheet = arguments.out / 'overview.png'
+        pygame.image.save(contact_sheet(overview, columns=4), sheet)
+        saved.append(sheet)
     for sheet in saved:
         print(f'Saved {sheet}')
     return 0

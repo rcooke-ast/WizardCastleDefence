@@ -185,6 +185,15 @@ words = "Now you try!"
 [shield.by_yourself]
 words = "Now try it by yourself!"
 
+# When a copy doesn't match the answer at the top.
+[shield.copy_this]
+words = "Look at the top. Type the same number."
+
+# Before "Now you try!", for a fact seen before the other way round
+# (gameplay.md, "Order").
+[shield.turn_around]
+words = "{fact} is the same as {turned}!"
+
 # After a slip in the last step, when the answer comes back to copy.
 [shield.look_again]
 words = "Here it is again. Copy it once more."
@@ -204,6 +213,11 @@ words = "Those are the right numbers! Look at the order."
 [wand.full]
 words = "Your wand is full! Choose an upgrade."
 
+# Said once, if a child waits a while on a question with nothing typed,
+# as Help starts to glow (RJC, Stage 4, Query 2).
+[wand.take_your_time]
+words = "Take your time. You can press Help if you like."
+
 # Cheers after an answer. "Good try" follows an answer found with Help.
 [cheer.well_done]
 words = "Well done!"
@@ -220,6 +234,10 @@ words = "You got it!"
 [cheer.good_try]
 words = "Good try! You got there."
 
+# The word on the Help button.
+[help.button]
+words = "Help"
+
 [help.picture]
 words = "Here is a picture to help."
 
@@ -232,6 +250,16 @@ words = "Now you type it in."
 # RJC's words (Stage 2, Query 1), for a fact seen before the other way round.
 [help.turn_around]
 words = "{fact} is the same as {turned}! And you've seen that one before! Can you remember it?"
+
+# The words under the three upgrade pictures.
+[upgrade.label_stronger]
+words = "Stronger"
+
+[upgrade.label_further]
+words = "Further"
+
+[upgrade.label_more_often]
+words = "More often"
 
 [upgrade.stronger]
 words = "Stronger: each spell pops more bubbles."
@@ -299,6 +327,15 @@ words = "Look! {wizard} has come to help you."
 
 [level.next_baddies]
 words = "Next time, {baddies} are coming!"
+
+# ------------------------------------------- Stand-ins, until later stages ---
+# Until the battle comes (Stages 5 and 6), the wizards win straight away.
+[stand_in.battle]
+words = "The battle is coming soon. This time, the wizards win straight away!"
+
+# After the twelfth level, until the ending comes (Stage 9).
+[stand_in.all_done]
+words = "You have finished every level! Well done!"
 
 # ------------------------------------------------- School check practice ---
 

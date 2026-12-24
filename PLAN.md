@@ -135,20 +135,31 @@ to start, with a setting). Recorded human voices could replace the voice later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
+**Built** (24 December 2026), waiting for RJC to try it, look at the pictures, and answer
+Queries 3 and 4: see `claude_prompts/WCD_basegame_stage4.md` and its log.
+
 The question screens, which are the heart of the learning.
 
 - The shield round: see it, copy it, and remember it, with the shield growing.
 - The wand round: the number pad, swapped digits handled kindly, and the wand filling.
 - The Help button: the picture, then three choices, then the explanation that counts up
-  one row at a time.
+  one row at a time, in step with the friend's voice.
 - Facts drawn as rows of sparks with groups of five, and choosing an upgrade.
 - The step strip at the top, full keyboard and mouse support, and pausing.
+- One screen shape for both rounds: the fact, then the pad, then the castle, left to
+  right (RJC, Stage 4, Query 1). A child who waits is helped once, gently, and Help glows
+  (RJC, Stage 4, Query 2).
+- The first playable loop: the game opens straight into the child's current round, with
+  stand-ins for the battle and the celebration until Stages 5 and 9, and comes back to
+  the same question after stopping.
 - A `playtest-simulation` walk-through of the finished screen.
 
 **Skills:** `question-screen`, `quantity-visuals`, `input-navigation`, `child-copy`,
 `motion-design`, `accessibility-review`, `playtest-simulation`, `screen-check`.
 
-**RJC input:** try it and say how it feels.
+**RJC input:** the layout and the wait (both answered), the pictures of every step, and
+Queries 3 and 4 (a child who waits in the shield round, and swapped digits again and
+again). Then try it and say how it feels.
 
 ## Stage 5 — Battle engine
 
@@ -220,7 +231,9 @@ Everything a child sees before and between levels.
   wizard, and choosing names. A speaker button beside a typed name says it aloud, so the
   child can check how it sounds and change it (RJC, Stage 3, Prompt 2). How the change
   works is `gameplay.md` Query 10, for RJC to answer before this stage.
-- The short story and the tutorial level (the 1 times table).
+- The short story and the tutorial level (the 1 times table). The first time, the friend
+  shows how to type an answer on the number pad and press the tick: in Stage 4, the first
+  shield spell only says "Now you try!" (found in the Stage 4 walk-through).
 - The wizard designer. It stacks RJC's SVG wizard parts in layers, swaps their key
   colours for the child's choices, stretches the body for height and build, and draws the
   result with resvg (`gameplay.md`, "Wizard pictures, built from parts"). The briefs and

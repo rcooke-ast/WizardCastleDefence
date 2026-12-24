@@ -57,6 +57,23 @@ class Canvas:
             border_radius=self.px(radius) if radius else 0,
         )
 
+    def draw_soft_rect(
+        self, colour, rect, alpha: int, radius: float = 0
+    ) -> None:
+        """Draw a see-through filled rectangle, perhaps rounded, such
+        as a glow that fades in and out."""
+        target = self.rect(rect)
+        if target.width <= 0 or target.height <= 0 or alpha <= 0:
+            return
+        layer = pygame.Surface(target.size, pygame.SRCALPHA)
+        pygame.draw.rect(
+            layer,
+            (*colour[:3], max(0, min(255, alpha))),
+            layer.get_rect(),
+            border_radius=self.px(radius) if radius else 0,
+        )
+        self.surface.blit(layer, target)
+
     def draw_circle(
         self, colour, centre, radius: float, width: float = 0
     ) -> None:

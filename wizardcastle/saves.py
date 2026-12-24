@@ -29,7 +29,7 @@ from wizardcastle.settings import Settings
 
 log = logging.getLogger(__name__)
 
-PROFILE_VERSION = 2
+PROFILE_VERSION = 3
 GAME_VERSION = 1
 
 
@@ -81,6 +81,9 @@ class Profile:
     # The learning engine's progress (wizardcastle/learning/learner.py):
     # the heatmap, and where the child is, down to the question.
     progress: dict = field(default_factory=dict)
+    # Where the child is in the loop, and the upgrades chosen this level
+    # (wizardcastle/play/journey.py).
+    play: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         return {
@@ -89,6 +92,7 @@ class Profile:
             'created': self.created,
             'settings': self.settings.to_dict(),
             'progress': self.progress,
+            'play': self.play,
         }
 
     @classmethod
@@ -96,6 +100,7 @@ class Profile:
         data = _upgrade(dict(data), profile_id)
         created = data.get('created')
         progress = data.get('progress')
+        play = data.get('play')
         return cls(
             id=profile_id,
             created=created
@@ -103,6 +108,7 @@ class Profile:
             else date.today().isoformat(),
             settings=Settings.from_dict(data.get('settings')),
             progress=progress if isinstance(progress, dict) else {},
+            play=play if isinstance(play, dict) else {},
         )
 
 
@@ -114,6 +120,10 @@ def _upgrade(data: dict, profile_id: str) -> dict:
         # with.
         data['progress'] = {}
         data['version'] = version = 2
+    if version == 2:
+        # Version 3 (Stage 4) added where the child is in the loop.
+        data['play'] = {}
+        data['version'] = version = 3
     if version != PROFILE_VERSION:
         log.warning(
             'Profile %s has version %r; reading what can be read.',
