@@ -136,12 +136,13 @@ many children have no diagnosis, so the game should never ask for one or assume 
   numbers: naming, ordering, comparing, and estimating quantities (SASC 2025).
   Children may have to count every object to know how many there are (BDA 2025).
 - **Make quantities easy to see, not just present.** A large array becomes a counting
-  chore (`12 × 12` is 144 objects). Keep objects identical and in straight rows, mark
-  off groups of five, and split big facts into easier ones (`7 × 8` as `5 × 8` plus
-  `2 × 8`). Show the written fact next to the picture so the two are linked (WWC 2021).
-- **Teach a strategy before expecting recall.** Introduce each new fact with its
-  picture and a way to work it out (doubles, fives, tens, or its turn-around fact,
-  `3 × 4 = 4 × 3`). Practise recall only once the child understands the fact.
+  chore (`12 × 12` is 144 objects). Keep objects identical and in straight rows, and mark
+  off groups of five. Show the written fact next to the picture so the two are linked
+  (WWC 2021). The research also suggests splitting big facts into easier ones, but RJC
+  decided against it for this game (see the last point in this section).
+- **Teach before expecting recall.** Introduce each new fact with its answer and its
+  picture, and mention its turn-around fact (`3 × 4 = 4 × 3`). Practise recall only after
+  the child has seen and copied the fact.
 - **Keep look-alike facts apart.** Facts that share digits, such as `6 × 4 = 24` and
   `6 × 7 = 42`, can interfere with each other in memory. Avoid introducing them
   together. The evidence is limited (a single-person study, Dotan & Friedmann 2019),
@@ -149,10 +150,10 @@ many children have no diagnosis, so the game should never ask for one or assume 
 - **Build towards recall.** Choosing from options is easier than remembering. Offer
   choices as early support, then move to the child giving the answer themselves. Do
   not use trick options.
-- **Turn a mistake into teaching.** Show the picture and the strategy, help the child
+- **Turn a mistake into teaching.** Show the picture and the explanation, help the child
   fix the answer, then bring the fact back later in the same session.
-- **Say each fact the same way every time.** `3 × 4` is always "3 groups of 4", always
-  drawn as three rows of four.
+- **Say each fact the same way every time.** `3 × 4` is always spoken as "three times
+  four" and always drawn as three rows of four.
 - **RJC's decisions for this game** (see `gameplay.md`, which takes precedence): big facts
   are not split and wizards do not teach tricks. Each fact is committed to memory through
   repetition: the child sees it with its answer, copies it, then remembers it, and
@@ -211,8 +212,8 @@ many children have no diagnosis, so the game should never ask for one or assume 
   follow instructions, and may be easily distracted (CDC 2026). None of this is a lack
   of effort, and the game should never imply that it is.
 - **Always answer "where am I?"** Keep a simple picture strip on screen showing the
-  three steps (charge, place, battle), with the current one highlighted. Show how many
-  questions are left, never how much time.
+  four steps (charge the shield, charge the wands, place the wizard, battle), with the
+  current one highlighted. Show how many questions are left, never how much time.
 - **Reward at the moment of effort.** Children with ADHD are thought to favour small,
   immediate rewards over larger, later ones (PMC5054232). The wand should visibly
   charge after every question, not only when the battle starts.
@@ -252,21 +253,24 @@ many children have no diagnosis, so the game should never ask for one or assume 
 Castle defence games usually rely on pressure, losing, and number-heavy choices. All
 three work against the principles above, so this game needs its own version of the genre.
 
-- **Keep thinking and action separate.** Ask questions only while the wand is charging,
-  with nothing approaching the castle. An enemy walking closer while a question is on
-  screen is a timer in disguise. The battle starts only when the child chooses.
+- **Keep thinking and action separate.** Ask questions only while the shield and the
+  wands are charging, with nothing approaching the castle. An enemy walking closer while a
+  question is on screen is a timer in disguise. The battle starts only when the child
+  chooses. The one exception is school check practice, which is timed anyway: there, each
+  baddie stops and waits while its question is showing (`gameplay.md`).
 - **A wrong answer must never weaken the child.** If charge comes only from correct
   answers, the children who find maths hardest get the weakest wand and lose the most.
   Every completed round should give enough charge to make real progress in the battle.
   Extra practice can add range, power, or new spell effects. Mistakes never drain charge.
-- **A battle is never lost.** The castle is never destroyed. If the wizard needs more
-  charge, they ask for help ("I need to charge my wand again, please help me!") and the
-  child returns to charging. Enemies already beaten stay beaten, so every return to the
-  battle starts closer to winning.
+- **A battle is never lost.** The castle is never destroyed. When the shield has shrunk
+  close to the wizards, the friend asks for help ("We need to charge the shield!") and the
+  child charges the shield and the wands again. Enemies already beaten stay beaten, so
+  every return to the battle starts closer to winning.
 - **Put the maths inside the magic.** Primary-school children learned more when maths was
   the main action of a game than when it was a quiz between levels (Habgood & Ainsworth
   2011). For example, `3 × 4` could load three rows of four sparks into the wand, and
-  the spell could then fire those same three rows in battle.
+  the spell could then fire those same three rows in battle. RJC decided against showing
+  the facts in the spells, because it would make the battle too busy (`gameplay.md`).
 - **Keep hidden maths out of the strategy.** Avoid prices, hit points, and damage
   numbers. Show power, speed, and range as pictures: a bigger glow, more sparks, a
   longer beam.
@@ -291,9 +295,10 @@ source of truth for gameplay and takes precedence over this summary.
 - **Twelve wizards and twelve kinds of baddie,** one pair for each times table. Baddies
   can be dark wizards, trolls, and other magical beasts. For example, trolls attack in
   the 2 times table level, and one wizard is especially good at beating them.
-- **The child helps the wizard.** Answering questions charges the wand, which increases
-  the power, distance, and frequency of its spells. If the baddies are not being beaten,
-  the wizard asks the child to help charge the wand again.
+- **The child helps the wizards.** Answering questions charges the shield, which
+  protects the castle and the wizards, and the wands, which power their spells. When the
+  shield has shrunk close to the wizards, the friend asks the child to help charge it
+  again.
 - **Unlocking the next wizard, baddie, and times table is the reason to keep playing.**
   The child is never held back from progressing. The exact unlock rule will be set in
   `gameplay.md`.
@@ -313,7 +318,9 @@ practice for it:
   "School check practice", so that speed never looks like the main goal of the game.
 - It uses the same 25-question format. The child or adult chooses the pace: no timer
   first, then longer times, then 6 seconds.
-- It never affects the wand, rewards, unlocked levels, or saved progress.
+- It never affects the wand, rewards, unlocked levels, or saved progress. It is a calm
+  practice battle, in which each baddie waits while the candle shows the time
+  (`gameplay.md`).
 
 ### Technical implications for development
 
@@ -417,8 +424,8 @@ the castle defence game itself. These need more than the renaming already done:
 
 ### Suggested skills to add
 
-These are custom skills to be written in this repository (see Prompt 5). Each link will
-work once the skill has been created and pushed.
+These custom skills were written in this repository in Prompt 9 of `gameplay.md`. Each
+link works once they are pushed.
 
 1. **castle-defence-design** — Design and review levels, baddies, wizard placement, spells,
    and battles so they stay calm, readable, and fair: battles are never lost, questions

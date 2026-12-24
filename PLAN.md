@@ -22,8 +22,15 @@ branch at the start of each stage. Each stage will get its own document, based o
   more friends, and the mirror button. By Prompt 6, RJC had made every picture in the
   briefs, including a second try at Mo's spell symbol.
 
-**Before Stage 1:** create the new skills (listed in the Skills section of
-`claude_prompts/setup.md`) and the stage documents (Task 5).
+**Before Stage 1:** the eight new skills listed in the Skills section of
+`claude_prompts/setup.md` were created in Prompt 9, because every stage document names
+the skills it uses. The Stage 1 document is `claude_prompts/WCD_basegame_stage1.md`.
+
+**Stage documents (Task 5) are written one at a time** (RJC, Prompt 8). At the start of
+each stage, RJC creates the stage's branch. Claude then writes that stage's document from
+`claude_prompts/WCD_basegame_stageX.md` and the latest `PLAN.md` and `gameplay.md`, and
+RJC answers its queries before development starts. A stage that is changed or reverted
+then never leaves later stage documents out of date.
 
 **Every stage ends with:** all tests passing, an `accessibility-review` of anything a child
 will see or hear, a stage log in `claude_prompts/logs/`, and a review by RJC.
@@ -35,7 +42,11 @@ will see or hear, a stage log in `claude_prompts/logs/`, and a review by RJC.
 An empty but solid game that every later stage builds on.
 
 - Set up the project layout, the main game loop, and switching between screens, with
-  pause available everywhere.
+  pause available everywhere. The pause menu has "keep going" and "stop here", which saves
+  and closes the game.
+- Full screen, drawn for this Mac's 16:10 screen and scaled to fit (RJC, Prompt 8). Check
+  that pictures look sharp on the Retina screen. The SVG drawings can be drawn at the
+  screen's full resolution if needed.
 - Build the shared theme (fonts, colours, spacing) and one shared text helper that
   handles letter spacing, line spacing, and wrapping.
 - Save and load settings and player profiles safely.
@@ -44,10 +55,12 @@ An empty but solid game that every later stage builds on.
 - Read `config/tuning.toml` and `config/characters.toml`, with a clear message if a value
   is missing or wrong. Create the tuning file with the starting values from `gameplay.md`.
 - Draw a simple temporary picture for any picture that is missing, such as the twelve
-  wizards until RJC chooses their parts (Stage 8), so every later stage has something to
-  show.
-- The picture folders are set up (Prompt 5): `wizards`, `baddies`, `friends`,
-  `wizard_parts`, `scene`, `effects`, and `icons` in `assets/images/`.
+  wizards until RJC chooses their parts (Stage 8), and make soft temporary sounds in code
+  until the final sounds arrive (Stage 11), so every later stage has something to show
+  and play.
+- The picture folders are set up: `baddies`, `friends`, `wizard_parts`, `scene`,
+  `effects`, and `icons` in `assets/images/`. The twelve wizards are built from the parts,
+  so they need no folder.
 - A small tool that turns a picture made as an SVG drawing, or on a plain magenta
   background, into a PNG with a transparent background. It uses resvg (the `resvg-py`
   package), because pygame-ce's own SVG loader cannot draw the clip-path shading in RJC's
@@ -57,11 +70,13 @@ An empty but solid game that every later stage builds on.
   each screen as an image.
 
 **Skills:** `stage-workflow`, `pygame-scene`, `theme-tokens`, `settings-profiles`,
-`asset-pipeline`, `audio-cues`, `pygame-testing`, `screen-check`.
+`asset-pipeline`, `art-assets`, `audio-cues`, `input-navigation`, `pygame-testing`,
+`screen-check`.
 
-**RJC input:** the name of the code package (suggestion: `wizardcastle`), window size or
-full screen, the starting colour palette, and agreement to install `resvg-py` in the
-`py313` environment.
+**RJC input:** agreement to install `resvg-py` in the `py313` environment (`pytest` is
+already there). Unless RJC prefers otherwise, the code package is called `wizardcastle`,
+and the starting colours are taken from RJC's pictures (the navy outline, cream, sky, and
+grass).
 
 ## Stage 2 — Learning engine
 
@@ -91,14 +106,20 @@ narration.
 - Names come from `config/characters.toml`. When the game starts, it makes a clip for any
   name that has changed, so RJC can rename characters at any time, even after the game is
   finished.
-- Generate voice clips with a Mac voice, and check that every line has a clip.
+- Generate voice clips with one Mac UK voice, which speaks for every friend (RJC,
+  Prompt 8), and check that every line has a clip. Each friend's own little sound plays
+  as it starts to speak.
 - A speaker button on every screen, always in the same place, that repeats the spoken
   words whenever the child presses it, and captions for every spoken line.
 - Check all wording with `child-copy`.
 
 **Skills:** `narration-pipeline`, `audio-cues`, `child-copy`.
 
-**RJC input:** choose the voice. Recorded human voices could replace it later.
+**RJC input:** choose the voice. Of the UK voices on this Mac now, only Daniel sounds
+natural. Before this stage, RJC could download one or two Enhanced or Premium UK voices
+(System Settings, Accessibility, Spoken Content, System voice, Manage Voices) to compare,
+and this stage checks that the narration tool can use them. Recorded human voices could
+replace it later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
@@ -205,7 +226,9 @@ Everything a child sees before and between levels.
 `settings-profiles`, `accessibility-review`.
 
 **RJC input:** the wizard designer's options; the parts and colours of the twelve
-wizards; and the story.
+wizards; the story; and the list of names offered for the wizard and the friend, which
+Claude drafts (short names with regular spelling, avoiding names that start with b, d, p,
+or q).
 
 ## Stage 9 — Twelve levels and rewards
 
@@ -290,7 +313,7 @@ where the sound effects and music come from.
 
 All three were answered in Prompt 3, and the stages above now follow the answers. No
 queries are open here. Queries for RJC go in `gameplay.md`, under "Queries" near the end,
-with a heading for each. None are open after Prompt 7.
+with a heading for each. None are open after Prompt 8.
 
 1. **Is the early try-out worth a stage?** Stage 7 tests the core loop with children before
    twelve levels are built. It costs a little time but could save a lot of rework. Keep it?

@@ -4,8 +4,8 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** seventh draft, 24 December 2026, updated in Prompt 7. It follows question
-sessions in Prompts 1, 2, and 7, and RJC's answers and requests in Prompts 1 to 7. Items
+**Status:** eighth draft, 24 December 2026, updated in Prompt 8. It follows question
+sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1 to 8. Items
 under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals for RJC
 to change. No queries are open. New ones go in "Queries", near the end of this file, just
 before "Record of RJC's answers", each with its own heading.
@@ -98,21 +98,24 @@ and a new kind of baddie.
 - The numbers that set the game's pace go in one tuning file, `config/tuning.toml`, so RJC
   can adjust them without changing code (see "Numbers to tune").
 - Everything is spoken. Every screen has a speaker button, always in the same place, that
-  repeats the spoken words whenever the child presses it.
+  repeats the spoken words whenever the child presses it. One warm UK voice speaks for
+  every friend, and each friend's own little sound plays as it starts to speak (RJC,
+  Prompt 8).
 - The child chooses one of ten animal friends, who guides them through the whole
   game, and designs and names their own wizard. The child can change the wizard's look,
   the friend, and the names at any time with the magic mirror (RJC, Prompts 5 and 7).
   Every player is called a wizard. There is no gender choice, and no pronouns are needed.
 - The spell book is the one place progress is shown. There are no wizard stars, coins,
   shops, scores, leaderboards, lives, or speed bonuses.
-- There is no separate warm-up or free play. The child can stop after any battle. School
+- There is no separate warm-up or free play. The child can stop after any battle, or at
+  any time from the pause menu, and progress is saved after every answer. School
   check practice is a separate mode: optional, off by default, and named neutrally. It is
   a calm practice battle, with the child's own wizard alone (RJC, Prompt 7).
 - A grown-ups area sits behind a simple 4-digit passcode that RJC sets in the tuning file.
 - Division opens once the spell book is full and every fact has been remembered on a later
   day. A grown-up can open it sooner.
-- The game runs on this computer only (a Mac). The default font is Andika, with
-  OpenDyslexic as an option.
+- The game runs full screen on this computer only (a Mac), drawn for its 16:10 screen
+  (RJC, Prompt 8). The default font is Andika, with OpenDyslexic as an option.
 
 ## The core loop
 
@@ -126,7 +129,9 @@ Each level repeats these steps until it ends.
    every baddie in the wave is beaten.
 
 After each battle, the child chooses "stop here" or "keep going". Both are welcome, and
-progress is already saved.
+progress is already saved. The pause menu has the same two buttons, so the child can stop
+at any time. "Stop here" says goodbye in the friend's voice and closes the game, because it
+fills the whole screen (Prompt 8).
 
 A simple picture strip at the top of the screen shows the four steps (a shield, a wand, a
 wizard's hat, and a castle), with the current step highlighted. The child always knows
@@ -349,7 +354,8 @@ wizards of the times tables are made from the same parts.
 - **Drawn by the game, not by an image tool:** the path across the field, the fireworks
   and glows, the rows of sparks in the help pictures (from one spark picture), the spell
   book's grid, the robe patterns, and the big shield in battle (from RJC's shield
-  picture; see "The battle").
+  picture; see "The battle"). The field and map pictures are 16:9, so the game adds a strip
+  of plain sky above them to fill this Mac's 16:10 screen.
 - **SVG drawings.** pygame's own SVG loader cannot draw the shading in these pictures,
   because it uses clip paths. The game uses a small library, resvg, which draws them
   exactly, taking about 20 milliseconds for each wizard (tested in Prompt 4).
@@ -656,7 +662,7 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | Briefs for the friends, scenery, effects, and buttons (RJC, Prompt 4) | Written: 54 briefs. RJC made them all in Prompt 6 |
 | A spell symbol for each wizard, used on the hat, robe, tower, and spell | Accepted: RJC made all twelve in Prompt 6 |
 | The path, fireworks, and glows drawn by the game | Proposed in Prompt 4 |
-| A folder for each kind of picture (RJC, Prompt 5) | Done: `wizards`, `baddies`, `friends`, `wizard_parts`, `scene`, `effects`, and `icons` |
+| A folder for each kind of picture (RJC, Prompt 5) | Done: `baddies`, `friends`, `wizard_parts`, `scene`, `effects`, and `icons` (RJC removed `wizards` in Prompt 6) |
 | Half-moon glasses (RJC, Prompt 5) | Agreed, with the flat tops level with the tops of the eyes. RJC made them in Prompt 6 |
 | Changing the wizard at any time (RJC, Prompt 5) | Agreed: the magic mirror, on the castle map and in the settings. It changes the friend and the names too (Prompt 7) |
 | Up to ten animal friends (RJC, Prompt 5) | Agreed: RJC approved all ten and made their pictures |
@@ -667,6 +673,9 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | "Wizard" for everyone, with no gender choice | Agreed in Prompt 7, to check with children |
 | The twelve wizards' parts kept in `config/characters.toml` (RJC, Prompt 7) | Agreed. RJC chooses them in Stage 8 |
 | A practice battle in school check practice (RJC, Prompt 7) | Agreed: the baddie waits while the candle times, and a miss just wanders off |
+| Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
+| "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |
+| One narrator voice for every friend, with each friend's own sound | Agreed in Prompt 8 |
 
 ## Ideas considered and left out
 
@@ -753,6 +762,15 @@ RJC answered every open query in this file.
   needed to fight against the baddie that is coming towards them. The baddies will be
   determined based on the questions they are asked." (This became the practice battle: see
   "School check practice" and the question session below.)
+
+#### Prompt 8 question session
+
+RJC asked Claude to look through everything before the stage documents are written.
+
+- How should the game fill this Mac's screen? **Full screen.** (The option said it is
+  drawn for the 16:10 screen, with a strip of extra sky above the field and map, and that
+  "stop here", in the pause menu and after each battle, saves and closes the game.)
+- Should all ten friends share one narrator voice? **One voice for all.**
 
 #### Prompt 7 question session
 
@@ -1007,3 +1025,5 @@ RJC answered every open query in this file.
 5. I have generated the pieces of wizard art, and placed them in the `assets/` folder. Please check that all pieces are in the folder as you expect. If there's anything missing, or if you think it should be organised into different subfolders, please move the files into a sensible folder structure. A few extra requests. Can we please introduce a new type of glasses, that have semi-circle shapes (flat on top)? This will offer a new shape other than just circles and squares. Given that players can now design their own wizard, we should allow them a menu option to change their wizard's appearance at any time. This will allow them to change their wizard's appearance as they wish (e.g. a new hairstyle or a different hat). Also, please provide a new list of possible friends that can be chosen. I think 4 is a bit too few. Perhaps we can add some more typical friends that children are very fond of (e.g. dog). Please suggest up to 10 total friends that can be chosen by the player.
 6. I have now generated all the images needed for the game (although, we can always request additional images later if they are needed) and I have placed them in the appropriate directories of the assets folder. Please check that everything is there that you need for the development as it is currently planned. If there are any missing images, please let me know and I will generate them before we finalise the stage development. In your last response, you mentioned several queries, and I was unable to locate them in the Queries section of the `gameplay.md` file. Could you please clarify where these queries are located, and provide a summary of the queries that are still open? This will help me to ensure that all queries are addressed and resolved. Finally, I was wondering if the shield will go around the wizards, the castle, or both? I have originally envisioned one shield that protects both the castle and both wizards at the same time. However, the current shield image looks like each wizard will have their own shield. I wonder if this will create issues when the baddie crashes into it (e.g. it won't shrink very easily, and it might upset the player that the baddies are getting too close to the wizards). Also, it's not clear if a baddie will get past the first wizard and shield, and therefore never get to the other shields. Please consider the possibility that I proposed, that a single protective shield covers all wizards and the castle, and consider if the current scene layout works with this intended plan. You mentioned to remove the tint from the glasses, and I think this is a good idea to remove the tint.
 7. I have responded to your queries in `gameplay.md`. Please read everything again and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time. With my responses to these queries, please make the relevant updates to the `PLAN.md` file and the `gameplay.md` file.
+8. Please look through everything carefully, and decide if there is anything else that needs to be changed/considered/adjusted before we begin writing the stage development documents and their queries. It's best to make sure as much as possible is settled before we start writing the stage development documents, so that we can avoid having to make changes later. If there is anything else that needs to be changed/considered/adjusted, please make the updates and/or ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time. Are you planning to write the stage development documents one at a time, in case our plan changes based on interim feedback? My plan is to make a new branch for each stage of development, in case we develop a stage and then decide to revert or change it based on feedback.
+9. Please create the eight new skills. I have installed the `resvg-py` package. If there's anything else we need to check or clarify before generating the stage 1 document, please do so, or ask further queries. Once everything is clear, please generate the stage 1 document, and then we can work through any queries that arise from it.

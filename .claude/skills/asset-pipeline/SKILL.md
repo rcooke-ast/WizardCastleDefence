@@ -12,8 +12,8 @@ and so children never see a crash or a broken image.
 ## Layout and manifest
 
 - Keep assets under a clear, predictable directory structure, grouped by type. Images
-  go in `assets/images/wizards`, `baddies`, `friends`, `wizard_parts`, `scene`,
-  `effects`, and `icons` (see `assets/art_prompts/README.txt`); audio in folders such as
+  go in `assets/images/baddies`, `friends`, `wizard_parts`, `scene`, `effects`, and
+  `icons` (see `assets/art_prompts/README.txt`); audio in folders such as
   `audio/sfx` and `audio/voice`. Match whatever layout already exists.
 - SVG drawings are turned into PNGs with resvg (`resvg-py`), not pygame-ce's own SVG
   loader, which cannot draw the clip-path shading in RJC's pictures.

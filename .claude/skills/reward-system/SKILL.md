@@ -29,7 +29,7 @@ celebrate *effort and progress*, and mistakes never cost anything.
 - **Meet new wizards:** there is one good wizard for each times table, and one kind
   of baddie to match. Unlocking the next pair is the main long-term reward.
 - **Charge the shield:** the shield round, where new facts are learned, makes the shield
-  around the castle gate grow.
+  over the castle and the wizards grow.
 - **The spell book** is the one place progress is shown: a 12 by 12 grid that lights up
   as facts are learned, and never shows anything as missing. There are no wizard stars
   (see `gameplay.md`).

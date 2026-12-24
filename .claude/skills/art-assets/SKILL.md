@@ -23,8 +23,9 @@ Until final art exists, the game uses **procedural placeholders** drawn in code.
 - **No text baked into art** (labels are rendered from the theme font so they stay
   legible, translatable, and dyslexia-friendly).
 - **Resolution:** author larger than displayed and let the asset pipeline scale
-  down (it caches per size). Suggested source sizes: wizards and baddies ~512×512;
-  icons ~256×256; backgrounds 1280×720.
+  down (it caches per size). RJC's pictures are SVG drawings, most with a PNG too:
+  characters 1024×1024, icons and effects 512×512, and backgrounds 1920×1080 (see the
+  briefs in `assets/art_prompts/`).
 - **Consistency:** a shared eye level, line weight, and lighting across a set so
   wizards, baddies, and animal friends read as one family. Baddies are silly, not
   scary, and differ from wizards by shape, not only colour.
