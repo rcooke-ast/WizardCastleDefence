@@ -28,8 +28,11 @@ celebrate *effort and progress*, and mistakes never cost anything.
   frequency of the wizard's spells. A mistake never takes charge away.
 - **Meet new wizards:** there is one good wizard for each times table, and one kind
   of baddie to match. Unlocking the next pair is the main long-term reward.
-- **Gentle collectibles:** stars, spell-book pages, or badges for milestones such as
-  "learned the 5× table" or "practised three days".
+- **Charge the shield:** the shield round, where new facts are learned, makes the shield
+  around the castle gate grow.
+- **The spell book** is the one place progress is shown: a 12 by 12 grid that lights up
+  as facts are learned, and never shows anything as missing. There are no wizard stars
+  (see `gameplay.md`).
 - Tie unlocks to `progress-mastery` milestones and cumulative effort, so rewards
   track real learning without ever gating progress behind failure.
 

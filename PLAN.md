@@ -11,9 +11,18 @@ branch at the start of each stage. Each stage will get its own document, based o
 - **Technical starting point:** the game runs on this computer only (a Mac), using Python
   3.13 and pygame-ce 2.5.8, which are already installed in the `py313` environment.
   Spoken narration can be made offline with the Mac's built-in UK English voices.
+- **Files RJC edits:** `config/tuning.toml` holds every number that sets the game's pace
+  (the "Numbers to tune" list in `gameplay.md`), and `config/characters.toml` holds the
+  wizards', baddies', and animal friends' names and pictures. Both can be changed without
+  touching the code.
+- **Picture briefs:** `assets/art_prompts/` has a plain-text brief for every picture the
+  game needs, for RJC to give to an image tool such as Claude online, with a `README.txt`
+  on the order. RJC has made the 24 baddie pictures and the 28 wizard parts. The briefs for
+  the wizard parts, the friends, the scenery, the effects, and the buttons were written in
+  Prompt 4. Prompt 5 added the half-moon glasses, six more friends, and the mirror button.
 
-**Before Stage 1:** create the new skills (Prompt 5 in `setup.md`) and the stage documents
-(Task 5).
+**Before Stage 1:** create the new skills (listed in the Skills section of
+`claude_prompts/setup.md`) and the stage documents (Task 5).
 
 **Every stage ends with:** all tests passing, an `accessibility-review` of anything a child
 will see or hear, a stage log in `claude_prompts/logs/`, and a review by RJC.
@@ -31,6 +40,18 @@ An empty but solid game that every later stage builds on.
 - Save and load settings and player profiles safely.
 - Load images and sounds by name, with safe fallbacks if a file is missing. Give speech,
   effects, and music separate volumes.
+- Read `config/tuning.toml` and `config/characters.toml`, with a clear message if a value
+  is missing or wrong. Create the tuning file with the starting values from `gameplay.md`.
+- Draw simple temporary pictures, `wizard_01.png` to `wizard_12.png`, `baddie_01.png` to
+  `baddie_12.png`, and `baddie_01_turned.png` to `baddie_12_turned.png`, so every later
+  stage has something to show.
+- The picture folders are set up (Prompt 5): `wizards`, `baddies`, `friends`,
+  `wizard_parts`, `scene`, `effects`, and `icons` in `assets/images/`.
+- A small tool that turns a picture made as an SVG drawing, or on a plain magenta
+  background, into a PNG with a transparent background. It uses resvg (the `resvg-py`
+  package), because pygame-ce's own SVG loader cannot draw the clip-path shading in RJC's
+  pictures. Claude tested both in Prompt 4: resvg drew `wizard_01.svg` exactly, in about
+  20 milliseconds.
 - Set up `pytest` tests that run without a window, and the `screen-check` tool that saves
   each screen as an image.
 
@@ -38,24 +59,27 @@ An empty but solid game that every later stage builds on.
 `asset-pipeline`, `audio-cues`, `pygame-testing`, `screen-check`.
 
 **RJC input:** the name of the code package (suggestion: `wizardcastle`), window size or
-full screen, and the starting colour palette.
+full screen, the starting colour palette, and agreement to install `resvg-py` in the
+`py313` environment.
 
 ## Stage 2 — Learning engine
 
 All the maths logic, with no graphics, so it can be fully tested.
 
 - Facts and turn-around facts (78 in total), the heatmap, and saving progress.
-- Choosing questions: mostly known facts, a few being learned, at most two new, spaced
-  review, look-alike facts kept apart, and a warm-up.
-- The level order and each wizard's trick, stored as data.
-- The three steps of help after a mistake, and the rule that every completed question
-  charges the wand equally.
+- Choosing questions for shield rounds (4 spells: new facts and shaky facts) and wand
+  rounds (the same 4 facts again, plus the new facts from the round before), with spaced
+  review and look-alike facts kept apart.
+- Choosing the earlier table for a mixed battle from the heatmap.
+- The rule for ending a level, the rule for opening division, and the level order read
+  from the tuning file.
+- Recording when Help was used, and the rule that every completed question charges the
+  wand equally.
 - Tests that use simulated children of different abilities.
 
 **Skills:** `maths-pedagogy`, `progress-mastery`, `pygame-testing`.
 
-**RJC input:** the level order, round length, and how facts are spoken (`gameplay.md`
-Queries 3, 6, and 7).
+**RJC input:** none expected. The starting values are agreed in `gameplay.md`.
 
 ## Stage 3 — Voice and words
 
@@ -63,21 +87,27 @@ Make every word speakable before the screens are built, so no screen is ever mad
 narration.
 
 - One script file holding every spoken line, kept in step with the on-screen text.
+- Names come from `config/characters.toml`. When the game starts, it makes a clip for any
+  name that has changed, so RJC can rename characters at any time, even after the game is
+  finished.
 - Generate voice clips with a Mac voice, and check that every line has a clip.
-- A "hear it again" button and captions.
+- A speaker button on every screen, always in the same place, that repeats the spoken
+  words whenever the child presses it, and captions for every spoken line.
 - Check all wording with `child-copy`.
 
 **Skills:** `narration-pipeline`, `audio-cues`, `child-copy`.
 
 **RJC input:** choose the voice. Recorded human voices could replace it later.
 
-## Stage 4 — Charging the wand (first playable)
+## Stage 4 — Charging the shield and the wands (first playable)
 
-The question screen, which is the heart of the learning.
+The question screens, which are the heart of the learning.
 
-- Facts drawn as rows of sparks, with groups of five and big facts split up.
-- Answer buttons first, then the number pad, with swapped digits handled kindly.
-- The three steps of help, teaching new facts, the wand filling, and choosing an upgrade.
+- The shield round: see it, copy it, and remember it, with the shield growing.
+- The wand round: the number pad, swapped digits handled kindly, and the wand filling.
+- The Help button: the picture, then three choices, then the explanation that counts up
+  one row at a time.
+- Facts drawn as rows of sparks with groups of five, and choosing an upgrade.
 - The step strip at the top, full keyboard and mouse support, and pausing.
 - A `playtest-simulation` walk-through of the finished screen.
 
@@ -91,31 +121,40 @@ The question screen, which is the heart of the learning.
 The battle rules, with no graphics, so the "never lose" promise can be tested.
 
 - The field, path, spots, baddies, and waves.
-- Wizards' power, reach, and how often they cast; helpers slowing baddies.
-- The shield, sulking baddies, and the wizard asking for more charge.
-- `level-balance` simulations showing that every simulated child wins in the end, and that
-  no child goes back to charging too often.
+- The child's wizard at the gate and the level's wizard on a spot, sharing one wand
+  charge, with their power, reach, and how often they cast.
+- The shield shrinking with each bump, pausing the battle when it gets close to the
+  wizards, and growing back to push the baddies away.
+- Wave sizes that change after each battle, and a last battle that is always won.
+- Mixed battles: an earlier kind of baddie and its wizard return, each specialist beats
+  only their own kind of baddie, and all the wizards share one wand charge.
+- `level-balance` simulations showing that every simulated child finishes every level, and
+  that the shield wears down at a steady pace.
 
 **Skills:** `castle-defence-design`, `level-balance`, `pygame-testing`.
 
-**RJC input:** the roles of the specialist, helpers, and the child's own wizard, and wave
-sizes (`gameplay.md` Queries 1, 2, and 8).
+**RJC input:** how quickly the shield shrinks and the waves grow (values in the tuning
+file).
 
 ## Stage 6 — Placing wizards and the battle screen
 
 The full loop of charge, place, and battle, for one level.
 
-- The field screen: click to place, reach shown as a glow, the friend's suggestion, and
-  "place for me".
-- The battle screen: calm animation, silly transformations, pause, battle speed, skip,
-  and reduce motion.
-- Going back to charging when the wand runs low, and stopping after each wave.
+- The field screen: click a spot to place the level's wizard (and the returning wizard in
+  a mixed battle), reach shown as a glow, and the friend's help after a wait.
+- The battle screen: each character's picture moved by code, bubbles popping, baddies
+  turning into their turned pictures with a puff, the shield shrinking and growing, pause,
+  battle speed, skip, and reduce motion.
+- RJC's field, castle, spot, shield, bubble, puff, and spell symbol pictures where they
+  exist, and temporary ones otherwise. The game draws the path itself.
+- The end-of-level celebration: the wizards dance and the castle lights up with gentle
+  fireworks, with no bright flashes or loud bangs.
+- Going back to charging when the shield is low, and stopping after each battle.
 
 **Skills:** `castle-defence-design`, `input-navigation`, `motion-design`, `audio-cues`,
 `accessibility-review`, `playtest-simulation`, `screen-check`.
 
-**RJC input:** how the battles feel, and whether spells should show the facts
-(`gameplay.md` Query 10).
+**RJC input:** how the battles feel.
 
 ## Stage 7 — First try-out with children
 
@@ -123,70 +162,87 @@ A short try-out of the one-level game, to catch problems before building twelve 
 the final art.
 
 - Plan the sessions: consent from parents, short sessions, and what to watch for.
-- RJC runs one to three short sessions.
+- RJC plays the game first, then runs one to three short sessions with children if
+  possible, and asks them about the baddies and the wizard names.
 - Turn what was learned into fixes, and update `gameplay.md`.
 
 **Skills:** `playtest-session`, `playtest-simulation`.
 
-**RJC input:** which children can try it, getting consent, and running the sessions.
+**RJC input:** playing the game, and, if children can take part, getting consent and
+running the sessions.
 
 ## Stage 8 — Starting the game
 
 Everything a child sees before and between levels.
 
 - The title screen and "who is playing?".
-- Choosing a friend, designing a wizard, and choosing names.
+- Choosing a friend (every friend marked "approved" in `config/characters.toml`),
+  designing a wizard, and choosing names.
 - The short story and the tutorial level (the 1 times table).
+- The wizard designer. It stacks RJC's SVG wizard parts in layers, swaps their key
+  colours for the child's choices, stretches the body for height and build, and draws the
+  result with resvg (`gameplay.md`, "Wizard pictures, built from parts"). The briefs and
+  the layered template, made from `wizard_01`, were written in Prompt 4. RJC made the 28
+  parts, and Claude checked in Prompt 5 that they all line up.
+- The magic mirror: the same designer, opened from the castle map or the settings at any
+  time, so the child can change their wizard's look (RJC, Prompt 5).
+- The twelve wizards, designed with the same parts and saved as `wizard_01.png` to
+  `wizard_12.png` (subject to `gameplay.md` query 2).
 - The castle map, and continuing exactly where the child stopped.
 
 **Skills:** `pygame-scene`, `art-assets`, `child-copy`, `input-navigation`,
 `settings-profiles`, `accessibility-review`.
 
-**RJC input:** the list of friends, the wizard designer's options, and the story
-(`gameplay.md` Query 5).
+**RJC input:** the half-moon glasses and the friend pictures, made from the briefs; which
+friends to offer (`gameplay.md` query 6); the wizard designer's options; the twelve
+wizards' looks; and the story.
 
 ## Stage 9 — Twelve levels and rewards
 
 The full game.
 
-- The twelve wizards and baddies, with each wizard teaching their trick.
-- New wizards joining, the spell book, wizard stars, and free play.
+- The twelve wizards and baddies, read from `config/characters.toml`.
+- New wizards joining, the castle map, and the spell book.
 - Balancing all twelve levels.
 
 **Skills:** `castle-defence-design`, `reward-system`, `level-balance`, `maths-pedagogy`,
 `art-assets`.
 
-**RJC input:** the wizards and baddies (`gameplay.md` Query 4).
+**RJC input:** the wizards' names in `config/characters.toml`, and any changes to the
+baddies after the try-out in Stage 7.
 
 ## Stage 10 — Settings, grown-ups, and school check practice
 
 - The settings screen: font, text size, colour themes, volumes, reduce motion, and battle
   speed.
-- The grown-ups area, if wanted.
+- The grown-ups area, behind the passcode in the tuning file: spell books, school check
+  practice results, managing players, resetting progress, and opening division early.
 - School check practice.
 
 **Skills:** `settings-profiles`, `theme-tokens`, `question-screen`, `accessibility-review`,
 `screen-check`.
 
-**RJC input:** the grown-ups area and school check practice results (`gameplay.md`
-Queries 11 and 12).
+**RJC input:** the passcode, and how the practice results look once tried.
 
 ## Stage 11 — Art and sound
 
-- Write briefs for the final art and add it to the game in place of the placeholders.
+- Add RJC's final pictures in place of the temporary files, with no code changes. The
+  briefs for all of them are already in `assets/art_prompts/` (Prompts 3 and 4). Write
+  briefs for anything still missing.
 - Add sound effects and music, and record every source and licence in `CREDITS.md`.
 - Check every screen in every colour theme with `screen-check`.
 
 **Skills:** `art-assets`, `asset-pipeline`, `audio-cues`, `screen-check`.
 
-**RJC input:** where the art and music come from (an artist, an image tool, or
-openly licensed packs).
+**RJC input:** the final pictures (made with an image tool from the briefs), and where
+the sound effects and music come from.
 
 ## Stage 12 — Full playtest with children
 
 - Sessions with the full game, spread over several days.
 - Check that children remember facts on a later day without the picture, not only that
   they enjoy the game.
+- Ask the children about the baddies and the wizard names again, for RJC's final choice.
 - Collect findings and agree which to fix.
 
 **Skills:** `playtest-session`, `playtest-simulation`, `accessibility-review`.
@@ -197,35 +253,42 @@ openly licensed packs).
 
 - Fix what the playtest found.
 - Make the game easy to start on this computer.
-- Do a final accessibility review, and write a short guide for grown-ups.
+- Do a final accessibility review, and write a short guide for grown-ups, including how
+  to change names and pictures in `config/characters.toml`.
 
 **Skills:** `accessibility-review`, `pygame-testing`, `child-copy`.
 
 ## Stage 14 — Division
 
 - Division questions using the same pictures, plus missing-number questions.
-- The baddies return for a second set of levels.
+- The baddies return for a second set of levels. Division opens once the spell book is
+  full and every fact has been remembered on a later day, or sooner if a grown-up opens
+  it.
 
 **Skills:** `maths-pedagogy`, `quantity-visuals`, `question-screen`, `progress-mastery`.
 
-**RJC input:** when division comes (`gameplay.md` Query 13).
+**RJC input:** the wording of the division story, and the division levels themselves.
 
 ## Queries
+
+All three were answered in Prompt 3, and the stages above now follow the answers. No
+queries are open here. The Prompt 4 and 5 queries, about the wizard pictures and the
+friends, are in `gameplay.md`.
 
 1. **Is the early try-out worth a stage?** Stage 7 tests the core loop with children before
    twelve levels are built. It costs a little time but could save a lot of rework. Keep it?
 
-   RJC:
+   RJC: Yes, this will be a good chance for me to play the game and see what it's like. I may also be able to get children to play the game and offer some feedback.
 
 2. **Is 14 stages the right size?** Each stage is meant to fit on one branch and be
    reviewable in one go. Stages 10 and 11, or 12 and 13, could be merged if you prefer
    fewer, larger stages.
 
-   RJC:
+   RJC: I think 14 stages is a good size. It allows for a good balance between detail and manageability.
 
 3. **Voice before screens?** Stage 3 builds narration before any screen, so every screen is
    spoken from the start. The alternative is to add voices after the screens, which is
    quicker at first but risks screens that only work for readers. Keep Stage 3 where it
    is?
 
-   RJC:
+   RJC: Yes, I think it's important to have the voice before the screens. This will ensure that every screen is accessible to children who may have difficulty reading. Every screen should have a speaker button that repeats the spoken words on demand by the child.

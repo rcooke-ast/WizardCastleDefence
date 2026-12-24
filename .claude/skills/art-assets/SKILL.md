@@ -12,7 +12,9 @@ Until final art exists, the game uses **procedural placeholders** drawn in code.
 
 ## Sprite specification
 
-- **Format:** PNG with transparency (RGBA). One subject per file, trimmed, centred.
+- **Format:** PNG with transparency (RGBA), or an SVG drawing turned into a PNG with
+  resvg (`resvg-py`). pygame-ce's own SVG loader cannot draw the clip-path shading these
+  pictures use. One subject per file, trimmed, centred.
 - **Style:** simple, cartoonish, warm, and calm — friendly to young children;
   no busy detail, no harsh contrast, nothing that competes for attention.
 - **Colour:** harmonise with the theme palette (see `theme-tokens`); avoid
@@ -27,11 +29,45 @@ Until final art exists, the game uses **procedural placeholders** drawn in code.
   wizards, baddies, and animal friends read as one family. Baddies are silly, not
   scary, and differ from wizards by shape, not only colour.
 
+## Wizards and baddies
+
+- Their names and pictures come from `config/characters.toml`, which RJC edits; never
+  hard-code a wizard's or baddie's name or file name. Names and pictures can change
+  separately at any time.
+- Each character is **one picture**, moved by code (bob, waddle, sway, squash and
+  stretch; smaller with reduce motion). There are no animation frames. Each baddie also
+  has a `baddie_XX_turned.png` picture of what a spell turns it into.
+- See `gameplay.md` for the full rules.
+
+## House style and wizard parts
+
+- **House style** (from RJC's baddie pictures; every brief in `assets/art_prompts/`
+  repeats it): a navy outline `#2C3B66`, about 22 px on a 1024 px canvas, with round
+  ends and joins; each shape filled with its shade colour, then a copy in its light
+  colour, offset up and left, clipped to the shape (light from the top left); no
+  gradients; no text. Backgrounds are calmer: paler, with a thinner green-grey outline.
+- **Wizards are layered from SVG parts** on one 1024 px canvas.
+  `assets/art_prompts/wizard_parts/wizard_template.svg` is `wizard_01.svg` split into named
+  groups, with the drawing unchanged. Its comment lists the layer order and the key
+  colours. Part files hold only their own groups (for example, `hair_back` and
+  `hair_front`).
+- **Colours, height, and build are set in code.** Swap the key colours in the SVG text
+  before rendering. For height and build, scale the body groups from the feet and move
+  the head groups by the change in neck height, without scaling the head. Render on a
+  taller canvas so a tall wizard's hat is not cut off.
+- When stacking part files into one SVG, namespace every `id` and `url(#...)` by part,
+  even though the briefs ask for prefixed ids, so that clip paths never clash.
+- Render with resvg (about 20 ms for a whole wizard) and cache the result for each
+  design. Never re-render every frame.
+- Each wizard's spell symbol (`effects/spell_XX`) goes on their hat (at the hat's
+  `emblem_spot` circle), their robe pattern, their castle-map tower flag, and their spell.
+
 ## Naming & manifest
 
-- Store under `assets/images/{sprites,backgrounds,icons}/` (see `asset-pipeline`).
+- Store under `assets/images/{wizards,baddies,friends,wizard_parts,scene,effects,icons}/`
+  (see `assets/art_prompts/README.txt` and `asset-pipeline`).
 - Register each file under a stable **logical name** in `assets/manifest.json`
-  (e.g. `"friend.owl": "images/sprites/friend_owl.png"`), and load it via
+  (e.g. `"friend.owl": "images/friends/friend_owl.png"`), and load it via
   `AssetManager` by that name — never by a scattered path.
 - Keep logical names aligned with the customisation option keys where relevant
   (e.g. hair, clothes, and animal-friend keys).

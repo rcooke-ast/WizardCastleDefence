@@ -14,6 +14,9 @@ consistent** — never startling, nagging, or a source of distraction.
 - Instructions, questions, and the numbers involved — so a child can play without
   reading. Pair narration with the matching on-screen text and visual quantity.
 - Feedback messages (see `child-copy`), spoken in a warm, calm voice.
+- **Every screen has a speaker button**, always in the same place, that repeats the
+  spoken words whenever the child presses it: the question, the instruction, or the
+  friend's last words (RJC's decision; see `gameplay.md`).
 - Keep narration scripts in content/data, separated from game logic, so they are
   easy to review and adjust.
 

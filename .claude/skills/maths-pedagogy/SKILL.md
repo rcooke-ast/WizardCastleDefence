@@ -25,8 +25,11 @@ teaches, presents, or schedules multiplication facts.
 - Start with the **easiest, most anchoring tables** (e.g. 1, 2, 5, 10) and small
   numbers, then grow gradually.
 - Teach and exploit structure: commutativity (`3 × 4 = 4 × 3` halves what must be
-  learned), skip-counting patterns, and relationships to known facts.
-- Introduce only a **few new facts at a time**; keep the on-screen choice small.
+  learned) and counting up in equal steps (the explanation counts up one row at a time).
+- Do **not** split big facts into parts or teach tricks. RJC decided that each fact is
+  committed to memory through repetition (see `gameplay.md`).
+- Introduce only a **few new facts at a time**, using see it, copy it, remember it (the
+  shield round in `gameplay.md`); keep the on-screen choice small.
 
 ## Adapt difficulty (zone of proximal development)
 

@@ -4,267 +4,515 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** first draft, 22 December 2026. Only the items under "Decided so far" are
-agreed. Everything else is a proposal from Claude for RJC to change. Questions are in the
-Queries section at the end.
+**Status:** fifth draft, 23 December 2026, updated in Prompt 5. It follows a question
+session in Prompts 1 and 2, RJC's answers in Prompts 1 to 3, and RJC's requests in Prompts
+4 and 5. Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's
+proposals for RJC to change. Eight queries are open, about the wizard pictures and the
+animal friends (see "Queries").
 
 ## The game in a few sentences
 
-Baddies are marching on the castle. The castle's wizards can stop them, but their wands
-need charging to shield themselves and to defend the castle. The child charges the wands
-by answering times tables questions. Then the
-child places the wizard on the field and watches their spells turn the baddies into
-frogs, bubbles, and other silly things. Each times table has its own wizard and its own
-kind of baddie, so learning a new table brings a new wizard to the team.
+Baddies are marching on the castle. The child's own wizard stands at the castle gate inside
+a magic shield, and each times table has a wizard who is especially good at beating one
+kind of baddie. Before each battle, the child charges the shield by learning facts and
+charges the wands by remembering them. Then the child places the level's wizard beside the
+path and watches both wizards' spells turn the baddies into frogs, ducks, and other silly
+things. Learning a new table brings a new wizard and a new kind of baddie.
 
 ## Decided so far
 
-These come from RJC in `claude_prompts/setup.md`.
+**The loop and the learning**
 
-- Three parts, in order: charge the wand, place the wizards, watch the battle.
-- Every correct answer charges the wand. A wand's spells have power, distance, and
-  frequency.
-- There are twelve good wizards, one for each times table, and twelve kinds of baddie,
-  such as dark wizards, trolls, and other magical beasts. For example, trolls attack in
-  the 2 times table level, and one wizard is especially good at beating them.
-- A battle is never lost. If the baddies are not being beaten, the wizard says "I need to
-  charge my wand again, please help me!" and the child goes back to charging.
-- Unlocking the next wizard, baddie, and times table is the main reason to keep playing.
-  The child is never held back from progressing.
-- A heatmap of facts records which facts are strong and which need practice. Answer
-  speed may help choose questions, but it never locks a level and the child never sees it.
-- The child chooses an animal friend (such as a cat, bat, baby dragon, or owl), designs
-  their own wizard, and names both.
-- Division comes at a more advanced stage.
-- School check practice is optional, off by default, and has a neutral name (see below).
-- The game runs on this computer only. There is no browser or Chromebook version.
-- The default font is Andika, with OpenDyslexic as an option.
+- Each level repeats four steps: charge the shield, charge the wands, place the wizard,
+  and watch the battle.
+- **The shield round is for learning.** It has 4 shield spells. Each fact is shown with
+  its answer, the child copies it, and then answers it again without the answer showing.
+  New facts are taught only here. A shield round comes before every battle and teaches up
+  to 2 new facts (up to 4 in the 1 times table level).
+- **The wand round is for remembering.** It asks the same 4 facts again from memory, in a
+  new order, plus the new facts from the shield round before, so there is little to hold
+  in mind. The child answers on a number pad, with one Help button. Every question ends
+  with the right answer, and every question adds the same charge, whatever the size of the
+  answer.
+- **Help** goes one step further with each press: the picture, then three answer choices,
+  then the friend's explanation, which ends with the answer. A mistake moves to the next
+  step by itself.
+- **No tricks and no split pictures.** Facts are committed to memory through repetition.
+  The explanation shows the groups of sparks and counts them up one row at a time.
+- When a question is asked, the fact is always spoken as "six times seven". "Six groups of
+  seven" is used only in the explanation.
+- A level ends after the battle in which every new fact has been taught and then answered
+  in two later wand rounds, with or without help. Facts that are still shaky keep coming
+  back in later levels.
+- The child is never held back. Unlocking the next wizard, baddie, and times table is the
+  main reason to keep playing.
+- A heatmap of facts records which are strong and which need practice. Answer speed may
+  help choose questions, but it never locks a level and the child never sees it.
+- The level order follows English schools: 1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12. The 1
+  times table level is the tutorial.
+
+**The battle**
+
+- The child's own wizard stands at the castle gate, at the centre of the battle, and casts
+  the same spell as the level's wizard. The child places only the level's wizard (and the
+  returning wizard in a mixed battle). All the wands fill from the same wand round.
+- Earlier wizards do not help in later levels, with one exception: **mixed battles**. From
+  level 3, every level has at least one mixed battle, and about one battle in three is
+  mixed. A mixed battle brings an earlier kind of baddie as well ("The gremlins have
+  invited some ogres!"), and that baddie's wizard comes back to deal with them. The earlier table is the one the heatmap shows needs the most practice. Its facts
+  are re-taught in the shield round and repeated in the wand round. All the wizards share
+  one wand charge.
+- Each time a baddie bumps the shield, the shield shrinks a little. When it gets close to
+  the wizards, the battle pauses and the child charges the shield and the wands again.
+  This is the only thing that pauses a battle. Baddies still on the field stay, and when
+  the battle starts again the shield grows back and pushes them away.
+- A battle is never lost. Over time the baddies should wear the shield down, and wave
+  sizes adjust so the battle is neither too easy nor too hard.
+- A level is complete when there are no baddies left. The last battle of a level is always
+  won, and the level ends with a celebration: the wizards dance and the castle lights up
+  with gentle fireworks.
+- The battle is like a short film: no questions, no maths, and nothing that needs quick or
+  precise hands. Each baddie has up to three bubbles over its head, and each spell pops
+  one.
+- When the wand is full, the child chooses an upgrade. The friend only helps with the
+  choice if the child waits a while.
+
+**Characters, rewards, and the rest**
+
+- There are twelve good wizards and twelve kinds of baddie. Their names and pictures come
+  from `config/characters.toml`, which RJC edits, and either can be changed at any time
+  without the other. Each character is one picture that the game moves by code, and each
+  baddie also has a picture of what it turns into. RJC has made all 24 baddie pictures and
+  all 28 wizard parts with an image tool, from Claude's briefs. RJC has approved the
+  baddies, to be checked again with children.
+- Every wizard, including the child's own, is built from parts drawn in the same style as
+  the baddies, like a paper doll (RJC, Prompt 4). Claude checked that RJC's parts all line
+  up (Prompt 5). See "Wizard pictures, built from parts".
+- The numbers that set the game's pace go in one tuning file, `config/tuning.toml`, so RJC
+  can adjust them without changing code (see "Numbers to tune").
+- Everything is spoken. Every screen has a speaker button, always in the same place, that
+  repeats the spoken words whenever the child presses it.
+- The child chooses an animal friend, from up to ten, who guides them through the whole
+  game, and designs and names their own wizard. The child can change the wizard's look at
+  any time with the magic mirror (RJC, Prompt 5). There is no gender choice, and no
+  pronouns are needed.
+- The spell book is the one place progress is shown. There are no wizard stars, coins,
+  shops, scores, leaderboards, lives, or speed bonuses.
+- There is no separate warm-up or free play. The child can stop after any battle. School
+  check practice is a separate mode: optional, off by default, and named neutrally.
+- A grown-ups area sits behind a simple 4-digit passcode that RJC sets in the tuning file.
+- Division opens once the spell book is full and every fact has been remembered on a later
+  day. A grown-up can open it sooner.
+- The game runs on this computer only (a Mac). The default font is Andika, with
+  OpenDyslexic as an option.
 
 ## The core loop
 
-Each level repeats the same three steps until all its baddies are beaten.
+Each level repeats these steps until it ends.
 
-1. **Charge the wand.** A short round of questions fills the wand.
-2. **Place the wizards.** The child puts the wizards on the field.
-3. **Watch the battle.** The wizards cast spells by themselves. When a wand runs low, the
-   wizard asks for help, and the loop goes back to step 1. Baddies already beaten stay
-   beaten.
+1. **Charge the shield.** A shield round teaches new facts and re-teaches shaky ones.
+2. **Charge the wands.** A wand round asks the same facts again from memory, plus a few
+   from the round before. Then the child chooses an upgrade.
+3. **Place the wizard.** The child puts the level's wizard on a spot beside the path.
+4. **Watch the battle.** It runs until the shield shrinks close to the wizards, or until
+   every baddie in the wave is beaten.
 
-A simple picture strip at the top of the screen shows the three steps (a wand, a
+After each battle, the child chooses "stop here" or "keep going". Both are welcome, and
+progress is already saved.
+
+A simple picture strip at the top of the screen shows the four steps (a shield, a wand, a
 wizard's hat, and a castle), with the current step highlighted. The child always knows
 where they are.
 
 ## First time playing
 
-Each screen asks for one decision. Everything is spoken, and Back always works.
+Each screen asks for one decision. Everything is spoken, the speaker button repeats it,
+and Back always works.
 
 1. **Title screen.** The castle, with the game's name read aloud and one big Play button.
 2. **Who is playing?** A picture of each child's wizard, plus a "new player" picture. No
    typing and no reading are needed.
-3. **Choose a friend.** Cat, bat, baby dragon, or owl, each with a short sound. The friend
-   is the child's guide for the whole game: the friend gives instructions, hints, and
-   cheers.
+3. **Choose a friend.** Up to ten animal friends, shown as large pictures in two rows (see
+   "The animal friends"). Pointing at one says its name and plays its short sound, and
+   "pick for me" is there too. The friend is the child's guide for the whole game: the
+   friend gives instructions, help, and cheers.
 4. **Design your wizard.** One choice at a time, with a live picture: skin tone, hair
-   (including head coverings), hair colour, robe colour, hat, and extras (glasses, hearing
-   aids, wheelchair). A "pick for me" button is always there. Clothes and hair are not
-   tied to a gender choice (see Query 5).
+   (including head coverings), hair colour, height, build, robe colour, hat, and extras (a
+   beard, glasses, a hearing aid, a wheelchair). Each choice is shown as pictures of the
+   child's own wizard, never as words. Every step starts with a choice already made, so
+   the child can press "That's me!" and finish at any step. A "pick for me" button is
+   always there. Nothing is tied to a gender. See "Wizard pictures, built from parts".
 5. **Names.** Pick a name for the wizard and the friend from a spoken list of pictures, or
    type one. Typed names are never corrected.
 6. **The story.** Three short spoken pictures: the castle, the baddies, and "the wizards
    need your help". The child can skip this.
 7. **First level.** The 1 times table level teaches each step, one at a time.
 
-The child can change their wizard's look and the names later.
+The child can change their wizard's look at any time with the magic mirror (see "Coming
+back"), and the names too.
 
 ## Coming back
 
 - "Welcome back" in the friend's voice, with one big Continue button that returns to
   exactly where the child stopped.
 - The **castle map** shows the twelve levels as towers along a path. Finished towers show
-  their wizard; the next one glows.
-- Every session starts with a **warm-up** of two or three facts the child already knows,
-  so the first thing they do is succeed.
+  their wizard, and the next one glows. Tapping a finished tower shows its wizard and says
+  their name. Levels are not replayed.
+- **The magic mirror** (RJC, Prompt 5). A mirror button on the castle map, next to the
+  spell book, opens the wizard designer with the child's wizard as it is now. The child can
+  change anything, such as the hair, the hat, the robe colour, or glasses, as often as they
+  like. "That's me!" keeps the changes, and Back leaves the wizard as it was. The new look
+  shows straight away everywhere: in battle, on the castle map, and on the "Who is
+  playing?" screen.
+- The mirror is also in the settings, which are on every screen, so the child can reach it
+  at any time. Opening it during a round or a battle pauses it, and the child carries on
+  exactly where they were. There is no mirror button on the round and battle screens
+  themselves, so it never pulls attention away from the maths.
+- Changing the wizard costs nothing, and every choice is open from the start: how the
+  child's wizard looks is never a reward to earn.
+- There is no separate warm-up. Instead, the first shield spell of every session is a fact
+  the child already knows, so the first thing they do is succeed.
+
+## The animal friends
+
+The child chooses one friend, who guides them through the whole game: the friend gives the
+instructions, the help, and the cheers. RJC asked for more than four friends, up to ten
+(Prompt 5). The list is in `config/characters.toml`, where RJC can add, remove, or change a
+friend at any time, and the game offers every friend marked "approved". The six new friends
+are marked "proposed" until RJC agrees them (query 6). Their pictures are in
+`assets/images/friends/`, made from the briefs in `assets/art_prompts/friends/`.
+
+| Friend | Look | Sound |
+|---|---|---|
+| Cat | Ginger, with a long curly tail | A soft purr |
+| Bat | Lavender and fluffy, with its wings folded like a cape | A tiny, happy squeak |
+| Baby dragon | Mint green, with tiny wings, and no fire | A little puff of warm air |
+| Owl | Soft brown and cream, with big round eyes | A soft hoot |
+| Dog (new) | A sandy-gold puppy with long, floppy ears | A soft, happy woof |
+| Rabbit (new) | Soft grey, with long ears and a fluffy tail | A quick, soft sniff-sniff |
+| Unicorn (new) | Cream, with a golden horn and a pink and sky-blue mane | A soft twinkle of little bells |
+| Panda (new) | A round cub in cream and soft charcoal | A happy little munch |
+| Penguin (new) | Slate blue and cream, with orange feet | A cheerful little honk |
+| Elephant (new) | Blue-grey, with big round ears and a curled-up trunk | A gentle, quiet trumpet |
+
+How the six new friends were chosen:
+
+- Animals that children aged 6 to 12 are most fond of: two pets (the dog and the rabbit),
+  three favourite wild animals (the panda, the penguin, and the elephant), and one more
+  magical friend (the unicorn) beside the baby dragon.
+- None looks like a baddie or what a baddie turns into, so a friend is never mixed up with
+  the battle. That ruled out a frog, a hedgehog, a duck, and a sheep.
+- Each has a clearly different shape, so the ten pictures are easy to tell apart, even when
+  small. A fox or a tiger cub would look too like the ginger cat.
+- Nothing that some children are afraid of, such as spiders, snakes, or rats.
+- The quick battle speed button showed a hare, which looks too like the rabbit, so its
+  brief now asks for a cheetah. The unicorn's brief asks for a clear horn, so it looks
+  nothing like the pony on the normal speed button.
+- Every sound is short, soft, and never startling.
+
+Ten pictures is a lot to choose from for a child with ADHD. The pictures are large, each
+friend says its own name, "pick for me" is always there, and the friend can be changed
+later (query 7), so the choice never feels final.
 
 ## Levels: the twelve wizards and baddies
 
-### Proposed order
+### Order
 
 The order follows the times tables taught in English schools in Year 2 (2, 5, 10) and
-Year 3 (3, 4, 8) (Department for Education, national curriculum for mathematics). Each
-later table builds on ones already learned. Because `3 × 4` is the same fact as `4 × 3`,
-each level has fewer new facts than the one before. The child is told so:
-"Remember, `3 × 4` is the same as `4 × 3`, which you've done before!"
+Year 3 (3, 4, 8) (Department for Education, national curriculum for mathematics). Because
+`3 × 4` is the same fact as `4 × 3`, each level has fewer new facts than the one before.
+When a turn-around fact comes up, the friend says so: "Remember, `3 × 4` is the same as
+`4 × 3`, which you've done before!"
 
-| Level | Table | Wizard's trick (the strategy they teach) | New facts | Already known |
+| Level | Table | New facts | Already known | Battles (about) |
 |---|---|---|---|---|
-| 1 | 1 | One group of anything is just that thing | 12 | 0 |
-| 2 | 2 | Doubles | 11 | 1 |
-| 3 | 10 | Count in tens | 10 | 2 |
-| 4 | 5 | Half of ten groups | 9 | 3 |
-| 5 | 3 | Two groups, then one more group | 8 | 4 |
-| 6 | 4 | Double, then double again | 7 | 5 |
-| 7 | 8 | Double, double, double | 6 | 6 |
-| 8 | 11 | Ten groups, then one more group | 5 | 7 |
-| 9 | 9 | Ten groups, then take one group away | 4 | 8 |
-| 10 | 6 | Five groups, then one more group | 3 | 9 |
-| 11 | 7 | Five groups, then two more groups | 2 | 10 |
-| 12 | 12 | Ten groups, then two more groups | 1 | 11 |
+| 1 | 1 | 12 | 0 | 4 |
+| 2 | 2 | 11 | 1 | 7 |
+| 3 | 10 | 10 | 2 | 6 |
+| 4 | 5 | 9 | 3 | 6 |
+| 5 | 3 | 8 | 4 | 5 |
+| 6 | 4 | 7 | 5 | 5 |
+| 7 | 8 | 6 | 6 | 4 |
+| 8 | 11 | 5 | 7 | 4 |
+| 9 | 9 | 4 | 8 | 3 |
+| 10 | 6 | 3 | 9 | 3 |
+| 11 | 7 | 2 | 10 | 2 |
+| 12 | 12 | 1 | 11 | 2 |
 
-There are 78 different facts in all.
+There are 78 different facts in all. The battle counts assume up to 4 new facts per shield
+round in level 1 and up to 2 in every other level. A level needs one battle for each
+shield round that teaches new facts, plus one more, so that the last new facts are
+practised in two wand rounds. Mixed battles do not change this, because their shield
+rounds still teach new facts. That makes about 50 battles in the whole game.
 
 ### Wizards and baddies
 
-RJC has more detail on these (see Query 4). This draft is only a starting point.
-
-- Each wizard has their own colour **and** their own shape (hat, staff, robe pattern), so
-  no two wizards differ by colour alone.
-- Each wizard teaches their trick when their level starts, and their spells show it. For
-  example, the 9 times table wizard's spell is ten rows of sparks, with one row fading.
+- The names and pictures are in **`config/characters.toml`**. RJC edits this file, using
+  ideas from children, and the game reads every wizard's and baddie's name and picture
+  from it. Names and pictures can be changed at any time, separately, including after the
+  game is finished. When a name changes, the game makes its new voice clip by itself.
+- The pictures are in `assets/images/`, in a folder for each kind. `wizards/` has
+  `wizard_01.png` (the 1 times table) to `wizard_12.png`. `baddies/` has `baddie_01.png` to
+  `baddie_12.png`, and `baddie_01_turned.png` to `baddie_12_turned.png`, showing what each
+  baddie turns into. `friends/` has the animal friends, and `wizard_parts/`, `scene/`,
+  `effects/`, and `icons/` have the rest. Claude makes simple temporary pictures so the
+  game works before the final art is ready. RJC provides the final art, and has made all 24
+  baddie pictures, `wizard_01`, and the 28 wizard parts.
+- **Picture briefs.** `assets/art_prompts/` has a plain-text brief for every picture the
+  game needs, for RJC to paste into an image tool such as Claude online, with a
+  `README.txt` on the order and how to use them. There are briefs for the 24 baddie
+  pictures and the 28 wizard parts (both done), the half-moon glasses, the ten friends, the
+  scenery, the effects (sparks, bubbles, the shield, and each wizard's spell symbol), and
+  the button pictures. Each turned picture keeps one feature of its baddie (the troll's
+  tuft of purple hair stays on the frog), so children can see it is the same creature,
+  changed. A picture that arrives as an SVG drawing, or on a plain magenta background, is
+  turned into a PNG with a transparent background by a small tool.
+- **One picture each, moved by code.** The game makes each picture bob, waddle, sway, or
+  squash and stretch, and a beaten baddie changes into its turned picture with a soft
+  puff. With reduce motion on, the movement is smaller. Claude cannot draw new poses of
+  RJC's pictures, only move and reshape each one, so no animation frames are needed.
+- Each wizard's spell is described in the file for development. It will not change once
+  the game is finished.
+- The wizard names in the file are placeholders. RJC has approved the baddies, but they may
+  change after children's feedback in the try-out and the full playtest (Stages 7 and 12).
+- Each wizard has their own colours **and** their own shapes (hat, wand or staff, and their
+  spell symbol on the hat and robe), so no two wizards differ by colour alone.
+- Each level starts with the new wizard saying hello and pointing out the baddies they are
+  good at beating.
 - Baddies are silly, not scary. Spells turn them into something harmless, and they hop,
-  float, or waddle away. Draft list: puddle slimes, trolls (2 times table), goblins, imps,
-  ogres, gremlins, rock golems, bog monsters, storm giants, grumpy griffins, sea serpents,
-  and dark wizards last, who become good wizards when beaten.
-- A separate ascii file lists the names of the wizards and baddies, and their looks and spells.
-  I will then edit the file based on feedback from children about the best names for the
-  wizards and the baddies. I will also provide the artwork for each wizard, based on feedback
-  from children. Temporary artwork can be generated by Claude, to ensure that the game works
-  before the final artwork is ready. This should be called `wizard_01.png` (for the 1 times
-  table), `wizard_02.png` (for the 2 times table),  etc. and `baddie_01.png`, `baddie_02.png`, etc.
-  Every time the game references a wizard or baddie, it should use the ascii file to get the
-  name and the artwork filename.
+  float, or waddle away. The last baddies are bad wizards, who become good when beaten.
 
-## Charging the wand
+### Wizard pictures, built from parts
 
-This is where most of the learning happens.
+RJC's idea (Prompt 4): every wizard is built from parts drawn in the same style as the
+baddies, like a paper doll. The child designs their own wizard this way, and the twelve
+wizards of the times tables are made from the same parts.
+
+- **Layers on one canvas.** The parts are SVG drawings on one shared canvas, so they line
+  up when stacked: the body, then the hair, a hat, a wand, and any extras, in a fixed
+  order. `assets/art_prompts/wizard_parts/wizard_template.svg` is RJC's `wizard_01.svg`
+  split into named layers, with the drawing unchanged. The briefs in that folder describe
+  each part, starting with a bald `wizard_base.svg`. RJC made all 28 parts (Prompt 5),
+  which are in `assets/images/wizard_parts/`. Claude stacked each one on `wizard_base.svg`,
+  with and without a hat, and they all line up
+  (`assets/art_prompts/wizard_parts/check_parts.png`).
+- **The game sets colours, height, and build** (query 1). Each part uses fixed key
+  colours, which the game swaps for the child's choices, so one drawing of a hairstyle
+  serves every hair colour, and skin tones and robe colours need no pictures at all. The
+  game makes a wizard taller, shorter, or broader by stretching the body a little, while
+  the head stays the same size. Claude tested both on `wizard_01` in Prompt 4, and they
+  looked clean and natural.
+- **Skin tone:** about eight swatches, from light to deep, with no names. Every wizard has
+  the same friendly face (query 3).
+- **Hair:** short, ponytail, or long, each straight, wavy, or curly (RJC's list), plus two
+  puffs (from `wizard_01`), an afro, two plaits, very short hair, a headscarf, and a patka.
+  Head coverings take the robe colour.
+- **Hair colour:** orange, brown, black, blonde, silver, and grey (RJC's list).
+- **Height** (short, regular, tall) and **build** (petite, medium, large), RJC's lists,
+  shown as pictures and never named on screen.
+- **Robe colour:** the primary colours and black, as RJC suggested. Black is drawn as a
+  soft charcoal so the outline still shows. More colours can be added at any time,
+  because they need no new pictures.
+- **Hat:** six shapes (the bent hat from `wizard_01`, tall, floppy, wide-brimmed, spiral,
+  and round), or no hat. The child's hat has the moon from `wizard_01`. Each of the twelve
+  wizards has their spell symbol instead.
+- **Extras:** a short or long beard (in the hair colour), round, square, or half-moon
+  glasses (flat on top, RJC's idea in Prompt 5), a hearing aid, and a wheelchair. They are
+  part of the wizard, never a problem to solve. The half-moon glasses have their flat tops
+  level with the tops of the eyes: Claude tried them lower, across the eyes, and the wizard
+  looked sleepy. Query 8 suggests clear lenses for all the glasses, so the eyes stay
+  bright.
+- **Spell symbols.** Each of the twelve wizards has one symbol, drawn from their spell
+  in `config/characters.toml` (golden sparkles for the 1 times table wizard, a leaf for
+  the 3 times table wizard, and so on). The game uses it on the wizard's hat and robe, on
+  their tower on the castle map, and as the spell itself in battle.
+- **The twelve wizards** are designed with the same parts and saved as `wizard_01.png` to
+  `wizard_12.png` in `assets/images/wizards/`, so `config/characters.toml` stays as it is
+  (query 2).
+- **Changing the look later.** The magic mirror opens this same designer at any time (see
+  "Coming back").
+- **Drawn by the game, not by an image tool:** the path across the field, the fireworks
+  and glows, the rows of sparks in the help pictures (from one spark picture), the spell
+  book's grid, and the robe patterns.
+- **SVG drawings.** pygame's own SVG loader cannot draw the shading in these pictures,
+  because it uses clip paths. The game uses a small library, resvg, which draws them
+  exactly, taking about 20 milliseconds for each wizard (tested in Prompt 4).
+
+## Charging the shield (learning)
+
+This is where new facts are taught. It follows RJC's design.
+
+- A shield round comes before every battle. The friend says "Let's charge the shield!"
+- A round has **4 shield spells**. Each shield spell is one fact, in three steps:
+  1. **See it.** The fact and its answer are shown at the top with their picture:
+     `1 × 1 = 1`. The friend says "One times one is one. Now you try!"
+  2. **Copy it.** `1 × 1 = ?` appears in the centre, and the child types the answer while
+     it is still showing at the top.
+  3. **Remember it.** The friend says "Now try it by yourself!" The answer at the top
+     disappears, and the child answers again.
+- If the child slips on step 3, the answer comes back at the top and they copy it again.
+  There is never a buzzer, a red cross, or the word "wrong".
+- Each finished shield spell makes the shield around the castle gate grow. When the round
+  is done, the friend says "You now have a protective shield! Now let's charge your
+  wands!"
+- **Which facts:** up to 2 new facts (4 in the 1 times table level), then facts that needed
+  help recently, then facts taught recently, then facts the child knows. Before a mixed
+  battle, the spells that are not new facts come from the returning wizard's table.
+
+## Charging the wands (remembering)
+
+This is where facts are practised from memory.
 
 ### A round
 
-- We cannot expect children to know any times tables before starting. I propose that there
-  is a "shield spell" first for protection, and this shield spell gives the child the answer
-  to each question. There could be 6 shield spells that need to be correctly answered to charge a protective shield. For example, "1 x 1 = 1" could be shown at the top of the screen, and the friend could say "1 x 1 = 1. Now you try!" and the child is presented with "1 x 1 = ?" near the centre of the screen, and the child is expected to answer "1". Then the friend says "Now try it by yourself!" and there is no longer a "1 x 1 = 1" hint at the top of the screen (they are expected to remember it). The shield spell is a good way to start the game, and it is a good way to introduce the child to the game. The shield spell could be used for the first 6 questions, and once six questions have been answered correctly, the friend could say "You now have a protective shield! Now let's charge your wand!" Then, the child is given questions and are expected to answer without any hints. However, if they need a hint, there could be a "hint" button. This would be a good way to introduce the child to a new times tables that they don't know yet. The hint for the step could offer a multiple choice set of options.
-- A round has **6 questions**. Six empty sparks on the wand fill one by one, so the
+- A wand round has **6 questions**. Six empty sparks on the wand fill one by one, so the
   child can see how many are left.
-- A round includes at most **two new facts**. The rest are facts the child is learning or
-  already knows, so they succeed most of the time.
+- **The same facts again.** Four questions are the facts from the shield round just
+  before, in a new order, so the child has little to hold in mind. The other two are the
+  new facts from the shield round before that, so each new fact is practised again after
+  a gap. If there are not two, facts that need practice fill the gap.
+- A wand round has **no new facts**.
+- All the wizards in the battle fill their wands together, so there is one row of sparks to
+  watch.
 - **Every question ends with the child giving the right answer**, with help if needed, so
   every question adds one spark. Facts with bigger answers add the same charge as small
-  ones, so working on the 2s is as useful as working on the 12s.
-
-### A new fact
-
-The first time a fact appears, it is taught, not tested. The wizard shows the picture,
-says the fact, and shows their trick. The child then copies the answer. The fact is asked
-properly later in the round.
+  ones, because every fact matters equally.
 
 ### A question
 
-- The fact is written large (`3 × 4`) and spoken by the friend: "Three groups of four"
-  (see Query 6).
-- Beside it is the **picture**: three rows of four sparks, with groups of five marked. For
-  big facts the picture is split using the wizard's trick (`7 × 8` as `5 × 8` and `2 × 8`).
-  *RJC note:* Does this help children with dyscalculia? They will need to hold in memory that
-  7 = 5 + 2, and then hold in memory that 5x8=40 and 2x8=16, and then add 40+16=56. This is a lot of memory work for children with dyscalculia. I think it would be better to show the picture as 7 rows of 8 sparks, with groups of five marked, and then the child can count the sparks in each row and add them together. Please assess what you think works best for children with dyscalculia.
-- As a fact gets stronger, the picture fades away. For a fact the child knows well, it is
-  hidden behind a "show me" button, so the child answers from memory. Using the button is
-  never penalised.
+- The fact is written large (`6 × 7`) and spoken by the friend: "Six times seven".
+- There is no picture at first, so the child answers from memory. The picture is the first
+  step of Help.
+- The child answers on a big number pad, laid out like a phone (1, 2, 3 on the top row),
+  with "rub out" and a tick to confirm. The typed answer shows large, and the child can
+  change it before pressing the tick. Number keys, Backspace, and Enter work too.
+- **Swapped digits** (24 for 42) get "Those are the right numbers! Look at the order." This
+  does not count as a mistake.
 
-### Answering
+### Help
 
-- **At first:** three big answer buttons. The choices come from the same times table (for
-  `3 × 4`: 8, 12, 16). They are never tricks such as 21 for 12.
-- **Later:** a big number pad, laid out like a phone (1, 2, 3 on the top row), with
-  "rub out" and a tick to confirm. The typed answer shows large, and the child can change
-  it before pressing the tick. Number keys, Backspace, and Enter work too.
-- **Swapped digits** (21 for 12) get "Those are the right numbers! Look at the order."
-  This does not count as a mistake.
+There is one Help button. Each press goes one step further, and a mistake moves to the
+next step by itself. Help stops as soon as the child gets the answer.
 
-### After a mistake
+1. **The picture.** Rows of sparks appear: `6 × 7` is six rows of seven. Small gaps after
+   every fifth spark and every fifth row show groups of five without counting.
+2. **Three choices.** Three answers from the same times table replace the number pad (for
+   `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42.
+3. **Please explain.** The friend says "Six times seven means six groups of seven sparks."
+   Then: "Let's count up in sevens!" Each row lights up in turn, with its running total
+   written beside it, as the friend counts: "Seven... fourteen... twenty-one...
+   twenty-eight... thirty-five... forty-two! Six times seven is forty-two." The child then
+   types 42.
 
-Help comes in the same three steps every time, and stops as soon as the child gets it.
-
-1. **Look together.** The picture appears (or is highlighted) and the child tries again.
-2. **Use the trick.** The wizard's trick is shown step by step, and the child tries again.
-3. **See the answer.** The answer is shown and spoken, and the child enters it.
-
-The fact comes back later in the same session. There is never a buzzer, a red cross, or
-the word "wrong".
+Help never costs the child anything they can see. The heatmap notes it, so the fact comes
+back sooner, later in the same session.
 
 ### Choosing an upgrade
 
-When the wand is full, the child picks one upgrade from three picture buttons: Stronger
-(bigger spells), Further (spells reach further), and More often (spells are cast more
-often). This doesn't really affect the outcome of the battle, but it gives the child a choice and a sense of control.
+- When the wand is full, the child picks one upgrade from three picture buttons: Stronger
+  (each spell pops more bubbles), Further (spells reach further), and More often (spells
+  are cast more often).
+- The friend stays quiet at first. If the child waits a while, the friend explains the
+  three choices. If they still wait, the friend suggests one.
+- Upgrades apply to all the wizards in the battle and show clearly, but they do not decide
+  how the battle goes, because the battle balances itself. They give the child a choice
+  and a sense of control.
+- Each upgrade can be chosen up to 3 times in a level. When all three are full, the choice
+  is skipped. Upgrades start fresh with each new level and wizard.
 
-## Placing the wizards
+## Placing the wizard
 
-- The field has a path from the forest on the left to the castle on the right, with round
-  stone **spots** beside it. A level starts with 3 spots; later levels have up to 6.
-- **The team:**
-  - **The level's wizard** is the specialist. Only their spells turn this level's
-    baddies into silly things, and only their wand needs charging.
-  - **The child's own wizard** also stands at the castle gate with a shield glow around them that baddies
-    bounce off (see Query 1).
-- **To place a wizard:** click a wizard on the shelf at the bottom, then click a spot.
-  Clicking a placed wizard picks it up again. Moving is always free, and there is an Undo
-  button. The keyboard can move between spots too. Dragging is never required.
-- When a wizard is selected, a soft glow on the path shows how far their spells reach.
-  There are no numbers.
-- If the player takes too long to decide where to put their wizard, the friend can light up a good spot ("Try here!"), and a "place for me" button places. The child can never get stuck here.
+- The field has a path from the forest on the left to the castle on the right. The
+  child's own wizard stands at the castle gate, inside the shield, and does not move.
+- The level's wizard waits beside the field. The child clicks one of the round stone
+  **spots** beside the path to place them. A level starts with 3 spots, and later levels
+  have up to 6.
+- When a spot is highlighted, a soft glow on the path shows how far the wizard's spells
+  will reach. There are no numbers.
+- Clicking another spot moves the wizard. Moving is always free. The keyboard can move
+  between spots too, and dragging is never required.
+- If the child waits a while, the friend lights up a good spot ("Try here!") and a "place
+  for me" button appears. The child can never get stuck here.
+- In a mixed battle, the returning wizard waits beside the field too, and the child places
+  both. "Place for me" places both.
+- After the first battle, the wizard stays where they were. The child can move them or
+  just press Ready.
 - The battle starts only when the child presses Ready.
 
 ## The battle
 
-- A **wave** of 6 to 10 baddies walks slowly along the path. Wizards cast spells by
-  themselves at baddies within reach. The child does not need to do anything.
-- **Spells show the facts.** Each spell from the specialist is one of the facts the child
-  just answered, drawn as its rows of sparks, with the written fact beside it. The child
-  sees their own answers do the work (see Query 10).
-- A baddie that has been hit enough turns into something silly and hops away. Baddies have
-  no health bars and no numbers. Each one has a few small grumpy clouds over its head
-  (never more than three) that pop as it is hit.
-- **A baddie that reaches the castle** bounces off the shield charm that the player has prepared, the baddies continue to try to walk into the shield and they get bounced back again and again. Nothing is lost.
-- **When the wand or shield runs low,** the battle pauses gently and the wizard asks for help. Something like "We need to charge the protective shield again!". The
-  child charges the protective shield, or their wand again and can move the wizards before the battle carries on.
-  Any remaining baddies are still there, waiting to be beaten.
+- The battle is like a short film. The child does not need to do anything, and there are
+  no questions and no maths on screen.
+- A **wave** of baddies walks slowly along the path. Both wizards cast spells by themselves
+  at baddies within reach, and their wands run down as they cast.
+- Each baddie has up to **three bubbles** over its head, and each spell pops one. When the
+  last bubble pops, the baddie turns into something silly and hops away. There are no
+  health bars and no numbers.
+- **A baddie that reaches the shield** bounces off and keeps trying. Each bump shrinks the
+  shield a little.
+- **When the shield has shrunk close to the wizards,** the battle pauses gently and the
+  friend says "We need to charge the shield!" The child charges the shield and the wands
+  again. Baddies still on the field stay where they are. When the battle starts again, the
+  shield grows back to full size and gently pushes them back.
+- Apart from the Pause button, the shield is the only thing that stops a battle. When the
+  wands are empty, the wizards stop casting, so baddies reach the shield sooner.
+- A battle also ends when every baddie in the wave has been beaten. The next battle brings
+  a new wave.
+- **Mixed battles:** an earlier kind of baddie walks with the level's baddies, and the
+  friend explains: "The gremlins have invited some ogres! Kit has come back to help with
+  the ogres!" Each specialist's spells work only on their own kind of baddie, and the
+  child's wizard at the gate helps with both. The first battle of a level is never mixed,
+  so each level starts with its own baddies. The last battle can be mixed, and is still
+  always won, so even the short later levels (two battles) bring back an older table.
+- **Balance:** over a battle, the baddies should wear the shield down, but not too
+  quickly. After each battle, the next wave changes size: more baddies if the last wave
+  was beaten before the shield got low, and fewer if the shield shrank very quickly. A
+  battle should last about a minute at normal speed.
+- **The last battle of a level** is always won: the shield stops shrinking, no new baddies
+  join, and the wizards beat every baddie left. A level is complete when there are no
+  baddies left. Then comes the celebration (see "Rewards and progress").
 - **Controls:** Pause is always there. Battle speed (slow, normal, or quick) is a setting.
-  Skip finishes the wave straight away. With reduce motion on, the battle uses fewer, simpler
-  animations.
+  Skip jumps to the end of the battle. With reduce motion on, the battle uses fewer,
+  simpler animations.
 - The friend comments now and then ("Hah! The troll turned into a frog!"), but not
   constantly.
-- **Length:** each wave lasts under about a minute at normal speed, and a level has 3
-  waves (see Query 8).
-- After each wave, the child can choose "stop here" or "keep going". Both are welcome,
-  and progress is already saved.
 
 ## Rewards and progress
 
-- **A new wizard joins** at the end of each level, with a calm celebration. The next baddie
-  is shown in a friendly way: "Next time, goblins are coming!"
+- **A level ends with a celebration.** The wizards on the field do a little dance, and the
+  castle lights up with fireworks. The fireworks are soft glows that bloom and fade, never
+  bright flashes (no more than three a second) and never loud bangs. With reduce motion
+  on, the castle simply glows.
+- **A new wizard joins** after the celebration. The next baddie is shown in a friendly
+  way: "Next time, goblins are coming!"
 - **The spell book** is a 12 by 12 times table grid that belongs to the child. Each fact
   lights up as the child gets to know it. Facts not yet known are plain, never red or
   marked as missing. Tapping a fact reads it aloud. The child can open the book from the
   castle map at any time.
-- **Wizard stars:** each wizard earns up to three stars as the child gets to know that
-  wizard's table without the picture. Stars are a celebration only and are never needed
-  to progress.
-- **Free play:** the child can replay any unlocked level or practise with any unlocked
-  wizard.
-- There are no coins, shops, scores, leaderboards, or lives.
+- There are no wizard stars, coins, shops, scores, leaderboards, or lives, and no free play
+  or replaying of levels.
 
 ## How questions are chosen
 
-- Each fact has a place on the child's **heatmap**: new, learning, known with the picture,
-  known without the picture, or remembered on a later day. Turn-around facts (`3 × 4` and
-  `4 × 3`) share one place.
-- Most questions in a round are facts the child knows, a few are being learned, and at
-  most two are new.
-- Facts come back after longer and longer gaps as they get stronger, and sooner after a
-  mistake.
+- Each fact has a place on the child's **heatmap**: new, taught (seen in a shield round),
+  learning (answered with help), known (answered without help), or remembered on a later
+  day. Turn-around facts (`3 × 4` and `4 × 3`) share one place.
+- **Shield rounds:** the first shield spell of a session is a known fact, when there is
+  one. Then come up to 2 new facts (4 in the 1 times table level), facts that needed help
+  recently, facts taught recently, and known facts.
+- **Wand rounds:** no new facts. The 4 facts from the shield round just before, plus the new
+  facts from the shield round before that, or facts that need practice.
+- **Mixed battles** bring back the earlier table that needs the most practice, using the
+  heatmap. This keeps older tables strong (the 2s while learning the 7s), which also
+  prepares children for the mixed questions in the school check.
+- Facts come back after longer and longer gaps as they get stronger, and sooner after help
+  was used.
 - **Weak facts follow the child** into later levels. A child can finish a level without
   knowing every fact, and those facts keep coming back until they are known.
-- Look-alike facts, such as `6 × 4 = 24` and `6 × 7 = 42`, are not introduced together.
+- Look-alike facts, such as `6 × 4 = 24` and `6 × 7 = 42`, are not taught in the same
+  shield round or the one after.
 - Answer speed may be recorded privately to help choose questions. It never locks a level,
-  and long pauses are ignored.
+  long pauses are ignored, and the child never sees it.
 
 ## School check practice
 
@@ -276,139 +524,423 @@ Practice for the multiplication tables check that Year 4 pupils in England take 
 - Pace choices: no timer, then 12 seconds, then 9 seconds, then 6 seconds, as in the real
   check. The child or an adult chooses. Time is shown as a calm, shrinking candle, with no
   ticking sound and no numbers counting down.
-- It never affects the wand, rewards, unlocked levels, spell book, or saved progress.
-- What the child sees at the end is still to be decided (see Query 11).
+- At the end, the child sees "Well done for finishing!" and the facts they answered in
+  time, shown as stars, with no score out of 25. The grown-ups area shows the number
+  correct and the time taken for each question.
+- It never affects the wands, the shield, rewards, unlocked levels, the spell book, or
+  saved progress.
 
 ## Settings and grown-ups
 
-- A settings button is in the same corner on every screen.
+- A settings button is in the same corner on every screen, and a speaker button is in the
+  same place on every screen. The speaker button repeats what was just said: the
+  question, the instruction, or the friend's last words.
 - **Settings:** font (Andika or OpenDyslexic), text size, colour theme, separate volumes
-  for speech, effects, and music, reduce motion, battle speed, and school check practice
-  on or off. Every change shows and speaks its effect straight away.
-- **Grown-ups area** (see Query 12): each child's spell book, managing players, and
-  resetting progress, with a simple check so children do not wander in by accident.
+  for speech, effects, and music, reduce motion, battle speed, and school check practice on
+  or off. Every change shows and speaks its effect straight away. The magic mirror is here
+  too, so the child can change their wizard from any screen.
+- **Grown-ups area:** a simple screen, not an account or login. It is behind a 4-digit
+  passcode that RJC sets in the tuning file. This only stops children wandering in by
+  accident: it is not secure, because anyone who opens the file can read it. It shows each
+  child's spell book and school check practice results (the number correct and the time
+  for each question), and lets a grown-up manage players, reset progress, and open
+  division early. Everything stays on this computer.
+
+## Numbers to tune
+
+These values set the game's pace. From Stage 1 they live in `config/tuning.toml`, where
+RJC can change them without touching the code. After that, the file holds the live values
+and this table only records the starting values.
+
+| What | Starting value |
+|---|---|
+| Level order | 1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12 |
+| Shield spells in a shield round | 4 |
+| New facts in a shield round | 2, or 4 in the 1 times table level |
+| Questions in a wand round | 6: the 4 shield facts again, plus 2 |
+| Mixed battles | from level 3: at least one per level, about one battle in three, never the first |
+| Later wand rounds each new fact needs before a level can end | 2 |
+| Times each upgrade can be chosen in a level | 3 |
+| Battle length at normal speed | about 1 minute |
+| Baddies in a wave | 6 at first, then between 4 and 10 |
+| How much each bump shrinks the shield | set in the battle stage |
+| Wait before the friend helps with an upgrade or placing | about 15 seconds, then 30 |
+| Pause long enough to be left out of answer speed | 30 seconds |
+| School check practice pace steps | no timer, 12, 9, and 6 seconds |
+| Division opens | when all 78 facts are remembered on a later day |
+| Grown-ups passcode | RJC chooses |
 
 ## Division (later)
 
-Proposed for after all twelve multiplication levels. The baddies return, and the
-questions use the same pictures the other way round: "12 sparks in rows of 4. How many
-rows?" Missing-number questions (`3 × ? = 12`) connect the two. See Query 13.
+Division opens once the spell book is full and every fact has been remembered on a later
+day. A grown-up can open it sooner from the grown-ups area. The baddies return, for
+example: "The baddies are back, and they are trying to divide the sparks into groups! Can
+you help us figure out how many groups there are?" The wording will be refined. The
+questions use the same pictures the other way round ("42 sparks in rows of 7. How many
+rows?"), and missing-number questions (`6 × ? = 42`) connect multiplication and division.
 
-## What is new compared with RJC's outline
+## Suggestions and decisions
 
-These ideas are Claude's suggestions, collected here so they are easy to accept or
-reject.
+Claude's suggestions, and RJC's own ideas marked (RJC).
 
-- Each wizard teaches a **trick**, and the levels are ordered so that each trick builds on
-  tables already learned. Accepted by RJC.
-- **Turn-around facts** mean fewer new facts in each level, and the child is told so. Partially accepted by RJC. The child can be told that `3 × 4` is the same as `4 × 3`, but they do not need to be told "you know 3 of these facts already!".
-- The **animal friend** is the child's guide throughout. Accepted by RJC.
-- **Helper wizards** slow baddies down, so earlier wizards stay useful. Rejected by RJC. Each wizard should only be used by their own level, and the child should not be distracted by helper wizards.
-- The child **chooses an upgrade** when the wand is full. Accepted by RJC.
-- **Spells show the facts** the child just answered. Accepted by RJC.
-- The **spell book** turns the heatmap into a times table grid that only ever fills up. Accepted by RJC.
-- A **warm-up**, **free play**, and a choice to **stop after each wave**. Rejected by RJC. This should be all built into the main game loop, and not a separate warm-up or free play mode. The child should be able to stop after each wave, but there should not be a separate warm-up or free play mode. There should be a separate "school check practice" mode.
+| Suggestion | Decision |
+|---|---|
+| Levels in the order English schools teach them | Accepted |
+| A trick for each wizard | Rejected in Prompt 1. Facts are learned through repetition, and the explanation counts up |
+| Turn-around facts, with the child told about them | Partly accepted. The friend says `3 × 4` is the same as `4 × 3`, but does not count how many facts are already known |
+| The animal friend as the child's guide | Accepted |
+| Helper wizards from earlier levels | Rejected. An earlier wizard returns only in a mixed battle, for their own baddies |
+| Choosing an upgrade | Accepted. The friend helps only if the child waits |
+| Spells showing the facts | Rejected. The battle stays separate from the maths |
+| The spell book | Accepted |
+| A separate warm-up and free play | Rejected. A session's first shield spell is a known fact instead |
+| Stopping after any battle | Accepted |
+| Wizard stars | Dropped, because the spell book already shows progress |
+| One Help button | Accepted |
+| Four shield spells, with the wand round repeating their facts (RJC) | Agreed in Prompt 2 |
+| Mixed battles with two kinds of baddie (RJC) | Agreed: inside levels, chosen by the heatmap, with one shared wand |
+| A celebration at the end of each level (RJC) | Agreed, with gentle fireworks |
+| Characters moved by code instead of animation frames | Agreed |
+| A speaker button on every screen (RJC, Prompt 3) | Agreed |
+| Picture briefs for an image tool (RJC, Prompt 3) | Written for the 24 baddie pictures, which RJC has made |
+| Every wizard built from parts in the baddies' style (RJC, Prompt 4) | Agreed. Briefs written for 28 parts, with a layered template made from `wizard_01`. RJC made all 28 in Prompt 5 |
+| The game sets colours, height, and build, so each part is drawn once | Proposed in Prompt 4 (query 1) |
+| More hairstyles and head coverings, and skin tones as unnamed swatches | Proposed in Prompt 4 (query 3) |
+| Briefs for the friends, scenery, effects, and buttons (RJC, Prompt 4) | Written: 54 briefs |
+| A spell symbol for each wizard, used on the hat, robe, tower, and spell | Proposed in Prompt 4 |
+| The path, fireworks, and glows drawn by the game | Proposed in Prompt 4 |
+| A folder for each kind of picture (RJC, Prompt 5) | Done: `wizards`, `baddies`, `friends`, `wizard_parts`, `scene`, `effects`, and `icons` |
+| Half-moon glasses (RJC, Prompt 5) | Agreed. Brief written, with the flat tops level with the tops of the eyes |
+| Changing the wizard at any time (RJC, Prompt 5) | Agreed: the magic mirror, on the castle map and in the settings |
+| Up to ten animal friends (RJC, Prompt 5) | Six more proposed (query 6) |
+| Clear lenses for all the glasses | Proposed in Prompt 5 (query 8) |
 
 ## Ideas considered and left out
 
-- **Questions during the battle** would be a timer in disguise. **RJC:** I agree. There should be no questions during the battle.
-- **Coins, shops, and prices** would add hidden maths to every choice. **RJC:** I agree.
+- **Questions during the battle** would be a timer in disguise. RJC agreed.
+- **Coins, shops, and prices** would add hidden maths to every choice. RJC agreed.
 - **Lives, hearts, castle damage, or "game over"** would punish the children who find maths
-  hardest. **RJC:** I agree.
+  hardest. RJC agreed.
 - **Damage numbers and numbered health bars** would add numbers that are not the times
-  tables. **RJC:** I agree, no damage numbers are needed, but we could have three bubbles above the baddies head, and each spell pops one of these bubbles.
-- **Aiming spells by hand, or placing wizards only by dragging,** would depend on precise
-  mouse control. **RJC:** I agree, we should avoid anything that requires dexterity. The battle should be like a short video of the battle.
+  tables. RJC agreed, and suggested three bubbles over each baddie instead.
+- **Aiming spells by hand, placing wizards only by dragging,** or anything else that needs
+  quick or precise hands. RJC agreed: the battle should be like a short film.
 - **Leaderboards, speed bonuses, and streaks that can be lost** would add competition and
-  pressure. **RJC:** I agree, we should avoid these things.
-- **More charge for bigger answers** would make the early tables feel weak. **RJC:** I agree, all tables should be given equal merit/weight. Each question is the same importance, and they all need to be known.
+  pressure. RJC agreed.
+- **More charge for bigger answers** would make the early tables feel weak. RJC agreed:
+  every fact is equally important.
+- **Helper wizards** would distract from the level's wizard. Rejected by RJC.
+- **Splitting big facts and teaching tricks** (`6 × 7` as `5 × 7` and `1 × 7`). RJC decided
+  that children with dyscalculia need each fact committed to long-term memory through
+  repetition, and that splitting asks them to hold several numbers in mind. The evidence
+  fits this choice. Copy-and-remember practice (cover-copy-compare) and mixing a few new
+  facts among known ones (incremental rehearsal) both have good support with children who
+  struggle with maths (Joseph and others 2012; Burns 2005). The support for teaching these
+  children tricks comes mainly from one small study (Woodward 2006).
+- **Showing the facts in the spells** would make the battle too busy. Rejected by RJC.
+- **Frame-by-frame animation** would need about five pictures for every one, and Claude
+  cannot draw new poses of RJC's art. Each picture is moved by code instead.
+- **Mixed battles as a separate mode or as extra levels.** RJC chose to keep them inside the
+  normal levels.
+- **Wizard looks unlocked as rewards.** Every choice in the wizard designer is open from
+  the start. Skin tone, hair, a wheelchair, or a hearing aid must never wait to be earned,
+  and locking only the hats would be a shop by another name.
 
 ## Queries
 
-Each query has Claude's recommendation. RJC's answer goes on the RJC line. We can use the
-`grill-me` skill to work through these one at a time.
+Each query has Claude's recommendation. RJC's answer goes on the RJC line. Five queries
+from Prompt 4 and three from Prompt 5 are open. Query 5 from Prompt 4 (picture folders) was
+settled in Prompt 5, and the old query 6 is now query 5.
 
-1. **What does the child's own wizard do?** Recommendation: they stand at the castle gate
-   with a shield spell that baddies bounce off, and appear on the charging screen helping
-   to fill the wand. This gives them a role without a second wand to charge.
+1. **The game sets colours, height, and build.** RJC proposed drawing each hair colour,
+   skin tone, height, build, and clothes colour as separate pictures. Claude tested
+   `wizard_01` and found that the game can swap its colours and stretch its body cleanly.
+   See `assets/art_prompts/wizard_parts/test_colours_and_sizes.png`: the top row is your
+   wizard with three other sets of colours (the last with a charcoal robe), and the bottom
+   row is tall, short, petite, and large. So each part only needs drawing once: 28
+   pictures in all, where drawing every colour would need several hundred (nine
+   hairstyles in six colours is already 54). Recommendation: let the game set colours,
+   height, and build, and draw a separate body later only if a build does not look right
+   to children.
 
-   RJC: I agree with this approach, but it might be good for the child's character to be more involved in the battle. There shouldn't be too much going on in the battle. So, I propose that the child's character does the same thing as the level's wizard.
+   RJC:
 
-2. **Which wands need charging?** Recommendation: only the level's specialist wizard.
-   Helper wizards slow baddies down and never need charging. Charging several wands would
-   split the child's attention.
+2. **The twelve wizards and `wizard_01`.** Recommendation: once the parts exist, design
+   each of the twelve wizards with the wizard designer, save them as `wizard_01.png` to
+   `wizard_12.png`, and keep `config/characters.toml` as it is. RJC can still replace any
+   picture with a hand-made one. Your `wizard_01` is the template for every part, and
+   would be remade the same way with the 1 times table wizard's spell symbol (golden
+   sparkles) on the hat, so that the moon stays the child's own. The alternative is to
+   list each wizard's parts in `config/characters.toml` and build them as the game runs,
+   which makes changes quicker but adds several lines for each wizard.
 
-   RJC: I've made changes to the above sections to remove the helper wizards. Each wizard should only be used in their own level, and the child should not be distracted by helper wizards.
+   RJC:
 
-3. **Level order.** Recommendation: the order in the table above, which follows English
-   schools and builds each table on earlier ones. The alternative is simply 1 to 12.
+3. **Skin tones and head coverings.** RJC listed skin tones as "fair, white, caucasian,
+   black, asian". These mix colours with groups of people, and a child should be able to
+   choose their own skin colour without a label. Recommendation: about eight swatches from
+   light to deep, with no names, and the same friendly face for everyone. Changing eye
+   shapes or other features for different groups can easily become a caricature. Variety
+   comes instead from skin tone and hair: Claude added two puffs, an afro, plaits, very
+   short hair, a headscarf, and a patka. Head coverings are worn under the hat, or with no
+   hat. It would be worth checking the headscarf and patka pictures with families who wear
+   them, and the wheelchair and hearing aid with children who use them.
 
-   RJC: I agree with this approach.
+   RJC:
 
-4. **The wizards and baddies.** Please add your ideas for the twelve wizards (names, looks,
-   spells) and the twelve baddies. Is the 1 times table level a good tutorial?
+4. **Eight design steps.** Skin tone, hair, hair colour, height, build, robe colour, hat,
+   and extras make eight steps before the game starts, which is long for a child with
+   ADHD. Recommendation: every step starts with a choice already made, with "That's me!"
+   on every step so the child can finish at any time, and "pick for me" too. The child can
+   change the wizard later. The alternative is to merge height and build into one step of
+   three pictures (smaller, middle, bigger).
 
-   RJC: I think the 1 times table level would be a good tutorial, as it introduces the basic concept of multiplication in a simple and straightforward way. For now, please generate an ascii file that I can edit with the names of the wizards and baddies. Feel free to generate temporary artwork for each wizard and baddie, and name the files `wizard_01.png` (to be used for the one times tables), `wizard_02.png` (for the two times tables), etc. and `baddie_01.png`, `baddie_02.png`, etc. Every time the game references a wizard or baddie, it should use the ascii file to get the name and the artwork filename. I will then provide the name and artwork for each wizard. Claude can suggest the types of baddies that will be included in the game, and I will approve/reject these suggestions. Claude can also generate artwork for the baddies.
+   RJC:
 
-5. **Is a gender choice needed?** Recommendation: no gender step. The look options cover
-   everything, and the friend speaks to the child by their wizard's name or as "you", so
-   no pronouns are needed.
+5. **"Witch" or "wizard".** RJC wrote "witch/wizard". The game calls every player a
+   wizard, because it has no gender choice, and the twelve times table characters are all
+   wizards. Recommendation: keep "wizard" for everyone. The alternative is to let the
+   child choose "witch" or "wizard" as a word for themselves, with no other change.
 
-   RJC: I agree, let's avoid gender choices and pronouns. The wizard's appearance should be customizable without implying gender.
+   RJC:
 
-6. **How are facts spoken?** The Context says each fact is always said the same way
-   ("three groups of four"). Schools also say "three times four". Recommendation: say
-   "three times four" when the fact is written, and "three groups of four" when the
-   picture is explained. Or should it always be "groups of"?
+6. **The ten friends.** RJC asked for up to ten friends. Recommendation: add the dog, the
+   rabbit, the unicorn, the panda, the penguin, and the elephant to the four there are now
+   (see "The animal friends"). They are in `config/characters.toml`, marked "proposed":
+   change each one to "approved" or "rejected" there, or answer here. Their briefs are
+   ready in `assets/art_prompts/friends/`. The other animals considered were a fox and a
+   tiger cub (too like the ginger cat), a hamster (too like the puppy when small), and a
+   horse (too like the pony on the normal speed button).
 
-   RJC: When asked a fact, the child should always here "three times four", but perhaps there could be a button that says "Please explain", and the friend can show the child that "three times four" is the same thing as three groups of four sparks (as an array). If this is a short animation (with voice over), that would make it more interactive and engaging for the child. "How many groups of sparks are there?" could be asked, and the animation could count each group. Then, the friend could ask "How many sparks are in each group?", and the animation could count to four, highlighting one spark at a time. Then the friend could say "Well done! Three groups of four sparks is the same as three times four!" This would help the child understand the concept of multiplication better. While this helps them to get intuition for what multiplication is, they also need to be told the answer to this question. So, the friend could say "Three groups of four sparks is the same as three times four, which is twelve sparks in total!" This would help the child understand the concept of multiplication better.
+   RJC:
 
-7. **Round length.** Recommendation: 6 questions a round, with at most two new facts. We
-   can adjust this after the first try-out with children.
+7. **Changing the friend.** RJC asked for the wizard's look to be changeable at any time.
+   Recommendation: the magic mirror also lets the child change their friend and the
+   friend's name, because with ten friends a change of heart is more likely. The new friend
+   says hello, and nothing else changes. The alternative is to keep the first friend for
+   the whole game, as a steady guide.
 
-   RJC: This sounds like a good starting point. Perhaps we can have an ascii file with the relevant settings that I can easily adjust as I playtest the game myself and with children. That means that these values can all be adjusted in a single place without having to change the code itself. This would make it easier to adjust the game very quickly based on feedback from children.
+   RJC:
 
-8. **Battle length.** Recommendation: 3 waves a level, each lasting under about a minute
-   at normal speed. Is watching for that long right for the children you have in mind?
+8. **Clear lenses for the glasses.** The briefs asked for lenses tinted pale blue at 30%.
+   In RJC's round and square glasses, the tint turns the dark pupils a pale grey-blue, so
+   the eyes look cloudy. See `assets/art_prompts/wizard_parts/check_glasses_lenses.png`,
+   which shows each pair with the tint at 30%, 12%, and none. Recommendation: no tint. That
+   means changing `fill-opacity="0.3"` to `fill-opacity="0"` in `glasses_round.svg` and
+   `glasses_square.svg` (two places in each), which Claude can do if RJC agrees. The
+   half-moon brief already asks for empty lenses.
 
-   RJC: This will be tricky to get the balance right, and it needs to be dynamic, so that the software considers how quickly the baddies are being defeated, and if they are being defeated quickly, then the next wave might contain more baddies. We need to find a balance between the protective shield being sometimes impacted by the baddies, and the wizards cannot find it too easy to defeat the baddies. We need a delicate and dynamic balance to ensure that children are engaged and challenged, but not frustrated. The battle length should be dynamic, and the number of baddies in each wave should be adjusted based on how quickly the child is defeating them. This will ensure that the game remains engaging and challenging for children of different abilities.
+   RJC:
 
-9. **Upgrades.** Recommendation: the child picks one upgrade (Stronger, Further, or More
-   often) each time the wand is full, with the friend suggesting one. The alternative is
-   to apply upgrades automatically, which means one fewer choice.
+### Record of RJC's answers
 
-   RJC: Upgrades is a great idea, but I don't think the friend should suggest one of the upgrades unless the player is taking too long to choose the upgrade. The friend could say "You can choose an upgrade for your wand! You can choose to make your wand stronger, further, or more often. Which one would you like to choose?" If the child still takes too long to choose, then the friend could suggest one of the upgrades. This would give the child a sense of control and choice, while also ensuring that they are not stuck for too long.
+These are RJC's words, kept as written. The decisions above come from them.
 
-10. **Should spells show the facts?** Showing each fact as rows of sparks in battle links
-    the maths to the magic, but could make the battle busy. Recommendation: try it, and
-    keep it only if the first try-out shows it is calm enough.
+#### Prompt 5
 
-    RJC: I think this might be a little to busy for the child. Let's keep the battle separate from the maths, and not show the facts as rows of sparks in battle.
+- On the wizard parts and the picture folders: "I have generated the pieces of wizard art,
+  and placed them in the `assets/` folder. Please check that all pieces are in the folder
+  as you expect. If there's anything missing, or if you think it should be organised into
+  different subfolders, please move the files into a sensible folder structure." (This
+  settled query 5 from Prompt 4. RJC had already moved the baddies into
+  `assets/images/baddies/`, so Claude kept that, moved `wizard_01` into
+  `assets/images/wizards/`, and added folders for the friends, scenery, effects, and
+  buttons.)
+- On glasses: "Can we please introduce a new type of glasses, that have semi-circle shapes
+  (flat on top)? This will offer a new shape other than just circles and squares."
+- On changing the wizard: "Given that players can now design their own wizard, we should
+  allow them a menu option to change their wizard's appearance at any time. This will allow
+  them to change their wizard's appearance as they wish (e.g. a new hairstyle or a
+  different hat)."
+- On the friends: "Also, please provide a new list of possible friends that can be chosen.
+  I think 4 is a bit too few. Perhaps we can add some more typical friends that children
+  are very fond of (e.g. dog). Please suggest up to 10 total friends that can be chosen by
+  the player."
 
-11. **School check practice results.** Recommendation: the child sees "Well done for
-    finishing!" and the facts they answered in time, shown as stars, with no score out of
-    25. A grown-up can see the number in the grown-ups area. Are 12, 9, and 6 seconds the
-    right steps?
+#### Prompt 2 answers
 
-    RJC: That sounds like a good starting approach, and we can test how that works with children. The grown-ups area should show the number of correct answers, and the time taken for each question. There could be a grown-ups menu item that is hidden behind a passcode. The passcode could be a simple 4 digit number that I can set in the ascii settings file. It does not need to be encrypted or secure, but it should be a simple check so that children do not wander in by accident.
+1. **How many shield spells in a round?** RJC: "OK, let's try four shield spells first. The only issue with this is that it will take longer to teach all of the facts. It's a delicate balance. One option is to require the shield to charge more often than the wands. That way, we only need to charge the shield sometimes. But, when we charge the wands, it would be good to have a shield charge first, and then the wand charge has the same questions as the shield charge. So they don't need to hold too much in their working memory."
+2. **The last battle of each level.** RJC: "Yes, that is right. A level is completed when there are no more baddies left. The last battle of each level should always be won. This will give the child a sense of accomplishment and closure for each level. It may also be helpful to have a small celebration at the end of each level, such as a short animation or sound effect, to reinforce the sense of achievement. For example, all the wizard's on the battlefield could do a little dance, or the castle could light up with fireworks. This will help to keep the child motivated and engaged in the game. Related to this, it may be helpful to have a mode where there are two types of baddies that are coming at the same time. This will allow the child to work towards the school check practice, where they will need to answer questions from different tables quickly and accurately. This will help to prepare them for the real test. So, it would be good to ensure that older tables (e.g. the 2's) are still being retained as the child progresses through the game (e.g. when they're working on the 7's). This will help to ensure that the child is retaining all the multiplication facts, and not just focusing on the new ones. It shouldn't be confusing to the child, so we need to make it clear that the ogres have invited some gremlins to help them, and we need specialist wizards to help us with ogres and gremlins!"
+3. **What opens division?** RJC: "I agree with this. Once the spell book is filled, and all facts have been remembered, division can be opened. I would like to have a grown-ups option to open division sooner if needed."
+4. **Wizard names and baddies.** RJC: "There's no need for a "colour" and "look" parameters for the wizards (this will be defined by the artwork, and so there's no need to specify them here). I would like to be able to change the names and artwork at different times. The "spell" parameter is good to use as part of the development, but this won't change once the development is finished. The character names might need to change once the development is complete, so it's important to allow that to happen. The baddies are fine, I have approved all of them in the file, but this is subject to possibly change after I receive feedback from children. Please make a note to check this during one of the later stages, where needed, and I will provide this feedback. Please note that the baddie suggestions only have one image. Should these be animated? There's also a proposal for the baddie to change into something else when defeated. This is a good idea, but this will require an additional image for each baddie. Therefore, an extra line is needed in the config file to specify the image of what the baddie changes into when defeated. This will be a separate image, and may need to be animated as well. Please make a note of this for the config file."
 
-12. **Is a grown-ups area wanted?** Recommendation: yes, for seeing each child's spell
-    book, managing players, and resetting progress. It would be a simple screen, not an
-    account or login.
+#### Prompt 2 question session
 
-    RJC: Yes, please see my response to Query 11 above. The grown-ups area should be a simple screen, not an account or login. It should be hidden behind a passcode, and the passcode could be a simple 4 digit number that I can set in the ascii settings file. It does not need to be encrypted or secure, but it should be a simple check so that children do not wander in by accident.
+- How should shield and wand rounds fit together? **Both, every battle.**
+- Where should mixed battles go? **Inside levels.**
+- In a mixed battle, how should the wands charge? **One shared wand.**
+- Should the baddies be animated? "Option 1 is best. However, if Claude can generate the
+  animation frames, then let's go with that as the best option." (Option 1 was one
+  picture each, moved by code. Claude cannot draw new poses of RJC's pictures, so Option 1
+  stands.)
 
-13. **When does division come?** Recommendation: after all twelve multiplication levels,
-    as the baddies returning. Or should each table's division come straight after its
-    multiplication level?
+#### Prompt 1 question session
 
-    RJC: I think we need to focus on the multiplication tables first. Once these are mastered and known by heart, then we can introduce division. Something like "The baddies are back, and they are trying to divide the sparks into groups! Can you help us figure out how many groups there are?" This would be a good way to introduce division after the multiplication tables have been mastered. We can iterate the wording, but overall, I think this is a good approach. The division questions should use the same pictures the other way round, and missing-number questions (`3 × ? = 12`) connect the two. That way, the child can see the connection between multiplication and division.
+- When should a shield round come? **Before every wave.**
+- How many new facts should one shield round teach? **Up to 2 new.**
+- What should end a level? **All new facts practised.**
+- Should the 1 times table teach more new facts per shield round? **Up to 6 for the 1s.**
+- Where does the child's own wizard stand in battle? "Option 2 is a good idea. That way the
+  child's player is the centre of the battle. The specialist wizard can then be placed
+  somewhere else. Every time the shield is impacted by a baddie, the shield should shrink a
+  little bit. When the shield gets close enough to the player and the specialist wizard,
+  the friend says "We need to charge the shield!" and the player goes back to charging the
+  shield and their wands for the next battle. Any baddies still on the battlefield remain,
+  and when the battle recommences the shield grows in size and pushes any remaining
+  baddies back. Overall, there needs to be a balance that the baddies overall reduce the
+  shield over time." (Option 2 was: the child's wizard is fixed at the castle gate, casting
+  from there.)
+- Should a shrinking shield be the only thing that pauses a battle? **Shield only.**
+- How many help buttons? **One Help button.**
+- On the picture for big facts: "The school check requires children to know every times
+  tables within 6 seconds. I really don't think children with dyscalculia will benefit
+  from breaking the big number up into smaller parts. Ultimately, they just need to
+  memorise the times table, and this can only come through repetition. We need to simply
+  get each multiplication committed to long-term memory for children with dyscalculia. I
+  think the "explain it to me" section just needs to explain that it's 7 groups of 6
+  sparks. Then, count them up in 7s, so in this case, the example will slowly count (and
+  light up each row of 7), "7... 14... 21... 28... 35... 42! 6 times 7 is 42."" (Claude
+  wrote this as six groups of seven, to match how `6 × 7` is read in this game.)
+- Should each wizard still teach a trick? **No tricks.**
+- Should wizard stars stay? **Drop the stars.**
 
-### Source
+#### Notes in the first draft
+
+- On the shield spell: "We cannot expect children to know any times tables before
+  starting. I propose that there is a "shield spell" first for protection, and this shield
+  spell gives the child the answer to each question. There could be 6 shield spells that
+  need to be correctly answered to charge a protective shield. For example, "1 x 1 = 1"
+  could be shown at the top of the screen, and the friend could say "1 x 1 = 1. Now you
+  try!" and the child is presented with "1 x 1 = ?" near the centre of the screen, and the
+  child is expected to answer "1". Then the friend says "Now try it by yourself!" and there
+  is no longer a "1 x 1 = 1" hint at the top of the screen (they are expected to remember
+  it). The shield spell is a good way to start the game, and it is a good way to introduce
+  the child to the game. The shield spell could be used for the first 6 questions, and
+  once six questions have been answered correctly, the friend could say "You now have a
+  protective shield! Now let's charge your wand!" Then, the child is given questions and
+  are expected to answer without any hints. However, if they need a hint, there could be a
+  "hint" button. This would be a good way to introduce the child to a new times tables
+  that they don't know yet. The hint for the step could offer a multiple choice set of
+  options."
+- On the split picture: "Does this help children with dyscalculia? They will need to hold
+  in memory that 7 = 5 + 2, and then hold in memory that 5x8=40 and 2x8=16, and then add
+  40+16=56. This is a lot of memory work for children with dyscalculia. I think it would be
+  better to show the picture as 7 rows of 8 sparks, with groups of five marked, and then
+  the child can count the sparks in each row and add them together. Please assess what you
+  think works best for children with dyscalculia."
+- On the wizards and baddies: "A separate ascii file lists the names of the wizards and
+  baddies, and their looks and spells. I will then edit the file based on feedback from
+  children about the best names for the wizards and the baddies. I will also provide the
+  artwork for each wizard, based on feedback from children. Temporary artwork can be
+  generated by Claude, to ensure that the game works before the final artwork is ready.
+  This should be called `wizard_01.png` (for the 1 times table), `wizard_02.png` (for the 2
+  times table), etc. and `baddie_01.png`, `baddie_02.png`, etc. Every time the game
+  references a wizard or baddie, it should use the ascii file to get the name and the
+  artwork filename."
+- On upgrades: "This doesn't really affect the outcome of the battle, but it gives the
+  child a choice and a sense of control."
+
+#### Queries from the first draft
+
+1. **What does the child's own wizard do?** RJC: "I agree with this approach, but it might
+   be good for the child's character to be more involved in the battle. There shouldn't be
+   too much going on in the battle. So, I propose that the child's character does the same
+   thing as the level's wizard."
+2. **Which wands need charging?** RJC: "I've made changes to the above sections to remove
+   the helper wizards. Each wizard should only be used in their own level, and the child
+   should not be distracted by helper wizards."
+3. **Level order.** RJC: "I agree with this approach."
+4. **The wizards and baddies.** RJC: "I think the 1 times table level would be a good
+   tutorial, as it introduces the basic concept of multiplication in a simple and
+   straightforward way. For now, please generate an ascii file that I can edit with the
+   names of the wizards and baddies. Feel free to generate temporary artwork for each
+   wizard and baddie, and name the files `wizard_01.png` (to be used for the one times
+   tables), `wizard_02.png` (for the two times tables), etc. and `baddie_01.png`,
+   `baddie_02.png`, etc. Every time the game references a wizard or baddie, it should use
+   the ascii file to get the name and the artwork filename. I will then provide the name
+   and artwork for each wizard. Claude can suggest the types of baddies that will be
+   included in the game, and I will approve/reject these suggestions. Claude can also
+   generate artwork for the baddies."
+5. **Is a gender choice needed?** RJC: "I agree, let's avoid gender choices and pronouns.
+   The wizard's appearance should be customizable without implying gender."
+6. **How are facts spoken?** RJC: "When asked a fact, the child should always here "three
+   times four", but perhaps there could be a button that says "Please explain", and the
+   friend can show the child that "three times four" is the same thing as three groups of
+   four sparks (as an array). If this is a short animation (with voice over), that would
+   make it more interactive and engaging for the child. "How many groups of sparks are
+   there?" could be asked, and the animation could count each group. Then, the friend
+   could ask "How many sparks are in each group?", and the animation could count to four,
+   highlighting one spark at a time. Then the friend could say "Well done! Three groups of
+   four sparks is the same as three times four!" This would help the child understand the
+   concept of multiplication better. While this helps them to get intuition for what
+   multiplication is, they also need to be told the answer to this question. So, the
+   friend could say "Three groups of four sparks is the same as three times four, which is
+   twelve sparks in total!" This would help the child understand the concept of
+   multiplication better."
+7. **Round length.** RJC: "This sounds like a good starting point. Perhaps we can have an
+   ascii file with the relevant settings that I can easily adjust as I playtest the game
+   myself and with children. That means that these values can all be adjusted in a single
+   place without having to change the code itself. This would make it easier to adjust the
+   game very quickly based on feedback from children."
+8. **Battle length.** RJC: "This will be tricky to get the balance right, and it needs to
+   be dynamic, so that the software considers how quickly the baddies are being defeated,
+   and if they are being defeated quickly, then the next wave might contain more baddies.
+   We need to find a balance between the protective shield being sometimes impacted by the
+   baddies, and the wizards cannot find it too easy to defeat the baddies. We need a
+   delicate and dynamic balance to ensure that children are engaged and challenged, but
+   not frustrated. The battle length should be dynamic, and the number of baddies in each
+   wave should be adjusted based on how quickly the child is defeating them. This will
+   ensure that the game remains engaging and challenging for children of different
+   abilities."
+9. **Upgrades.** RJC: "Upgrades is a great idea, but I don't think the friend should
+   suggest one of the upgrades unless the player is taking too long to choose the upgrade.
+   The friend could say "You can choose an upgrade for your wand! You can choose to make
+   your wand stronger, further, or more often. Which one would you like to choose?" If the
+   child still takes too long to choose, then the friend could suggest one of the
+   upgrades. This would give the child a sense of control and choice, while also ensuring
+   that they are not stuck for too long."
+10. **Should spells show the facts?** RJC: "I think this might be a little to busy for the
+    child. Let's keep the battle separate from the maths, and not show the facts as rows
+    of sparks in battle."
+11. **School check practice results.** RJC: "That sounds like a good starting approach, and
+    we can test how that works with children. The grown-ups area should show the number of
+    correct answers, and the time taken for each question. There could be a grown-ups menu
+    item that is hidden behind a passcode. The passcode could be a simple 4 digit number
+    that I can set in the ascii settings file. It does not need to be encrypted or secure,
+    but it should be a simple check so that children do not wander in by accident."
+12. **Is a grown-ups area wanted?** RJC: "Yes, please see my response to Query 11 above.
+    The grown-ups area should be a simple screen, not an account or login. It should be
+    hidden behind a passcode, and the passcode could be a simple 4 digit number that I can
+    set in the ascii settings file. It does not need to be encrypted or secure, but it
+    should be a simple check so that children do not wander in by accident."
+13. **When does division come?** RJC: "I think we need to focus on the multiplication
+    tables first. Once these are mastered and known by heart, then we can introduce
+    division. Something like "The baddies are back, and they are trying to divide the
+    sparks into groups! Can you help us figure out how many groups there are?" This would
+    be a good way to introduce division after the multiplication tables have been
+    mastered. We can iterate the wording, but overall, I think this is a good approach. The
+    division questions should use the same pictures the other way round, and
+    missing-number questions (`3 × ? = 12`) connect the two. That way, the child can see
+    the connection between multiplication and division."
+
+### Sources
 
 - Department for Education, national curriculum in England: mathematics programmes of
   study. <https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study>
+- Joseph, L. M., and others (2012). A meta-analytic review of the cover-copy-compare and
+  variations of this self-management procedure. *Psychology in the Schools*, 49(2),
+  122–136. <https://doi.org/10.1002/pits.20622>
+- Burns, M. K. (2005). Using incremental rehearsal to practice multiplication facts with
+  children identified as learning disabled in mathematics computation. *Education and
+  Treatment of Children*, 28, 237–249.
+- Woodward, J. (2006). Developing automaticity in multiplication facts: integrating
+  strategy instruction with timed practice drills. *Learning Disability Quarterly*, 29(4),
+  269–289.
 
 ## Prompts
 
 1. I have updated this file and responded to your queries. Please read it and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the grill-me skill on this document, please do so, and then we can work through any remaining queries one at a time.
+2. I have updated the gameplay plan, filled in the `characters.toml` file, responded to your queries, and added some new suggestions. Please read everything again and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time.
+3. I have responded to the queries in `PLAN.md`. Please read everything again and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time. Otherwise, make the relevant updates to the `PLAN.md` file and the `gameplay.md` file. I also note that the online version of Claude is able to generate images (and possibly it can draw animations, too). So, if any images need to be generated, please generate ascii text files that describe the images of the baddies (and what they turn into) that I can use as input to the online version of Claude.
+4. I have generated all the images for the baddies and what they turn into. These look fantastic, and the art style is great! I've had a great idea, too: The player will need to generate their own witch/wizard using the same art style. So, I propose that we ask the image generation tool to generate each individual piece of hair colour (orange, brown, black, blonde, silver, and possibly grey hair with a beard), hair length (short hair, pony tail, long hair), hair style (straight, curly, wavy), skin tone (fair, white, caucasian, black, asian), height (short, regular, tall), build (petite, medium, large), clothes (a range of colours with different colours. The primary colours together with black are probably best to give an excellent visual difference for the clothes). Then, we can also use these pieces of artwork to generate the twelve wizards. Could you please generate some descriptive text files for the pieces of wizard art? Also, is there anything else that we should generate images for while the style is fresh (e.g. the castle, the protective shield, some sparks, fireworks, etc.)? If there's anything else that we need to generate at this time, please generate these text files as well. I will then use these text files to generate the images.
+5. I have generated the pieces of wizard art, and placed them in the `assets/` folder. Please check that all pieces are in the folder as you expect. If there's anything missing, or if you think it should be organised into different subfolders, please move the files into a sensible folder structure. A few extra requests. Can we please introduce a new type of glasses, that have semi-circle shapes (flat on top)? This will offer a new shape other than just circles and squares. Given that players can now design their own wizard, we should allow them a menu option to change their wizard's appearance at any time. This will allow them to change their wizard's appearance as they wish (e.g. a new hairstyle or a different hat). Also, please provide a new list of possible friends that can be chosen. I think 4 is a bit too few. Perhaps we can add some more typical friends that children are very fond of (e.g. dog). Please suggest up to 10 total friends that can be chosen by the player.

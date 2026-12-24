@@ -153,6 +153,12 @@ many children have no diagnosis, so the game should never ask for one or assume 
   fix the answer, then bring the fact back later in the same session.
 - **Say each fact the same way every time.** `3 × 4` is always "3 groups of 4", always
   drawn as three rows of four.
+- **RJC's decisions for this game** (see `gameplay.md`, which takes precedence): big facts
+  are not split and wizards do not teach tricks. Each fact is committed to memory through
+  repetition: the child sees it with its answer, copies it, then remembers it, and
+  practises it again over time. The explanation shows the groups of sparks and counts
+  them up one row at a time. A question is always spoken as "three times four", and
+  "three groups of four" is used only in the explanation.
 
 ### Supporting dyslexia (difficulty with reading and text)
 
@@ -403,8 +409,9 @@ the castle defence game itself. These need more than the renaming already done:
   charging the wand and unlocking wizards, which needs your fuller gameplay detail.
 - **progress-mastery** — add the heatmap of facts for each times table. Its rule on answer
   speed now follows your answer to Query 1 from Prompt 2.
-- **maths-pedagogy** — add the newer points from the Context: groups of five, splitting
-  big facts, keeping look-alike facts apart, and teaching a strategy before recall.
+- **maths-pedagogy** — add the newer points from the Context: groups of five, keeping
+  look-alike facts apart, and RJC's see, copy, and remember approach (no splitting or
+  tricks; see `gameplay.md`).
 - **art-assets** and **asset-pipeline** — both describe the manifest, placeholders, and
   licences. Keep those rules in `asset-pipeline` only, and point to it from `art-assets`.
 
@@ -416,7 +423,7 @@ work once the skill has been created and pushed.
 1. **castle-defence-design** — Design and review levels, baddies, wizard placement, spells,
    and battles so they stay calm, readable, and fair: battles are never lost, questions
    never appear during a battle, strength is shown with pictures instead of numbers, and
-   the multiplication is visible in the spells. This is the biggest gap in the current
+   the battle stays free of maths (RJC's decision in `gameplay.md`). This is the biggest gap in the current
    list, because it is the core of the game.
    [`.claude/skills/castle-defence-design/SKILL.md`](https://github.com/rcooke-ast/WizardCastleDefence/blob/main/.claude/skills/castle-defence-design/SKILL.md)
 
@@ -445,8 +452,8 @@ children. A fifth skill would keep Claude's working process the same in every st
 
 4. **quantity-visuals** — Draw multiplication as pictures the same way everywhere in the
    game. Objects are identical and in straight rows, with groups of five marked. Big facts
-   are split into easier parts (`7 × 8` as `5 × 8` and `2 × 8`), and the written fact always
-   sits beside the picture. The same rows appear in the wand and in the spells. This covers
+   are not split: the explanation counts up one row at a time, with each running total
+   beside its row, and the written fact always sits beside the picture. This covers
    how pictures scale up to `12 × 12` without becoming a counting chore, and how division
    will be shown later. `maths-pedagogy` says *what* to show; this skill says *how* to draw
    it. It matters most for dyscalculia, where the picture is often the only way into a
@@ -454,11 +461,12 @@ children. A fifth skill would keep Claude's working process the same in every st
    [`.claude/skills/quantity-visuals/SKILL.md`](https://github.com/rcooke-ast/WizardCastleDefence/blob/main/.claude/skills/quantity-visuals/SKILL.md)
 
 5. **question-screen** — The wand-charging question, which is where most of the learning
-   happens. Each question is shown and spoken, one at a time. The child answers by picking
-   from a few choices at first, then by using a number pad, and can see and change an
-   answer before confirming it. Swapped digits get "look again". After a mistake, help
-   comes in a fixed order: the picture, then the strategy, then the answer, with the fact
-   returning later. Rounds are short, with a visible count of questions left. This keeps
+   happens. It covers both the shield round (see it, copy it, remember it) and the wand
+   round (from memory). Each question is shown and spoken, one at a time. The child answers
+   on a number pad and can see and change an answer before confirming it. Swapped digits
+   get "look again". One Help button gives help in a fixed order, and a mistake moves to
+   the next step: the picture, then three choices, then an explanation that counts up to
+   the answer, with the fact returning later. Rounds are short, with a visible count of questions left. This keeps
    the screen the same in normal play and in school check practice, and covers the
    feedback a child gets on each answer.
    [`.claude/skills/question-screen/SKILL.md`](https://github.com/rcooke-ast/WizardCastleDefence/blob/main/.claude/skills/question-screen/SKILL.md)
