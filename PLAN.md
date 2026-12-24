@@ -24,7 +24,7 @@ branch at the start of each stage. Each stage will get its own document, based o
 
 **Before Stage 1:** the eight new skills listed in the Skills section of
 `claude_prompts/setup.md` were created in Prompt 9, because every stage document names
-the skills it uses. The Stage 1 document is `claude_prompts/WCD_basegame_stage1.md`.
+the skills it uses. The stage documents are `claude_prompts/WCD_basegame_stageN.md`.
 
 **Stage documents (Task 5) are written one at a time** (RJC, Prompt 8). At the start of
 each stage, RJC creates the stage's branch. Claude then writes that stage's document from
@@ -38,6 +38,8 @@ will see or hear, a stage log in `claude_prompts/logs/`, and a review by RJC.
 **RJC input** marks decisions to be made in, or before, that stage.
 
 ## Stage 1 — Foundations
+
+**Done** (24 December 2026): see `claude_prompts/WCD_basegame_stage1.md` and its log.
 
 An empty but solid game that every later stage builds on.
 
@@ -93,9 +95,12 @@ All the maths logic, with no graphics, so it can be fully tested.
   wand equally.
 - Tests that use simulated children of different abilities.
 
-**Skills:** `maths-pedagogy`, `progress-mastery`, `pygame-testing`.
+**Skills:** `stage-workflow`, `maths-pedagogy`, `progress-mastery`, `pygame-testing`,
+`level-balance` (the simulated children).
 
-**RJC input:** none expected. The starting values are agreed in `gameplay.md`.
+**RJC input:** the three queries in `claude_prompts/WCD_basegame_stage2.md`: which way
+round a fact is asked, whether a lit fact in the spell book can go out, and whether answer
+speed helps choose questions yet.
 
 ## Stage 3 — Voice and words
 

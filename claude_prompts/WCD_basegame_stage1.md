@@ -1,5 +1,8 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 1
 
+**Status:** complete, 24 December 2026 (Prompt 2). The log is
+`claude_prompts/logs/WCD_basegame_stage1_log.md`.
+
 **Stage 1 — Foundations.** An empty but solid game that every later stage builds on. By
 the end of this stage, the game opens full screen on this Mac, shows one simple test
 screen made from RJC's pictures, and can be paused and closed safely. Underneath, it has:
@@ -214,3 +217,4 @@ RJC's words, kept as written.
 ## Prompts
 
 1. I have responded to your queries. Please read my responses to your queries and ask further questions if you need clarification. Then, please implement all tasks in order. There is no need to pause development between tasks, unless there is a query. If you have a query please pause the development, ask the query in the Queries section, and I will respond.
+2. I have tried the game (it works well!). I've unstaged the two .DS_Store files, and restaged/committed everything else that is needed. If Stage 1 is now complete, please finalise the log, close the stage, and write the stage 2 document. If you have any questions about the stage, please ask them in the Queries section. 
