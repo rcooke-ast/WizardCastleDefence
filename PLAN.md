@@ -17,9 +17,10 @@ branch at the start of each stage. Each stage will get its own document, based o
   touching the code.
 - **Picture briefs:** `assets/art_prompts/` has a plain-text brief for every picture the
   game needs, for RJC to give to an image tool such as Claude online, with a `README.txt`
-  on the order. RJC has made the 24 baddie pictures and the 28 wizard parts. The briefs for
-  the wizard parts, the friends, the scenery, the effects, and the buttons were written in
-  Prompt 4. Prompt 5 added the half-moon glasses, six more friends, and the mirror button.
+  on the order. The briefs for the wizard parts, the friends, the scenery, the effects,
+  and the buttons were written in Prompt 4, and Prompt 5 added the half-moon glasses, six
+  more friends, and the mirror button. By Prompt 6, RJC had made every picture in the
+  briefs, including a second try at Mo's spell symbol.
 
 **Before Stage 1:** create the new skills (listed in the Skills section of
 `claude_prompts/setup.md`) and the stage documents (Task 5).
@@ -42,9 +43,9 @@ An empty but solid game that every later stage builds on.
   effects, and music separate volumes.
 - Read `config/tuning.toml` and `config/characters.toml`, with a clear message if a value
   is missing or wrong. Create the tuning file with the starting values from `gameplay.md`.
-- Draw simple temporary pictures, `wizard_01.png` to `wizard_12.png`, `baddie_01.png` to
-  `baddie_12.png`, and `baddie_01_turned.png` to `baddie_12_turned.png`, so every later
-  stage has something to show.
+- Draw a simple temporary picture for any picture that is missing, such as the twelve
+  wizards until RJC chooses their parts (Stage 8), so every later stage has something to
+  show.
 - The picture folders are set up (Prompt 5): `wizards`, `baddies`, `friends`,
   `wizard_parts`, `scene`, `effects`, and `icons` in `assets/images/`.
 - A small tool that turns a picture made as an SVG drawing, or on a plain magenta
@@ -121,10 +122,12 @@ The question screens, which are the heart of the learning.
 The battle rules, with no graphics, so the "never lose" promise can be tested.
 
 - The field, path, spots, baddies, and waves.
-- The child's wizard at the gate and the level's wizard on a spot, sharing one wand
-  charge, with their power, reach, and how often they cast.
-- The shield shrinking with each bump, pausing the battle when it gets close to the
-  wizards, and growing back to push the baddies away.
+- One shield over the castle and every wizard (RJC, Prompt 6). The child's wizard at the
+  gate and the level's wizard on a spot inside the shield, sharing one wand charge, with
+  their power, reach, and how often they cast.
+- The shield shrinking from the front with each bump, so it always covers the castle,
+  pausing the battle when it gets close to the wizards, and growing back to push the
+  baddies away.
 - Wave sizes that change after each battle, and a last battle that is always won.
 - Mixed battles: an earlier kind of baddie and its wizard return, each specialist beats
   only their own kind of baddie, and all the wizards share one wand charge.
@@ -140,13 +143,15 @@ file).
 
 The full loop of charge, place, and battle, for one level.
 
-- The field screen: click a spot to place the level's wizard (and the returning wizard in
-  a mixed battle), reach shown as a glow, and the friend's help after a wait.
+- The field screen: click a spot inside the shield to place the level's wizard (and the
+  returning wizard in a mixed battle), reach shown as a glow, and the friend's help after
+  a wait.
 - The battle screen: each character's picture moved by code, bubbles popping, baddies
   turning into their turned pictures with a puff, the shield shrinking and growing, pause,
   battle speed, skip, and reduce motion.
-- RJC's field, castle, spot, shield, bubble, puff, and spell symbol pictures where they
-  exist, and temporary ones otherwise. The game draws the path itself.
+- RJC's field, castle, spot, shield, bubble, puff, and spell symbol pictures. The game
+  draws the path itself, and draws the big shield from RJC's shield picture (see
+  `assets/art_prompts/scene/check_shield_layout.png`).
 - The end-of-level celebration: the wizards dance and the castle lights up with gentle
   fireworks, with no bright flashes or loud bangs.
 - Going back to charging when the shield is low, and stopping after each battle.
@@ -163,7 +168,8 @@ the final art.
 
 - Plan the sessions: consent from parents, short sessions, and what to watch for.
 - RJC plays the game first, then runs one to three short sessions with children if
-  possible, and asks them about the baddies and the wizard names.
+  possible, and asks them about the baddies, the wizard names, and whether every player
+  being called a wizard feels right, or some would like to be a witch (RJC, Prompt 7).
 - Turn what was learned into fixes, and update `gameplay.md`.
 
 **Skills:** `playtest-session`, `playtest-simulation`.
@@ -183,19 +189,23 @@ Everything a child sees before and between levels.
   colours for the child's choices, stretches the body for height and build, and draws the
   result with resvg (`gameplay.md`, "Wizard pictures, built from parts"). The briefs and
   the layered template, made from `wizard_01`, were written in Prompt 4. RJC made the 28
-  parts, and Claude checked in Prompt 5 that they all line up.
+  parts and the half-moon glasses, and Claude checked in Prompts 5 and 6 that they all
+  line up.
 - The magic mirror: the same designer, opened from the castle map or the settings at any
-  time, so the child can change their wizard's look (RJC, Prompt 5).
-- The twelve wizards, designed with the same parts and saved as `wizard_01.png` to
-  `wizard_12.png` (subject to `gameplay.md` query 2).
+  time, so the child can change their wizard's look (RJC, Prompt 5), and also their friend
+  and the names (RJC, Prompt 7).
+- **A step for RJC: the twelve wizards** (RJC, Prompt 7). Once the designer works, RJC
+  makes each of the twelve wizards with it and lists each one's parts and colours in this
+  stage's document. They are then added to `config/characters.toml`, so they can be
+  adjusted after children's feedback, and the game builds each wizard from them. Until
+  then, each has a simple temporary picture.
 - The castle map, and continuing exactly where the child stopped.
 
 **Skills:** `pygame-scene`, `art-assets`, `child-copy`, `input-navigation`,
 `settings-profiles`, `accessibility-review`.
 
-**RJC input:** the half-moon glasses and the friend pictures, made from the briefs; which
-friends to offer (`gameplay.md` query 6); the wizard designer's options; the twelve
-wizards' looks; and the story.
+**RJC input:** the wizard designer's options; the parts and colours of the twelve
+wizards; and the story.
 
 ## Stage 9 — Twelve levels and rewards
 
@@ -217,32 +227,39 @@ baddies after the try-out in Stage 7.
   speed.
 - The grown-ups area, behind the passcode in the tuning file: spell books, school check
   practice results, managing players, resetting progress, and opening division early.
-- School check practice.
+- School check practice, as a calm practice battle (RJC, Prompt 7): the child's own wizard
+  alone on a stone spot of their choice, and for each question one baddie, from the level
+  that teaches that fact, which waits while the candle shows the time. A right answer
+  turns it, and otherwise it wanders back to the forest. See `gameplay.md`, "School check
+  practice".
 
-**Skills:** `settings-profiles`, `theme-tokens`, `question-screen`, `accessibility-review`,
-`screen-check`.
+**Skills:** `settings-profiles`, `theme-tokens`, `question-screen`, `castle-defence-design`,
+`motion-design`, `accessibility-review`, `screen-check`.
 
-**RJC input:** the passcode, and how the practice results look once tried.
+**RJC input:** the passcode, and how the practice battle and its results feel once tried.
 
 ## Stage 11 — Art and sound
 
-- Add RJC's final pictures in place of the temporary files, with no code changes. The
-  briefs for all of them are already in `assets/art_prompts/` (Prompts 3 and 4). Write
-  briefs for anything still missing.
+- Add RJC's final pictures in place of any temporary files, with no code changes. RJC
+  made every picture in the briefs in Prompt 6, so most are in place from the start.
+  Write briefs for anything still missing.
 - Add sound effects and music, and record every source and licence in `CREDITS.md`.
 - Check every screen in every colour theme with `screen-check`.
 
 **Skills:** `art-assets`, `asset-pipeline`, `audio-cues`, `screen-check`.
 
-**RJC input:** the final pictures (made with an image tool from the briefs), and where
-the sound effects and music come from.
+**RJC input:** any pictures still missing (made with an image tool from the briefs), and
+where the sound effects and music come from.
 
 ## Stage 12 — Full playtest with children
 
 - Sessions with the full game, spread over several days.
 - Check that children remember facts on a later day without the picture, not only that
   they enjoy the game.
-- Ask the children about the baddies and the wizard names again, for RJC's final choice.
+- Ask the children about the baddies and the wizard names again, for RJC's final choice,
+  and whether "wizard" suits everyone.
+- If possible, check the headscarf, patka, wheelchair, and hearing aid pictures with
+  children and families who use them (`gameplay.md`, Prompt 7).
 - Collect findings and agree which to fix.
 
 **Skills:** `playtest-session`, `playtest-simulation`, `accessibility-review`.
@@ -272,8 +289,8 @@ the sound effects and music come from.
 ## Queries
 
 All three were answered in Prompt 3, and the stages above now follow the answers. No
-queries are open here. The Prompt 4 and 5 queries, about the wizard pictures and the
-friends, are in `gameplay.md`.
+queries are open here. Queries for RJC go in `gameplay.md`, under "Queries" near the end,
+with a heading for each. None are open after Prompt 7.
 
 1. **Is the early try-out worth a stage?** Stage 7 tests the core loop with children before
    twelve levels are built. It costs a little time but could save a lot of rework. Keep it?

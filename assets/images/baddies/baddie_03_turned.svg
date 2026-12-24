@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="farArm" d="M 676 600 C 740 590 822 650 846 722 C 862 778 812 808 768 788 C 720 764 680 720 660 680 Z"/>
+    <clipPath id="farArmClip"><use xlink:href="#farArm"/></clipPath>
+    <path id="body" d="M 380 560 C 300 640 268 760 300 860 C 330 940 430 962 540 962 C 650 962 740 930 764 850 C 790 750 756 640 690 560 Z"/>
+    <clipPath id="bodyClip"><use xlink:href="#body"/></clipPath>
+    <path id="farFoot" d="M 742 748 C 812 748 860 800 860 866 C 860 934 812 980 744 980 C 676 980 632 930 632 864 C 632 798 676 748 742 748 Z"/>
+    <clipPath id="farFootClip"><use xlink:href="#farFoot"/></clipPath>
+    <path id="nearFoot" d="M 396 752 C 470 752 524 804 524 870 C 524 938 470 984 396 984 C 320 984 264 936 264 868 C 264 802 320 752 396 752 Z"/>
+    <clipPath id="nearFootClip"><use xlink:href="#nearFoot"/></clipPath>
+    <path id="nearArm" d="M 360 582 C 288 586 212 642 188 712 C 168 772 216 812 268 794 C 330 772 392 716 410 652 C 420 606 396 580 360 582 Z"/>
+    <clipPath id="nearArmClip"><use xlink:href="#nearArm"/></clipPath>
+    <path id="farEar" d="M 674 256 A 78 78 0 1 1 830 256 A 78 78 0 1 1 674 256 Z"/>
+    <clipPath id="farEarClip"><use xlink:href="#farEar"/></clipPath>
+    <path id="nearEar" d="M 212 264 A 88 88 0 1 1 388 264 A 88 88 0 1 1 212 264 Z"/>
+    <clipPath id="nearEarClip"><use xlink:href="#nearEar"/></clipPath>
+    <path id="head" d="M 256 420 C 250 290 370 200 530 200 C 696 200 806 288 808 416 C 810 540 700 622 544 622 C 376 622 262 540 256 420 Z"/>
+    <clipPath id="headClip"><use xlink:href="#head"/></clipPath>
+    <clipPath id="farEye"><ellipse cx="686" cy="366" rx="58" ry="66"/></clipPath>
+    <clipPath id="nearEye"><ellipse cx="446" cy="372" rx="70" ry="70"/></clipPath>
+    <clipPath id="mouthClip"><path d="M 512 526 C 552 538 612 536 650 520 C 652 566 622 592 586 592 C 548 592 516 568 512 526 Z"/></clipPath>
+    <path id="nose" d="M 532 456 C 532 430 564 422 588 424 C 612 420 642 432 640 456 C 638 482 608 494 586 494 C 564 494 532 482 532 456 Z"/>
+    <clipPath id="noseClip"><use xlink:href="#nose"/></clipPath>
+    <path id="hatTop" d="M -76 0 C -86 -78 -52 -116 0 -116 C 54 -116 86 -78 76 0 Z"/>
+    <clipPath id="hatTopClip"><use xlink:href="#hatTop"/></clipPath>
+    <path id="hatBrim" d="M -98 -18 C -130 -20 -134 18 -102 26 C -42 42 42 42 102 26 C 134 18 130 -20 98 -18 C 40 -4 -40 -4 -98 -18 Z"/>
+    <clipPath id="hatBrimClip"><use xlink:href="#hatBrim"/></clipPath>
+  </defs>
+  <g transform="translate(-8 -20)">
+    <g clip-path="url(#farArmClip)"><use xlink:href="#farArm" fill="#A88FD3"/><use xlink:href="#farArm" fill="#CFB8EE" transform="translate(-16 -20)"/></g>
+    <path d="M 676 600 C 740 590 822 650 846 722 C 862 778 812 808 768 788 C 720 764 680 720 660 680 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#bodyClip)"><use xlink:href="#body" fill="#A88FD3"/><use xlink:href="#body" fill="#CFB8EE" transform="translate(-30 -28)"/><ellipse cx="578" cy="746" rx="136" ry="146" fill="#EEE2F6"/></g>
+    <path d="M 380 560 C 300 640 268 760 300 860 C 330 940 430 962 540 962 C 650 962 740 930 764 850 C 790 750 756 640 690 560 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#farFootClip)"><use xlink:href="#farFoot" fill="#A88FD3"/><use xlink:href="#farFoot" fill="#CFB8EE" transform="translate(-16 -18)"/></g>
+    <path d="M 742 748 C 812 748 860 800 860 866 C 860 934 812 980 744 980 C 676 980 632 930 632 864 C 632 798 676 748 742 748 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="752" cy="872" rx="56" ry="62" fill="#EEE2F6"/>
+    <g clip-path="url(#nearFootClip)"><use xlink:href="#nearFoot" fill="#A88FD3"/><use xlink:href="#nearFoot" fill="#CFB8EE" transform="translate(-18 -20)"/></g>
+    <path d="M 396 752 C 470 752 524 804 524 870 C 524 938 470 984 396 984 C 320 984 264 936 264 868 C 264 802 320 752 396 752 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="406" cy="874" rx="66" ry="64" fill="#EEE2F6"/>
+    <g clip-path="url(#nearArmClip)"><use xlink:href="#nearArm" fill="#A88FD3"/><use xlink:href="#nearArm" fill="#CFB8EE" transform="translate(-18 -22)"/></g>
+    <path d="M 360 582 C 288 586 212 642 188 712 C 168 772 216 812 268 794 C 330 772 392 716 410 652 C 420 606 396 580 360 582 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#farEarClip)"><use xlink:href="#farEar" fill="#A88FD3"/><use xlink:href="#farEar" fill="#CFB8EE" transform="translate(-12 -14)"/><circle cx="756" cy="262" r="43" fill="#E3AFDC"/></g>
+    <path d="M 674 256 A 78 78 0 1 1 830 256 A 78 78 0 1 1 674 256 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#nearEarClip)"><use xlink:href="#nearEar" fill="#A88FD3"/><use xlink:href="#nearEar" fill="#CFB8EE" transform="translate(-12 -14)"/><circle cx="304" cy="270" r="48" fill="#E3AFDC"/></g>
+    <path d="M 212 264 A 88 88 0 1 1 388 264 A 88 88 0 1 1 212 264 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#headClip)"><use xlink:href="#head" fill="#A88FD3"/><use xlink:href="#head" fill="#CFB8EE" transform="translate(-28 -30)"/><ellipse cx="586" cy="512" rx="142" ry="96" fill="#EEE2F6"/></g>
+    <path d="M 256 420 C 250 290 370 200 530 200 C 696 200 806 288 808 416 C 810 540 700 622 544 622 C 376 622 262 540 256 420 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="392" cy="494" rx="32" ry="21" fill="#F2A9C4"/><ellipse cx="756" cy="482" rx="22" ry="19" fill="#F2A9C4"/>
+    <g clip-path="url(#farEye)"><rect x="586" y="266" width="200" height="200" fill="#E3DCCB"/><ellipse cx="677" cy="357" rx="58" ry="66" fill="#FBF3E0"/><ellipse cx="698" cy="368" rx="33" ry="36" fill="#2C3B66"/><circle cx="686" cy="356" r="12" fill="#FBF3E0"/></g><ellipse cx="686" cy="366" rx="58" ry="66" fill="none" stroke="#2C3B66" stroke-width="22"/>
+    <g clip-path="url(#nearEye)"><rect x="346" y="272" width="200" height="200" fill="#E3DCCB"/><ellipse cx="437" cy="363" rx="70" ry="70" fill="#FBF3E0"/><ellipse cx="466" cy="376" rx="36" ry="39" fill="#2C3B66"/><circle cx="454" cy="364" r="12" fill="#FBF3E0"/></g><ellipse cx="446" cy="372" rx="70" ry="70" fill="none" stroke="#2C3B66" stroke-width="22"/>
+    <path d="M 512 526 C 552 538 612 536 650 520 C 652 566 622 592 586 592 C 548 592 516 568 512 526 Z" fill="#2C3B66"/><ellipse cx="588" cy="598" rx="46" ry="38" fill="#F09A8C" clip-path="url(#mouthClip)"/>
+    <path d="M 512 526 C 552 538 612 536 650 520 C 652 566 622 592 586 592 C 548 592 516 568 512 526 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#noseClip)"><use xlink:href="#nose" fill="#885C3C"/><use xlink:href="#nose" fill="#AE7B52" transform="translate(-10 -12)"/></g>
+    <path d="M 532 456 C 532 430 564 422 588 424 C 612 420 642 432 640 456 C 638 482 608 494 586 494 C 564 494 532 482 532 456 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(526 206) rotate(-6)">
+    <g clip-path="url(#hatTopClip)"><use xlink:href="#hatTop" fill="#D9A13F"/><use xlink:href="#hatTop" fill="#F5CB68" transform="translate(-16 -12)"/><path d="M -100 -48 C -40 -36 40 -36 100 -48 V 20 H -100 Z" fill="#AE7B52"/></g>
+    <path d="M -76 0 C -86 -78 -52 -116 0 -116 C 54 -116 86 -78 76 0 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hatBrimClip)"><use xlink:href="#hatBrim" fill="#D9A13F"/><use xlink:href="#hatBrim" fill="#F5CB68" transform="translate(-6 -10)"/></g>
+    <path d="M -98 -18 C -130 -20 -134 18 -102 26 C -42 42 42 42 102 26 C 134 18 130 -20 98 -18 C 40 -4 -40 -4 -98 -18 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

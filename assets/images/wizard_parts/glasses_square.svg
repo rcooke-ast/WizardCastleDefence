@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="glasses">
+    <path d="M 364 362 C 384 357 406 357 426 362 C 453 362 468 377 468 404 C 473 424 473 474 468 494 C 468 521 453 536 426 536 C 406 541 384 541 364 536 C 337 536 322 521 322 494 C 317 474 317 424 322 404 C 322 377 337 362 364 362 Z" fill="#DFF3FA" fill-opacity="0" stroke="none"/>
+    <path d="M 524 364 C 544 359 596 359 616 364 C 646 364 662 380 662 410 C 667 430 667 478 662 498 C 662 528 646 544 616 544 C 596 549 544 549 524 544 C 494 544 478 528 478 498 C 473 478 473 430 478 410 C 478 380 494 364 524 364 Z" fill="#DFF3FA" fill-opacity="0" stroke="none"/>
+    <path d="M 668 440 C 686 434 702 432 718 434" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 318 440 L 304 438" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 364 362 C 384 357 406 357 426 362 C 453 362 468 377 468 404 C 473 424 473 474 468 494 C 468 521 453 536 426 536 C 406 541 384 541 364 536 C 337 536 322 521 322 494 C 317 474 317 424 322 404 C 322 377 337 362 364 362 Z" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 524 364 C 544 359 596 359 616 364 C 646 364 662 380 662 410 C 667 430 667 478 662 498 C 662 528 646 544 616 544 C 596 549 544 549 524 544 C 494 544 478 528 478 498 C 473 478 473 430 478 410 C 478 380 494 364 524 364 Z" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 464 400 Q 473 386 483 400" fill="none" stroke="#2C3B66" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="friend_owl_farFoot" d="M 588 896 C 540 930 542 972 584 976 H 704 C 746 972 740 930 696 896 Z"/>
+    <clipPath id="friend_owl_farFoot_clip"><use xlink:href="#friend_owl_farFoot"/></clipPath>
+    <path id="friend_owl_nearFoot" d="M 386 896 C 338 930 340 972 382 976 H 502 C 544 972 538 930 494 896 Z"/>
+    <clipPath id="friend_owl_nearFoot_clip"><use xlink:href="#friend_owl_nearFoot"/></clipPath>
+    <path id="friend_owl_body" d="M 292 106 C 340 118 384 142 418 166 C 496 142 592 142 668 164 C 700 142 742 118 788 106 C 808 102 818 118 812 136 C 800 170 794 204 796 236 C 836 300 850 370 862 450 C 890 560 896 680 858 770 C 810 880 700 936 540 936 C 376 936 262 880 214 770 C 176 680 184 560 210 450 C 222 370 240 300 282 238 C 286 206 280 170 268 136 C 262 118 274 102 292 106 Z"/>
+    <clipPath id="friend_owl_body_clip"><use xlink:href="#friend_owl_body"/></clipPath>
+    <path id="friend_owl_body_patch1" d="M 354 768 C 354 658 441 578 562 578 C 683 578 770 658 770 768 C 770 878 683 958 562 958 C 441 958 354 878 354 768 Z"/>
+    <clipPath id="friend_owl_body_patch1_clip"><use xlink:href="#friend_owl_body_patch1"/></clipPath>
+    <path id="friend_owl_face" d="M 562 288 C 606 222 716 208 770 270 C 816 340 800 456 736 506 C 688 540 616 544 566 526 C 500 546 412 538 358 500 C 290 444 282 334 334 270 C 398 210 514 222 562 288 Z"/>
+    <clipPath id="friend_owl_face_clip"><use xlink:href="#friend_owl_face"/></clipPath>
+    <path id="friend_owl_farWing" d="M 834 530 C 896 600 920 710 888 796 C 874 824 848 822 832 800 C 794 750 778 666 788 590 C 792 550 814 520 834 530 Z"/>
+    <clipPath id="friend_owl_farWing_clip"><use xlink:href="#friend_owl_farWing"/></clipPath>
+    <path id="friend_owl_nearWing" d="M 246 530 C 172 610 146 730 188 822 C 206 852 236 850 254 824 C 304 758 326 672 312 592 C 304 544 276 510 246 530 Z"/>
+    <clipPath id="friend_owl_nearWing_clip"><use xlink:href="#friend_owl_nearWing"/></clipPath>
+    <clipPath id="friend_owl_farEye_clip"><ellipse cx="680" cy="369" rx="66" ry="74"/></clipPath>
+    <clipPath id="friend_owl_nearEye_clip"><ellipse cx="446" cy="372" rx="76" ry="76"/></clipPath>
+    <path id="friend_owl_beak" d="M 512.6 494.0 C 521.8 453.5 549.4 435.1 569.7 435.1 C 589.9 435.1 608.3 453.5 613.8 490.3 C 591.8 516.1 540.2 517.9 512.6 494.0 Z"/>
+    <clipPath id="friend_owl_beak_clip"><use xlink:href="#friend_owl_beak"/></clipPath>
+  </defs>
+  <g transform="translate(-56.6 -62.6) scale(1.0628)">
+    <g clip-path="url(#friend_owl_farFoot_clip)"><use xlink:href="#friend_owl_farFoot" fill="#CC8A34"/><use xlink:href="#friend_owl_farFoot" fill="#F2B45E" transform="translate(-8 -14)"/></g>
+    <path d="M 588 896 C 540 930 542 972 584 976 H 704 C 746 972 740 930 696 896 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 624 956 V 968" fill="none" stroke="#2C3B66" stroke-width="15.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 664 956 V 968" fill="none" stroke="#2C3B66" stroke-width="15.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_owl_nearFoot_clip)"><use xlink:href="#friend_owl_nearFoot" fill="#CC8A34"/><use xlink:href="#friend_owl_nearFoot" fill="#F2B45E" transform="translate(-8 -14)"/></g>
+    <path d="M 386 896 C 338 930 340 972 382 976 H 502 C 544 972 538 930 494 896 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 422 956 V 968" fill="none" stroke="#2C3B66" stroke-width="15.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 462 956 V 968" fill="none" stroke="#2C3B66" stroke-width="15.05" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_owl_body_clip)"><use xlink:href="#friend_owl_body" fill="#96704F"/><use xlink:href="#friend_owl_body" fill="#BE9470" transform="translate(-28 -28)"/><g clip-path="url(#friend_owl_body_patch1_clip)"><use xlink:href="#friend_owl_body" fill="#E3DCCB"/><use xlink:href="#friend_owl_body" fill="#FBF3E0" transform="translate(-28 -28)"/></g><path d="M 448 680 Q 476 710 504 680" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 534 680 Q 562 710 590 680" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 620 680 Q 648 710 676 680" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 491 752 Q 519 782 547 752" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 577 752 Q 605 782 633 752" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 448 824 Q 476 854 504 824" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 534 824 Q 562 854 590 824" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 620 824 Q 648 854 676 824" fill="none" stroke="#D9BE9C" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M 292 106 C 340 118 384 142 418 166 C 496 142 592 142 668 164 C 700 142 742 118 788 106 C 808 102 818 118 812 136 C 800 170 794 204 796 236 C 836 300 850 370 862 450 C 890 560 896 680 858 770 C 810 880 700 936 540 936 C 376 936 262 880 214 770 C 176 680 184 560 210 450 C 222 370 240 300 282 238 C 286 206 280 170 268 136 C 262 118 274 102 292 106 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_owl_face_clip)"><use xlink:href="#friend_owl_face" fill="#E3DCCB"/><use xlink:href="#friend_owl_face" fill="#FBF3E0" transform="translate(-14 -16)"/></g>
+    <g clip-path="url(#friend_owl_farWing_clip)"><use xlink:href="#friend_owl_farWing" fill="#7F5A3D"/><use xlink:href="#friend_owl_farWing" fill="#A67A57" transform="translate(-12 -14)"/></g>
+    <path d="M 834 530 C 896 600 920 710 888 796 C 874 824 848 822 832 800 C 794 750 778 666 788 590 C 792 550 814 520 834 530 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_owl_nearWing_clip)"><use xlink:href="#friend_owl_nearWing" fill="#7F5A3D"/><use xlink:href="#friend_owl_nearWing" fill="#A67A57" transform="translate(-14 -16)"/><path d="M 200 722 Q 228 750 260 726" fill="none" stroke="#7F5A3D" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/><path d="M 210 656 Q 240 682 276 658" fill="none" stroke="#7F5A3D" stroke-width="13.17" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M 246 530 C 172 610 146 730 188 822 C 206 852 236 850 254 824 C 304 758 326 672 312 592 C 304 544 276 510 246 530 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="380" cy="478" rx="34" ry="22" fill="#F2AE92"/><ellipse cx="740" cy="472" rx="25" ry="20" fill="#F2AE92"/>
+    <g clip-path="url(#friend_owl_farEye_clip)"><ellipse cx="680" cy="369" rx="66" ry="74" fill="#E3DCCB"/><ellipse cx="672" cy="360" rx="66" ry="74" fill="#FBF3E0"/><ellipse cx="681" cy="371" rx="46" ry="50" fill="#2C3B66"/><circle cx="666" cy="354" r="16" fill="#FBF3E0"/></g><ellipse cx="680" cy="369" rx="66" ry="74" fill="none" stroke="#2C3B66" stroke-width="20.70"/>
+    <g clip-path="url(#friend_owl_nearEye_clip)"><ellipse cx="446" cy="372" rx="76" ry="76" fill="#E3DCCB"/><ellipse cx="438" cy="363" rx="76" ry="76" fill="#FBF3E0"/><ellipse cx="451" cy="374" rx="51" ry="55" fill="#2C3B66"/><circle cx="436" cy="357" r="18" fill="#FBF3E0"/></g><ellipse cx="446" cy="372" rx="76" ry="76" fill="none" stroke="#2C3B66" stroke-width="20.70"/>
+    <g clip-path="url(#friend_owl_beak_clip)"><use xlink:href="#friend_owl_beak" fill="#CC8A34"/><use xlink:href="#friend_owl_beak" fill="#F2B45E" transform="translate(-7 -10)"/></g>
+    <path d="M 512.6 494.0 C 521.8 453.5 549.4 435.1 569.7 435.1 C 589.9 435.1 608.3 453.5 613.8 490.3 C 591.8 516.1 540.2 517.9 512.6 494.0 Z" fill="none" stroke="#2C3B66" stroke-width="20.70" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 494.2 481.1 C 525.5 516.1 602.8 516.1 630.4 477.4" fill="none" stroke="#2C3B66" stroke-width="18.82" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

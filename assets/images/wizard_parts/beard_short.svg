@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="beard_short_beard" d="M 328 516 C 336 594 398 652 512 652 C 634 652 712 582 714 480 C 706 470 694 474 690 486 C 684 526 664 560 636 570 C 614 576 596 568 582 556 C 560 538 520 534 470 534 C 436 532 412 538 398 552 C 388 562 372 562 362 550 C 358 544 356 534 354 520 C 348 506 332 504 328 516 Z"/>
+    <clipPath id="beard_short_beard_clip"><use xlink:href="#beard_short_beard"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="beard">
+    <g clip-path="url(#beard_short_beard_clip)"><use xlink:href="#beard_short_beard" fill="#543842"/><use xlink:href="#beard_short_beard" fill="#71505A" transform="translate(-10 -13)"/><path d="M 420 622 C 440 632 460 636 480 638" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 556 634 C 600 626 632 606 656 578" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 366 578 C 376 594 388 606 402 616" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M 328 516 C 336 594 398 652 512 652 C 634 652 712 582 714 480 C 706 470 694 474 690 486 C 684 526 664 560 636 570 C 614 576 596 568 582 556 C 560 538 520 534 470 534 C 436 532 412 538 398 552 C 388 562 372 562 362 550 C 358 544 356 534 354 520 C 348 506 332 504 328 516 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

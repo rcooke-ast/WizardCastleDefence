@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hair_headscarf_back" d="M 524 290 C 680 290 756 350 770 460 C 784 540 818 610 816 690 C 700 740 350 740 262 690 C 258 620 276 550 284 470 C 294 350 370 290 524 290 Z"/>
+    <clipPath id="hair_headscarf_back_clip"><use xlink:href="#hair_headscarf_back"/></clipPath>
+    <path id="hair_headscarf_scarf" d="M 522 272 C 660 272 756 340 766 456 C 770 520 762 566 742 604 C 776 640 780 684 760 712 C 700 744 610 752 520 748 C 430 752 350 736 304 706 C 290 676 300 634 326 604 C 298 566 280 520 282 456 C 290 340 386 272 522 272 Z M 500 350 C 384 350 334 404 334 494 C 334 580 408 638 506 638 C 604 638 670 580 670 494 C 670 404 616 350 500 350 Z"/>
+    <clipPath id="hair_headscarf_scarf_clip"><use xlink:href="#hair_headscarf_scarf"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hair_back">
+    <g clip-path="url(#hair_headscarf_back_clip)"><use xlink:href="#hair_headscarf_back" fill="#CC6E54"/><use xlink:href="#hair_headscarf_back" fill="#F29479" transform="translate(-14 -16)"/></g>
+    <path d="M 524 290 C 680 290 756 350 770 460 C 784 540 818 610 816 690 C 700 740 350 740 262 690 C 258 620 276 550 284 470 C 294 350 370 290 524 290 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="hair_front">
+    <g clip-path="url(#hair_headscarf_scarf_clip)"><use xlink:href="#hair_headscarf_scarf" fill="#CC6E54"/><use xlink:href="#hair_headscarf_scarf" fill="#F29479" transform="translate(-12 -14)"/><path d="M 700 330 C 734 400 742 500 716 580" fill="none" stroke="#CC6E54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M 330 612 C 420 690 560 708 730 622" fill="none" stroke="#CC6E54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M 376 668 C 460 720 560 726 650 706" fill="none" stroke="#CC6E54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M 322 350 C 304 400 300 460 306 510" fill="none" stroke="#CC6E54" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M 522 272 C 660 272 756 340 766 456 C 770 520 762 566 742 604 C 776 640 780 684 760 712 C 700 744 610 752 520 748 C 430 752 350 736 304 706 C 290 676 300 634 326 604 C 298 566 280 520 282 456 C 290 340 386 272 522 272 Z M 500 350 C 384 350 334 404 334 494 C 334 580 408 638 506 638 C 604 638 670 580 670 494 C 670 404 616 350 500 350 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

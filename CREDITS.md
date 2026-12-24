@@ -16,14 +16,20 @@ entry whenever a new asset is added (see `assets/README.md`).
 ## Images
 
 - **Baddie pictures** (`baddie_01` to `baddie_12`, and each `baddie_XX_turned`, in
-  `assets/images/baddies/`) and **`wizard_01`** (in `assets/images/wizards/`)
+  `assets/images/baddies/`) and **`wizard_01`**
   - Made by RJC with Claude online (claude.ai), December 2026. The baddie pictures follow
     the briefs in `assets/art_prompts/`.
   - `assets/art_prompts/wizard_parts/wizard_template.svg` is `wizard_01.svg` split into
     layers by Claude Code, with the drawing unchanged.
-- **Wizard parts** (the 28 pictures in `assets/images/wizard_parts/`)
+- **Wizard parts** (the 29 pictures in `assets/images/wizard_parts/`)
   - Made by RJC with Claude online (claude.ai), December 2026, from the briefs in
     `assets/art_prompts/wizard_parts/` and the layered template.
+  - Claude Code removed the lens tint from `glasses_round.svg` and `glasses_square.svg`
+    (Prompt 6).
+- **Friends, scenery, effects, and buttons** (in `assets/images/friends/`, `scene/`,
+  `effects/`, and `icons/`)
+  - Made by RJC with Claude online (claude.ai), December 2026, from the briefs in the
+    matching folders of `assets/art_prompts/`.
 
 ## Audio
 

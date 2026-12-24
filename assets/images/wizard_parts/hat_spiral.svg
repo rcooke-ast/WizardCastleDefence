@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hat_spiral_cone" d="M 336 292 C 356 206 410 104 516 62 C 566 42 610 34 668 34 C 724 34 762 76 762 126 C 762 178 722 214 672 214 C 668 214 664 214 660 213 C 680 240 696 268 704 296 C 600 332 440 330 336 292 Z"/>
+    <clipPath id="hat_spiral_cone_clip"><use xlink:href="#hat_spiral_cone"/></clipPath>
+    <path id="hat_spiral_band" d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z"/>
+    <clipPath id="hat_spiral_band_clip"><use xlink:href="#hat_spiral_band"/></clipPath>
+    <path id="hat_spiral_brim" d="M 262 328 C 220 314 212 276 252 264 C 350 296 660 296 774 258 C 818 264 818 306 776 322 C 660 366 370 370 262 328 Z"/>
+    <clipPath id="hat_spiral_brim_clip"><use xlink:href="#hat_spiral_brim"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hat">
+    <g transform="translate(0 -24)">
+    <g clip-path="url(#hat_spiral_cone_clip)"><use xlink:href="#hat_spiral_cone" fill="#33877D"/><use xlink:href="#hat_spiral_cone" fill="#4DB3A6" transform="translate(-16 -18)"/></g>
+    <path d="M 336 292 C 356 206 410 104 516 62 C 566 42 610 34 668 34 C 724 34 762 76 762 126 C 762 178 722 214 672 214 C 668 214 664 214 660 213 C 680 240 696 268 704 296 C 600 332 440 330 336 292 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 660 213 C 612 206 584 170 586 128 C 590 90 624 70 662 72 C 700 76 722 102 720 132 C 716 162 690 176 664 172 C 642 166 630 146 638 126" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_spiral_band_clip)"><use xlink:href="#hat_spiral_band" fill="#C68F2E"/><use xlink:href="#hat_spiral_band" fill="#F0BB4C" transform="translate(-10 -14)"/></g>
+    <path d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_spiral_brim_clip)"><use xlink:href="#hat_spiral_brim" fill="#33877D"/><use xlink:href="#hat_spiral_brim" fill="#4DB3A6" transform="translate(-10 -18)"/></g>
+    <path d="M 262 328 C 220 314 212 276 252 264 C 350 296 660 296 774 258 C 818 264 818 306 776 322 C 660 366 370 370 262 328 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="emblem_spot" cx="490" cy="186" r="65" fill="none" stroke="none"/>
+    </g>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hat_floppy_cone" d="M 336 292 C 356 200 404 112 494 82 C 610 48 756 74 830 168 C 874 226 898 290 896 350 C 884 366 856 366 846 352 C 842 306 818 262 780 234 C 744 212 706 204 672 210 C 686 238 698 268 704 296 C 600 332 440 330 336 292 Z"/>
+    <clipPath id="hat_floppy_cone_clip"><use xlink:href="#hat_floppy_cone"/></clipPath>
+    <path id="hat_floppy_band" d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z"/>
+    <clipPath id="hat_floppy_band_clip"><use xlink:href="#hat_floppy_band"/></clipPath>
+    <path id="hat_floppy_brim" d="M 262 328 C 220 314 212 276 252 264 C 350 296 660 296 774 258 C 818 264 818 306 776 322 C 660 366 370 370 262 328 Z"/>
+    <clipPath id="hat_floppy_brim_clip"><use xlink:href="#hat_floppy_brim"/></clipPath>
+    <path id="hat_floppy_bobble" d="M 835 392 A 37 37 0 1 1 909 392 A 37 37 0 1 1 835 392 Z"/>
+    <clipPath id="hat_floppy_bobble_clip"><use xlink:href="#hat_floppy_bobble"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hat">
+    <g transform="translate(0 -24)">
+    <g clip-path="url(#hat_floppy_cone_clip)"><use xlink:href="#hat_floppy_cone" fill="#33877D"/><use xlink:href="#hat_floppy_cone" fill="#4DB3A6" transform="translate(-18 -20)"/></g>
+    <path d="M 336 292 C 356 200 404 112 494 82 C 610 48 756 74 830 168 C 874 226 898 290 896 350 C 884 366 856 366 846 352 C 842 306 818 262 780 234 C 744 212 706 204 672 210 C 686 238 698 268 704 296 C 600 332 440 330 336 292 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 672 210 C 652 202 634 200 616 202" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_floppy_band_clip)"><use xlink:href="#hat_floppy_band" fill="#C68F2E"/><use xlink:href="#hat_floppy_band" fill="#F0BB4C" transform="translate(-10 -14)"/></g>
+    <path d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_floppy_brim_clip)"><use xlink:href="#hat_floppy_brim" fill="#33877D"/><use xlink:href="#hat_floppy_brim" fill="#4DB3A6" transform="translate(-10 -18)"/></g>
+    <path d="M 262 328 C 220 314 212 276 252 264 C 350 296 660 296 774 258 C 818 264 818 306 776 322 C 660 366 370 370 262 328 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_floppy_bobble_clip)"><use xlink:href="#hat_floppy_bobble" fill="#33877D"/><use xlink:href="#hat_floppy_bobble" fill="#4DB3A6" transform="translate(-9 -11)"/></g>
+    <path d="M 835 392 A 37 37 0 1 1 909 392 A 37 37 0 1 1 835 392 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="emblem_spot" cx="500" cy="178" r="65" fill="none" stroke="none"/>
+    </g>
+  </g>
+  </g>
+</svg>

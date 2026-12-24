@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hair_buzz_cap" d="M 332 430 C 322 350 410 288 520 288 C 640 288 712 350 706 424 C 700 436 682 434 674 424 C 670 396 652 372 628 362 C 560 346 440 346 388 366 C 366 376 356 396 352 424 C 348 436 338 438 332 430 Z"/>
+    <clipPath id="hair_buzz_cap_clip"><use xlink:href="#hair_buzz_cap"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hair_back"></g>
+  <g id="hair_front">
+    <g clip-path="url(#hair_buzz_cap_clip)"><use xlink:href="#hair_buzz_cap" fill="#543842"/><use xlink:href="#hair_buzz_cap" fill="#71505A" transform="translate(-12 -14)"/></g>
+    <path d="M 332 430 C 322 350 410 288 520 288 C 640 288 712 350 706 424 C 700 436 682 434 674 424 C 670 396 652 372 628 362 C 560 346 440 346 388 366 C 366 376 356 396 352 424 C 348 436 338 438 332 430 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

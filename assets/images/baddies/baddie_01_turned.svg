@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="jelly" d="
+      M 186 786
+      C 164 748 172 694 184 650
+      C 196 610 222 588 262 584
+      C 266 510 284 414 322 342
+      C 350 290 430 272 560 272
+      C 692 272 776 290 804 342
+      C 838 414 850 510 850 584
+      C 886 588 906 612 914 652
+      C 922 700 926 752 904 792
+      C 886 838 812 848 784 820
+      C 764 870 664 878 634 836
+      C 606 884 488 884 458 834
+      C 432 878 332 868 306 816
+      C 276 846 206 832 186 786 Z"/>
+    <path id="plate" d="
+      M 84 814
+      C 84 758 270 722 520 722
+      C 770 722 956 758 956 814
+      C 956 892 770 950 520 950
+      C 270 950 84 892 84 814 Z"/>
+    <clipPath id="jellyClip"><use xlink:href="#jelly"/></clipPath>
+    <clipPath id="plateClip"><use xlink:href="#plate"/></clipPath>
+    <clipPath id="nearEye"><circle cx="500" cy="340" r="128"/></clipPath>
+    <clipPath id="farEye"><ellipse cx="738" cy="348" rx="110" ry="120"/></clipPath>
+  </defs>
+
+  <g transform="translate(-8 -15)">
+    <!-- small round plate -->
+    <g clip-path="url(#plateClip)">
+      <use xlink:href="#plate" fill="#E3B566"/>
+      <use xlink:href="#plate" fill="#F8DC9C" transform="translate(-6 -30)"/>
+    </g>
+    <use xlink:href="#plate" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+
+    <!-- jelly: same blues and same flat shading as the slime -->
+    <g clip-path="url(#jellyClip)">
+      <use xlink:href="#jelly" fill="#6FB9E3"/>
+      <use xlink:href="#jelly" fill="#96D5F3" transform="translate(0 -32)"/>
+      <!-- shade down the right side of each tier -->
+      <path d="M 770 280 C 806 370 820 480 818 600 L 850 584 H 880 V 280 Z" fill="#6FB9E3"/>
+      <path d="M 850 570 C 888 630 896 720 866 830 H 940 V 570 Z" fill="#6FB9E3"/>
+      <!-- step between the two tiers, with the mould's scalloped edge -->
+      <path d="M 262 584 C 276 616 330 626 358 608 C 384 640 450 646 480 624 C 512 652 590 652 622 624 C 654 644 718 638 746 608 C 780 624 834 612 850 584 C 826 642 694 678 556 678 C 418 678 286 642 262 584 Z" fill="#6FB9E3"/>
+      <g fill="none" stroke="#6FB9E3" stroke-width="20" stroke-linecap="round">
+        <path d="M 358 610 C 358 590 360 574 364 558"/>
+        <path d="M 480 626 C 480 610 481 598 483 588"/>
+        <path d="M 622 626 C 622 612 622 602 621 592"/>
+        <path d="M 746 610 C 746 592 745 576 742 560"/>
+        <path d="M 306 816 C 300 784 302 756 310 728"/>
+        <path d="M 458 834 C 454 800 455 772 460 744"/>
+        <path d="M 634 836 C 638 802 638 774 634 746"/>
+        <path d="M 784 820 C 790 788 789 760 782 732"/>
+      </g>
+    </g>
+    <use xlink:href="#jelly" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M 262 584 C 272 604 292 614 314 616" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round"/>
+    <path d="M 850 584 C 840 602 820 612 796 616" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round"/>
+
+    <!-- shine spots -->
+    <ellipse cx="340" cy="436" rx="62" ry="33" fill="#D6F1FB" transform="rotate(-66 340 436)"/>
+    <ellipse cx="232" cy="668" rx="32" ry="17" fill="#D6F1FB" transform="rotate(-66 232 668)"/>
+
+    <!-- the slime's own eyes, now wide open -->
+    <g transform="translate(-48 -108)">
+      <g clip-path="url(#farEye)">
+        <rect x="600" y="200" width="270" height="300" fill="#E3DCCB"/>
+        <ellipse cx="720" cy="332" rx="112" ry="122" fill="#FBF3E0"/>
+        <ellipse cx="766" cy="350" rx="50" ry="58" fill="#2C3B66"/>
+        <circle cx="749" cy="328" r="17" fill="#FBF3E0"/>
+      </g>
+      <ellipse cx="738" cy="348" rx="110" ry="120" fill="none" stroke="#2C3B66" stroke-width="22"/>
+      <g clip-path="url(#nearEye)">
+        <rect x="360" y="200" width="280" height="300" fill="#E3DCCB"/>
+        <circle cx="482" cy="322" r="130" fill="#FBF3E0"/>
+        <circle cx="536" cy="344" r="61" fill="#2C3B66"/>
+        <circle cx="516" cy="320" r="19" fill="#FBF3E0"/>
+      </g>
+      <circle cx="500" cy="340" r="128" fill="none" stroke="#2C3B66" stroke-width="22"/>
+    </g>
+
+    <!-- rosy cheeks -->
+    <ellipse cx="452" cy="432" rx="34" ry="22" fill="#F2B0B8"/><ellipse cx="760" cy="420" rx="23" ry="20" fill="#F2B0B8"/>
+    <!-- happy, slightly surprised open smile -->
+    <clipPath id="mouthClip"><path d="M 534 432 C 580 448 646 446 690 426 C 696 486 660 528 614 530 C 568 532 536 492 534 432 Z"/></clipPath>
+    <path d="M 534 432 C 580 448 646 446 690 426 C 696 486 660 528 614 530 C 568 532 536 492 534 432 Z" fill="#2C3B66"/>
+    <ellipse cx="616" cy="526" rx="46" ry="34" fill="#F09A8C" clip-path="url(#mouthClip)"/>
+    <path d="M 534 432 C 580 448 646 446 690 426 C 696 486 660 528 614 530 C 568 532 536 492 534 432 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="friend_penguin_farFoot" d="M 580 900 C 522 930 524 974 576 978 H 728 C 780 974 774 930 720 900 Z"/>
+    <clipPath id="friend_penguin_farFoot_clip"><use xlink:href="#friend_penguin_farFoot"/></clipPath>
+    <path id="friend_penguin_nearFoot" d="M 360 900 C 302 930 304 974 356 978 H 508 C 560 974 554 930 500 900 Z"/>
+    <clipPath id="friend_penguin_nearFoot_clip"><use xlink:href="#friend_penguin_nearFoot"/></clipPath>
+    <path id="friend_penguin_farFlipper" d="M 766 540 C 850 580 924 676 922 760 C 918 802 874 806 846 776 C 806 740 760 700 738 640 Z"/>
+    <clipPath id="friend_penguin_farFlipper_clip"><use xlink:href="#friend_penguin_farFlipper"/></clipPath>
+    <path id="friend_penguin_body" d="M 536 120 C 712 120 818 222 818 366 C 818 440 838 500 860 580 C 904 780 800 940 540 940 C 276 940 170 780 216 580 C 238 500 256 440 256 366 C 256 222 360 120 536 120 Z"/>
+    <clipPath id="friend_penguin_body_clip"><use xlink:href="#friend_penguin_body"/></clipPath>
+    <path id="friend_penguin_body_patch1" d="M 572 300 C 604 226 704 206 750 274 C 790 340 768 430 762 496 C 800 590 832 680 800 780 C 768 874 676 922 562 922 C 420 922 324 862 302 750 C 284 660 316 580 354 500 C 322 420 304 326 356 260 C 414 202 534 224 572 300 Z"/>
+    <clipPath id="friend_penguin_body_patch1_clip"><use xlink:href="#friend_penguin_body_patch1"/></clipPath>
+    <path id="friend_penguin_nearFlipper" d="M 262 536 C 176 580 96 696 104 788 C 114 832 160 834 192 798 C 238 752 286 706 308 640 C 320 584 300 536 262 536 Z"/>
+    <clipPath id="friend_penguin_nearFlipper_clip"><use xlink:href="#friend_penguin_nearFlipper"/></clipPath>
+    <clipPath id="friend_penguin_farEye_clip"><ellipse cx="676" cy="371" rx="56" ry="63"/></clipPath>
+    <clipPath id="friend_penguin_nearEye_clip"><ellipse cx="446" cy="374" rx="66" ry="66"/></clipPath>
+    <path id="friend_penguin_beak" d="M 512.0 492.0 C 522.0 448.0 552.0 428.0 574.0 428.0 C 596.0 428.0 616.0 448.0 622.0 488.0 C 598.0 516.0 542.0 518.0 512.0 492.0 Z"/>
+    <clipPath id="friend_penguin_beak_clip"><use xlink:href="#friend_penguin_beak"/></clipPath>
+  </defs>
+  <g transform="translate(-40.6 -80.4) scale(1.0783)">
+    <g clip-path="url(#friend_penguin_farFoot_clip)"><use xlink:href="#friend_penguin_farFoot" fill="#D1762F"/><use xlink:href="#friend_penguin_farFoot" fill="#F59E58" transform="translate(-8 -14)"/></g>
+    <path d="M 580 900 C 522 930 524 974 576 978 H 728 C 780 974 774 930 720 900 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 624 958 V 970" fill="none" stroke="#2C3B66" stroke-width="14.84" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 678 958 V 970" fill="none" stroke="#2C3B66" stroke-width="14.84" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_penguin_nearFoot_clip)"><use xlink:href="#friend_penguin_nearFoot" fill="#D1762F"/><use xlink:href="#friend_penguin_nearFoot" fill="#F59E58" transform="translate(-8 -14)"/></g>
+    <path d="M 360 900 C 302 930 304 974 356 978 H 508 C 560 974 554 930 500 900 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 404 958 V 970" fill="none" stroke="#2C3B66" stroke-width="14.84" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 458 958 V 970" fill="none" stroke="#2C3B66" stroke-width="14.84" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_penguin_farFlipper_clip)"><use xlink:href="#friend_penguin_farFlipper" fill="#5B7099"/><use xlink:href="#friend_penguin_farFlipper" fill="#7F94BC" transform="translate(-12 -14)"/></g>
+    <path d="M 766 540 C 850 580 924 676 922 760 C 918 802 874 806 846 776 C 806 740 760 700 738 640 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_penguin_body_clip)"><use xlink:href="#friend_penguin_body" fill="#5B7099"/><use xlink:href="#friend_penguin_body" fill="#7F94BC" transform="translate(-28 -30)"/><g clip-path="url(#friend_penguin_body_patch1_clip)"><use xlink:href="#friend_penguin_body" fill="#E3DCCB"/><use xlink:href="#friend_penguin_body" fill="#FBF3E0" transform="translate(-28 -30)"/></g></g>
+    <path d="M 536 120 C 712 120 818 222 818 366 C 818 440 838 500 860 580 C 904 780 800 940 540 940 C 276 940 170 780 216 580 C 238 500 256 440 256 366 C 256 222 360 120 536 120 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#friend_penguin_nearFlipper_clip)"><use xlink:href="#friend_penguin_nearFlipper" fill="#5B7099"/><use xlink:href="#friend_penguin_nearFlipper" fill="#7F94BC" transform="translate(-14 -16)"/></g>
+    <path d="M 262 536 C 176 580 96 696 104 788 C 114 832 160 834 192 798 C 238 752 286 706 308 640 C 320 584 300 536 262 536 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="392" cy="476" rx="34" ry="22" fill="#F6AD98"/><ellipse cx="730" cy="470" rx="25" ry="20" fill="#F6AD98"/>
+    <g clip-path="url(#friend_penguin_farEye_clip)"><ellipse cx="676" cy="371" rx="56" ry="63" fill="#E3DCCB"/><ellipse cx="668" cy="362" rx="56" ry="63" fill="#FBF3E0"/><ellipse cx="677" cy="373" rx="39" ry="42" fill="#2C3B66"/><circle cx="662" cy="356" r="13" fill="#FBF3E0"/></g><ellipse cx="676" cy="371" rx="56" ry="63" fill="none" stroke="#2C3B66" stroke-width="20.40"/>
+    <g clip-path="url(#friend_penguin_nearEye_clip)"><ellipse cx="446" cy="374" rx="66" ry="66" fill="#E3DCCB"/><ellipse cx="438" cy="365" rx="66" ry="66" fill="#FBF3E0"/><ellipse cx="451" cy="376" rx="44" ry="48" fill="#2C3B66"/><circle cx="436" cy="359" r="15" fill="#FBF3E0"/></g><ellipse cx="446" cy="374" rx="66" ry="66" fill="none" stroke="#2C3B66" stroke-width="20.40"/>
+    <g clip-path="url(#friend_penguin_beak_clip)"><use xlink:href="#friend_penguin_beak" fill="#D1762F"/><use xlink:href="#friend_penguin_beak" fill="#F59E58" transform="translate(-7 -10)"/></g>
+    <path d="M 512.0 492.0 C 522.0 448.0 552.0 428.0 574.0 428.0 C 596.0 428.0 616.0 448.0 622.0 488.0 C 598.0 516.0 542.0 518.0 512.0 492.0 Z" fill="none" stroke="#2C3B66" stroke-width="20.40" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 492.0 478.0 C 526.0 516.0 610.0 516.0 640.0 474.0" fill="none" stroke="#2C3B66" stroke-width="18.55" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="glasses">
+    <path d="M 652 394 C 676 394 700 404 718 420" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 340 396 L 322 404" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 351 385 L 447 385 Q 457 385 457 395 C 457 415 470 420 470 446 C 470 506 445 543 404 543 C 363 543 338 506 338 446 C 338 420 341 415 341 395 Q 341 385 351 385 Z" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 503 385 L 644 385 Q 654 385 654 395 C 654 415 652 422 652 448 C 652 510 619 548 565 548 C 511 548 478 510 478 448 C 478 422 493 415 493 395 Q 493 385 503 385 Z" fill="none" stroke="#2C3B66" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 458 404 Q 475 394 492 404" fill="none" stroke="#2C3B66" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,320 @@
+# Wizard Castle Defence: the twelve wizards, the twelve baddies, and the
+# animal friends.
+#
+# RJC edits this file. The game reads every wizard's, baddie's, and friend's
+# name and picture from here, so a change here changes the game. The full
+# gameplay is in gameplay.md.
+#
+# How to edit:
+# - There is one [[wizard]] and one [[baddie]] for each times table, 1 to 12.
+# - "table" says which times table it belongs to. Please do not change it.
+# - Each [[friend]] is an animal friend the child can choose. Friends can be
+#   added, removed, or changed at any time.
+# - Names and pictures can be changed at any time, separately, including after
+#   the game is finished. Every name is spoken aloud: when a name changes, the
+#   game makes its new voice clip by itself the next time it starts.
+# - Pictures are in assets/images/wizards/, baddies/, and friends/. Each
+#   character is one picture, which the game moves by code (bobbing, waddling,
+#   squashing and stretching), so no animation frames are needed. Each baddie
+#   also has a "turned" picture of what a spell turns it into. Until the final
+#   art is ready, the game uses simple temporary pictures with the same file
+#   names.
+# - Short names with regular spelling are easiest to read. Avoid names that
+#   start with b, d, p, or q, which are easy to mix up.
+# - Keep the text plain: letters, numbers, spaces, and simple punctuation.
+# - The order of the levels is not set here. It is in gameplay.md for now, and
+#   will move to the tuning file (config/tuning.toml) in Stage 1.
+#
+# Levels, in order: 1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12.
+#
+# What the game uses:
+#   wizard: name, picture, and spell (a description used while the game is
+#           being made; it will not change once the game is finished).
+#   baddie: name, plural, picture, turns_into (spoken, for example "The troll
+#           turned into a frog!"), turns_into_picture, and status. "look" is a
+#           note for whoever draws the picture; the game does not use it.
+#   friend: kind (spoken, for example "You chose the cat!"), picture, and
+#           status. The game offers every friend whose status is "approved".
+#           "look" and "sound" are notes for whoever draws the picture and
+#           makes the sound; the game does not use them.
+#   status: "approved", "proposed" (waiting for RJC), or "rejected". RJC
+#           approved all twelve baddies. They will be checked again with
+#           children in the try-out and the full playtest (PLAN.md, Stages 7
+#           and 12), and so will the friends.
+
+
+# ---------------------------------------------------------------- Wizards ---
+
+[[wizard]]
+table = 1
+name = "Mo"
+picture = "wizard_01.png"
+spell = "A swirl of golden sparkles."
+
+[[wizard]]
+table = 2
+name = "Tam"
+picture = "wizard_02.png"
+spell = "An orange swirl that spins like a top."
+
+[[wizard]]
+table = 3
+name = "Kit"
+picture = "wizard_03.png"
+spell = "A whirl of green leaves."
+
+[[wizard]]
+table = 4
+name = "Zan"
+picture = "wizard_04.png"
+spell = "Purple rings that ripple outwards."
+
+[[wizard]]
+table = 5
+name = "Fen"
+picture = "wizard_05.png"
+spell = "A shower of teal raindrops."
+
+[[wizard]]
+table = 6
+name = "Vic"
+picture = "wizard_06.png"
+spell = "A breeze of pink petals."
+
+[[wizard]]
+table = 7
+name = "Nat"
+picture = "wizard_07.png"
+spell = "A flurry of snowflakes."
+
+[[wizard]]
+table = 8
+name = "Ash"
+picture = "wizard_08.png"
+spell = "A trail of silver stars."
+
+[[wizard]]
+table = 9
+name = "Lee"
+picture = "wizard_09.png"
+spell = "Musical notes that float and chime."
+
+[[wizard]]
+table = 10
+name = "Sky"
+picture = "wizard_10.png"
+spell = "A puff of soft feathers."
+
+[[wizard]]
+table = 11
+name = "Jo"
+picture = "wizard_11.png"
+spell = "Bouncing lime-coloured sparks."
+
+[[wizard]]
+table = 12
+name = "Rowan"
+picture = "wizard_12.png"
+spell = "Golden comets with long tails."
+
+
+# ---------------------------------------------------------------- Baddies ---
+# Baddies are silly, not scary. A spell turns them into something harmless,
+# and then they hop, float, or waddle away.
+
+[[baddie]]
+table = 1
+name = "puddle slime"
+plural = "puddle slimes"
+picture = "baddie_01.png"
+look = "A wobbly blob that leaves little puddles."
+turns_into = "a wobbly jelly"
+turns_into_picture = "baddie_01_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 2
+name = "troll"
+plural = "trolls"
+picture = "baddie_02.png"
+look = "Big feet, a lumpy nose, and a grumpy frown."
+turns_into = "a frog"
+turns_into_picture = "baddie_02_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 3
+name = "ogre"
+plural = "ogres"
+picture = "baddie_03.png"
+look = "Very tall and slow, with a tiny hat."
+turns_into = "a teddy bear"
+turns_into_picture = "baddie_03_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 4
+name = "gremlin"
+plural = "gremlins"
+picture = "baddie_04.png"
+look = "Small, with huge ears and a cheeky grin."
+turns_into = "a butterfly"
+turns_into_picture = "baddie_04_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 5
+name = "imp"
+plural = "imps"
+picture = "baddie_05.png"
+look = "Tiny and quick, with a curly tail."
+turns_into = "a dandelion puff"
+turns_into_picture = "baddie_05_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 6
+name = "grumpy griffin"
+plural = "grumpy griffins"
+picture = "baddie_06.png"
+look = "Half eagle, half lion, with ruffled feathers and a sulky face."
+turns_into = "a fluffy chick"
+turns_into_picture = "baddie_06_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 7
+name = "sea serpent"
+plural = "sea serpents"
+picture = "baddie_07.png"
+look = "A long wiggly body that bobs along, wearing a seaweed scarf."
+turns_into = "a rubber duck"
+turns_into_picture = "baddie_07_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 8
+name = "rock golem"
+plural = "rock golems"
+picture = "baddie_08.png"
+look = "A stack of mossy rocks that stomps along."
+turns_into = "a garden snail"
+turns_into_picture = "baddie_08_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 9
+name = "storm giant"
+plural = "storm giants"
+picture = "baddie_09.png"
+look = "Huge and puffy, with a small rain cloud over its head."
+turns_into = "a fluffy sheep"
+turns_into_picture = "baddie_09_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 10
+name = "goblin"
+plural = "goblins"
+picture = "baddie_10.png"
+look = "Pointy ears, a patched coat, and a sack over one shoulder."
+turns_into = "a hedgehog"
+turns_into_picture = "baddie_10_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 11
+name = "bog monster"
+plural = "bog monsters"
+picture = "baddie_11.png"
+look = "Covered in pond weed, with big blinking eyes."
+turns_into = "a tadpole"
+turns_into_picture = "baddie_11_turned.png"
+status = "approved"
+
+[[baddie]]
+table = 12
+name = "bad wizard"
+plural = "bad wizards"
+picture = "baddie_12.png"
+look = "A wizard whose spells have gone wrong, with a crooked hat."
+turns_into = "a good wizard, who waves and joins the castle"
+turns_into_picture = "baddie_12_turned.png"
+status = "approved"
+
+
+# ---------------------------------------------------------------- Friends ---
+# The child chooses one friend, who guides them through the whole game. The
+# first four are from the first plan. RJC asked for more in Prompt 5, and
+# approved all six of Claude's suggestions. Each sound is short, soft, and
+# never startling.
+
+[[friend]]
+kind = "cat"
+picture = "friend_cat.png"
+look = "A small, round ginger cat with cream paws and a long curly tail."
+sound = "A soft purr."
+status = "approved"
+
+[[friend]]
+kind = "bat"
+picture = "friend_bat.png"
+look = "A round, fluffy lavender fruit bat, wings folded like a cape."
+sound = "A tiny, happy squeak."
+status = "approved"
+
+[[friend]]
+kind = "baby dragon"
+picture = "friend_dragon.png"
+look = "A mint-green baby dragon with tiny wings and a curled tail. No fire."
+sound = "A little puff of warm air, like a happy sigh."
+status = "approved"
+
+[[friend]]
+kind = "owl"
+picture = "friend_owl.png"
+look = "A round owl with soft brown and cream feathers and big round eyes."
+sound = "A soft hoot."
+status = "approved"
+
+[[friend]]
+kind = "dog"
+picture = "friend_dog.png"
+look = "A sandy-gold puppy with long, floppy caramel ears and a wagging tail."
+sound = "A soft, happy woof."
+status = "approved"
+
+[[friend]]
+kind = "rabbit"
+picture = "friend_rabbit.png"
+look = "A soft grey rabbit with long ears and a fluffy cream tail."
+sound = "A quick, soft sniff-sniff."
+status = "approved"
+
+[[friend]]
+kind = "unicorn"
+picture = "friend_unicorn.png"
+look = "A young cream unicorn with a golden horn and a pink and sky-blue mane."
+sound = "A soft twinkle of little bells."
+status = "approved"
+
+[[friend]]
+kind = "panda"
+picture = "friend_panda.png"
+look = "A round panda cub in cream and soft charcoal."
+sound = "A happy little munch."
+status = "approved"
+
+[[friend]]
+kind = "penguin"
+picture = "friend_penguin.png"
+look = "A small, round slate-blue and cream penguin with orange feet."
+sound = "A cheerful little honk."
+status = "approved"
+
+[[friend]]
+kind = "elephant"
+picture = "friend_elephant.png"
+look = "A young blue-grey elephant with big round ears and a curled-up trunk."
+sound = "A gentle, quiet trumpet."
+status = "approved"

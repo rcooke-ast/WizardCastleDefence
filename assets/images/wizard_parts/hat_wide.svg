@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hat_wide_cone" d="M 336 292 C 372 236 414 160 478 108 C 500 92 530 90 550 106 C 622 160 668 236 704 296 C 600 332 440 330 336 292 Z"/>
+    <clipPath id="hat_wide_cone_clip"><use xlink:href="#hat_wide_cone"/></clipPath>
+    <path id="hat_wide_band" d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z"/>
+    <clipPath id="hat_wide_band_clip"><use xlink:href="#hat_wide_band"/></clipPath>
+    <path id="hat_wide_brim" d="M 262 336 C 214 318 176 304 138 318 C 100 322 86 278 118 256 C 164 232 210 250 262 270 C 350 300 660 298 760 264 C 812 244 852 222 906 240 C 944 258 934 304 896 306 C 856 296 822 314 776 332 C 660 372 370 374 262 336 Z"/>
+    <clipPath id="hat_wide_brim_clip"><use xlink:href="#hat_wide_brim"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hat">
+    <g transform="translate(0 -24)">
+    <g clip-path="url(#hat_wide_cone_clip)"><use xlink:href="#hat_wide_cone" fill="#33877D"/><use xlink:href="#hat_wide_cone" fill="#4DB3A6" transform="translate(-18 -18)"/></g>
+    <path d="M 336 292 C 372 236 414 160 478 108 C 500 92 530 90 550 106 C 622 160 668 236 704 296 C 600 332 440 330 336 292 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_wide_band_clip)"><use xlink:href="#hat_wide_band" fill="#C68F2E"/><use xlink:href="#hat_wide_band" fill="#F0BB4C" transform="translate(-10 -14)"/></g>
+    <path d="M 326 294 C 334 268 340 252 348 234 C 450 266 590 264 686 232 C 696 252 704 274 710 296 C 604 334 432 332 326 294 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g clip-path="url(#hat_wide_brim_clip)"><use xlink:href="#hat_wide_brim" fill="#33877D"/><use xlink:href="#hat_wide_brim" fill="#4DB3A6" transform="translate(-10 -18)"/></g>
+    <path d="M 262 336 C 214 318 176 304 138 318 C 100 322 86 278 118 256 C 164 232 210 250 262 270 C 350 300 660 298 760 264 C 812 244 852 222 906 240 C 944 258 934 304 896 306 C 856 296 822 314 776 332 C 660 372 370 374 262 336 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="emblem_spot" cx="514" cy="190" r="65" fill="none" stroke="none"/>
+    </g>
+  </g>
+  </g>
+</svg>

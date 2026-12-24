@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="farArm" d="M 776 580 C 832 610 872 650 888 678 C 926 694 934 750 898 770 C 858 786 816 770 812 730 C 810 680 796 670 770 640 Z"/>
+    <clipPath id="farArmClip"><use xlink:href="#farArm"/></clipPath>
+    <path id="farSleeve" d="M 740 500 C 806 510 866 574 888 640 C 862 664 816 674 780 666 Z"/>
+    <clipPath id="farSleeveClip"><use xlink:href="#farSleeve"/></clipPath>
+    <path id="farFoot" d="M 629 678 C 629 738 629 768 619 790 C 580 810 561 862 571 900 C 580 928 606 934 636 934 L 863 934 C 902 942 930 926 927 900 C 955 882 946 838 914 838 C 906 802 863 798 844 820 C 800 816 758 800 747 762 L 747 678 Z"/>
+    <clipPath id="farFootClip"><use xlink:href="#farFoot"/></clipPath>
+    <path id="nearFoot" d="M 291 700 C 291 760 291 790 280 812 C 240 832 221 884 231 922 C 240 950 267 956 298 956 L 530 956 C 570 964 599 948 595 922 C 624 904 615 860 582 860 C 573 824 530 820 510 842 C 465 838 422 822 411 784 L 411 700 Z"/>
+    <clipPath id="nearFootClip"><use xlink:href="#nearFoot"/></clipPath>
+    <path id="tunic" d="M 306 480 C 262 540 236 640 234 742 C 250 766 290 770 314 752 C 338 786 398 790 428 762 C 456 796 524 798 554 766 C 586 794 652 792 680 760 C 706 782 764 780 786 750 C 810 760 842 746 846 722 C 848 630 812 540 764 480 Z"/>
+    <clipPath id="tunicClip"><use xlink:href="#tunic"/></clipPath>
+    <path id="nearArm" d="M 214 620 C 186 668 148 688 142 710 C 102 726 88 784 124 814 C 164 840 234 830 250 788 C 260 760 252 740 242 726 C 260 694 300 670 322 632 Z"/>
+    <clipPath id="nearArmClip"><use xlink:href="#nearArm"/></clipPath>
+    <path id="nearSleeve" d="M 344 490 C 268 500 206 566 180 646 C 216 682 288 690 340 668 C 366 610 380 540 372 486 Z"/>
+    <clipPath id="nearSleeveClip"><use xlink:href="#nearSleeve"/></clipPath>
+    <path id="ear" d="M 340 330 C 300 262 214 250 184 292 C 160 336 214 410 326 424 Z"/>
+    <clipPath id="earClip"><use xlink:href="#ear"/></clipPath>
+    <path id="head" d="M 318 326 C 322 236 420 180 548 180 C 686 180 780 236 794 324 C 800 374 822 402 818 452 C 806 526 700 554 560 554 C 410 554 290 528 282 448 C 278 398 314 374 318 326 Z"/>
+    <clipPath id="headClip"><use xlink:href="#head"/></clipPath>
+    <path id="hair" d="M 428 214 C 384 206 330 200 296 168 C 276 144 292 116 324 122 C 354 130 380 132 400 128 C 380 98 384 62 408 46 C 430 32 452 44 460 68 C 468 92 480 106 494 110 C 508 74 544 42 590 32 C 618 28 632 50 614 72 C 598 90 592 106 594 118 C 624 104 664 104 690 124 C 710 142 694 168 668 168 C 642 170 626 188 614 212 C 594 226 568 224 552 210 C 536 230 502 230 486 212 C 470 228 446 226 428 214 Z"/>
+    <clipPath id="hairClip"><use xlink:href="#hair"/></clipPath>
+    <clipPath id="farEye"><ellipse cx="688" cy="334" rx="60" ry="72"/></clipPath>
+    <clipPath id="nearEye"><ellipse cx="538" cy="338" rx="80" ry="82"/></clipPath>
+    <path id="nose" d="M 640 442 C 636 396 672 370 710 378 C 732 356 784 366 792 402 C 836 406 850 456 822 484 C 812 520 762 528 736 510 C 698 524 648 498 640 442 Z"/>
+    <clipPath id="noseClip"><use xlink:href="#nose"/></clipPath>
+  </defs>
+  <g transform="translate(-14 18)">
+    <g id="farArmGroup">
+      <g clip-path="url(#farArmClip)">
+        <use xlink:href="#farArm" fill="#7AAE52"/>
+        <use xlink:href="#farArm" fill="#A6D475" transform="translate(-16 -20)"/>
+        
+      </g>
+      <use xlink:href="#farArm" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <g id="farSleeveGroup">
+      <g clip-path="url(#farSleeveClip)">
+        <use xlink:href="#farSleeve" fill="#5277BC"/>
+        <use xlink:href="#farSleeve" fill="#6F97DB" transform="translate(-24 -26)"/>
+        
+      </g>
+      <use xlink:href="#farSleeve" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <g id="farFootGroup">
+      <g clip-path="url(#farFootClip)">
+        <use xlink:href="#farFoot" fill="#7AAE52"/>
+        <use xlink:href="#farFoot" fill="#A6D475" transform="translate(-12 -24)"/>
+        
+      </g>
+      <use xlink:href="#farFoot" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <path d="M 914 838 C 900 840 890 846 883 854" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 927 900 C 913 900 900 896 890 890" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="nearFootGroup">
+      <g clip-path="url(#nearFootClip)">
+        <use xlink:href="#nearFoot" fill="#7AAE52"/>
+        <use xlink:href="#nearFoot" fill="#A6D475" transform="translate(-12 -24)"/>
+        
+      </g>
+      <use xlink:href="#nearFoot" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <path d="M 582 860 C 568 862 557 868 550 876" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 595 922 C 581 922 568 918 557 912" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="tunicGroup">
+      <g clip-path="url(#tunicClip)">
+        <use xlink:href="#tunic" fill="#5277BC"/>
+        <use xlink:href="#tunic" fill="#6F97DB" transform="translate(-28 -26)"/>
+        <g transform="rotate(-8 492 654)"><rect x="434" y="602" width="116" height="104" rx="16" fill="#F3CF85"/></g><g transform="rotate(9 716 668)"><rect x="669" y="625" width="94" height="86" rx="16" fill="#F0A894"/></g>
+      </g>
+      <use xlink:href="#tunic" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <path transform="rotate(-8 492 654)" d="M 445 625.92 H 423 M 460.68 613 V 591 M 445 682.08 H 423 M 523.32 613 V 591 M 539 625.92 H 561 M 460.68 695 V 717 M 539 682.08 H 561 M 523.32 695 V 717" fill="none" stroke="#2C3B66" stroke-width="13" stroke-linecap="round"/><path transform="rotate(9 716 668)" d="M 680 644.78 H 658 M 690.62 636 V 614 M 680 691.22 H 658 M 741.38 636 V 614 M 752 644.78 H 774 M 690.62 700 V 722 M 752 691.22 H 774 M 741.38 700 V 722" fill="none" stroke="#2C3B66" stroke-width="13" stroke-linecap="round"/>
+    <g id="nearArmGroup">
+      <g clip-path="url(#nearArmClip)">
+        <use xlink:href="#nearArm" fill="#7AAE52"/>
+        <use xlink:href="#nearArm" fill="#A6D475" transform="translate(-18 -22)"/>
+        
+      </g>
+      <use xlink:href="#nearArm" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <path d="M 160 826 C 158 812 160 802 164 792" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 204 824 C 204 810 206 800 210 792" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="nearSleeveGroup">
+      <g clip-path="url(#nearSleeveClip)">
+        <use xlink:href="#nearSleeve" fill="#5277BC"/>
+        <use xlink:href="#nearSleeve" fill="#6F97DB" transform="translate(-24 -26)"/>
+        
+      </g>
+      <use xlink:href="#nearSleeve" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <g id="earGroup">
+      <g clip-path="url(#earClip)">
+        <use xlink:href="#ear" fill="#7AAE52"/>
+        <use xlink:href="#ear" fill="#A6D475" transform="translate(-14 -18)"/>
+        
+      </g>
+      <use xlink:href="#ear" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <path d="M 234 318 C 252 324 270 336 284 352" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="headGroup">
+      <g clip-path="url(#headClip)">
+        <use xlink:href="#head" fill="#7AAE52"/>
+        <use xlink:href="#head" fill="#A6D475" transform="translate(-26 -28)"/>
+        
+      </g>
+      <use xlink:href="#head" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <g id="hairGroup">
+      <g clip-path="url(#hairClip)">
+        <use xlink:href="#hair" fill="#825AB0"/>
+        <use xlink:href="#hair" fill="#A47BD0" transform="translate(-16 -20)"/>
+        
+      </g>
+      <use xlink:href="#hair" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+    <g clip-path="url(#farEye)">
+      <rect x="598" y="244" width="180" height="180" fill="#E3DCCB"/>
+      <ellipse cx="679" cy="325" rx="60" ry="72" fill="#FBF3E0"/>
+      <ellipse cx="704" cy="342" rx="34" ry="37" fill="#2C3B66"/>
+      <circle cx="691" cy="328" r="12" fill="#FBF3E0"/>
+      <path d="M 598 234 H 778 V 294 L 598 298 Z" fill="#7AAE52"/>
+      <path d="M 598 298 L 778 294" stroke="#2C3B66" stroke-width="22"/>
+    </g>
+    <ellipse cx="688" cy="334" rx="60" ry="72" fill="none" stroke="#2C3B66" stroke-width="22"/>
+    <g clip-path="url(#nearEye)">
+      <rect x="448" y="248" width="180" height="180" fill="#E3DCCB"/>
+      <ellipse cx="529" cy="329" rx="80" ry="82" fill="#FBF3E0"/>
+      <ellipse cx="562" cy="350" rx="40" ry="43" fill="#2C3B66"/>
+      <circle cx="549" cy="336" r="12" fill="#FBF3E0"/>
+      <path d="M 448 238 H 628 V 300 L 448 294 Z" fill="#7AAE52"/>
+      <path d="M 448 294 L 628 300" stroke="#2C3B66" stroke-width="22"/>
+    </g>
+    <ellipse cx="538" cy="338" rx="80" ry="82" fill="none" stroke="#2C3B66" stroke-width="22"/>
+    <path d="M 470 512 C 496 474 572 472 606 502" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="noseGroup">
+      <g clip-path="url(#noseClip)">
+        <use xlink:href="#nose" fill="#97BC58"/>
+        <use xlink:href="#nose" fill="#C6E084" transform="translate(-16 -20)"/>
+        <ellipse cx="692" cy="416" rx="22" ry="13" fill="#E6F2BC" transform="rotate(-30 686 398)"/>
+      </g>
+      <use xlink:href="#nose" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

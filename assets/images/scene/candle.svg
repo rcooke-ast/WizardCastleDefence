@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="768" viewBox="0 0 256 768">
+  <defs>
+    <clipPath id="candle_cut"><rect x="0" y="-60" width="256" height="724"/></clipPath>
+    <path id="candle_wax" d="M 80 668 L 80 222 C 80 210 86 204 98 204 L 158 204 C 170 204 176 210 176 222 L 176 668 Z"/>
+    <clipPath id="candle_wax_clip"><use xlink:href="#candle_wax"/></clipPath>
+    <path id="candle_dish" d="M 22 688 C 22 672 72 662 128 662 C 184 662 234 672 234 688 C 234 724 194 748 128 748 C 62 748 22 724 22 688 Z"/>
+    <clipPath id="candle_dish_clip"><use xlink:href="#candle_dish"/></clipPath>
+    <path id="candle_cup" d="M 64 634 C 64 626 70 622 78 622 L 178 622 C 186 622 192 626 192 634 L 184 690 C 182 702 160 706 128 706 C 96 706 74 702 72 690 Z"/>
+    <clipPath id="candle_cup_clip"><use xlink:href="#candle_cup"/></clipPath>
+    <path id="candle_fire" d="M 128 18 C 138 56 190 86 190 130 C 190 162 162 182 128 182 C 94 182 66 162 66 130 C 66 86 118 56 128 18 Z"/>
+    <clipPath id="candle_fire_clip"><use xlink:href="#candle_fire"/></clipPath>
+  </defs>
+  <g clip-path="url(#candle_cut)">
+  <g id="candle_body">
+  <g clip-path="url(#candle_wax_clip)"><use xlink:href="#candle_wax" fill="#E6D6B4"/><use xlink:href="#candle_wax" fill="#FBF3E0" transform="translate(-22 0)"/></g>
+  <path d="M 80 668 L 80 222 C 80 210 86 204 98 204 L 158 204 C 170 204 176 210 176 222 L 176 668 Z" fill="none" stroke="#2C3B66" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <g id="candle_holder">
+  <g clip-path="url(#candle_dish_clip)"><use xlink:href="#candle_dish" fill="#7B95C6"/><use xlink:href="#candle_dish" fill="#A9BFE4" transform="translate(-12 -14)"/></g>
+  <path d="M 22 688 C 22 672 72 662 128 662 C 184 662 234 672 234 688 C 234 724 194 748 128 748 C 62 748 22 724 22 688 Z" fill="none" stroke="#2C3B66" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#candle_cup_clip)"><use xlink:href="#candle_cup" fill="#7B95C6"/><use xlink:href="#candle_cup" fill="#A9BFE4" transform="translate(-12 -8)"/></g>
+  <path d="M 64 634 C 64 626 70 622 78 622 L 178 622 C 186 622 192 626 192 634 L 184 690 C 182 702 160 706 128 706 C 96 706 74 702 72 690 Z" fill="none" stroke="#2C3B66" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="candle_flame">
+  <path d="M 128 202 L 128 168" fill="none" stroke="#2C3B66" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#candle_fire_clip)"><use xlink:href="#candle_fire" fill="#EDB750"/><use xlink:href="#candle_fire" fill="#FBDC85" transform="translate(-10 -8)"/><path d="M 124 82 C 131 104 156 116 156 140 C 156 160 142 168 124 168 C 106 168 92 160 92 140 C 92 116 117 104 124 82 Z" fill="#FDF0C6"/></g>
+  <path d="M 128 18 C 138 56 190 86 190 130 C 190 162 162 182 128 182 C 94 182 66 162 66 130 C 66 86 118 56 128 18 Z" fill="none" stroke="#2C3B66" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

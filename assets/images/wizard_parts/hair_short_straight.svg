@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="hair_short_straight_bob" d="M 288 556 C 276 500 276 440 288 400 C 306 320 400 272 524 272 C 656 272 742 322 762 400 C 774 444 774 504 762 556 C 736 568 706 568 680 558 C 672 520 668 440 652 362 C 560 350 446 350 354 366 C 340 440 338 510 346 558 C 332 568 308 566 288 556 Z"/>
+    <clipPath id="hair_short_straight_bob_clip"><use xlink:href="#hair_short_straight_bob"/></clipPath>
+  </defs>
+  <g transform="translate(77 4)">
+  <g id="hair_back"></g>
+  <g id="hair_front">
+    <g clip-path="url(#hair_short_straight_bob_clip)"><use xlink:href="#hair_short_straight_bob" fill="#543842"/><use xlink:href="#hair_short_straight_bob" fill="#71505A" transform="translate(-10 -12)"/><path d="M 426 356 C 428 332 434 316 444 304" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 510 350 C 510 326 514 312 518 300" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 592 354 C 590 330 586 314 580 302" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 312 566 C 306 520 306 470 314 430" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M 726 566 C 734 520 734 470 724 424" fill="none" stroke="#543842" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path d="M 288 556 C 276 500 276 440 288 400 C 306 320 400 272 524 272 C 656 272 742 322 762 400 C 774 444 774 504 762 556 C 736 568 706 568 680 558 C 672 520 668 440 652 362 C 560 350 446 350 354 366 C 340 440 338 510 346 558 C 332 568 308 566 288 556 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

@@ -4,20 +4,21 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** fifth draft, 23 December 2026, updated in Prompt 5. It follows a question
-session in Prompts 1 and 2, RJC's answers in Prompts 1 to 3, and RJC's requests in Prompts
-4 and 5. Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's
-proposals for RJC to change. Eight queries are open, about the wizard pictures and the
-animal friends (see "Queries").
+**Status:** seventh draft, 24 December 2026, updated in Prompt 7. It follows question
+sessions in Prompts 1, 2, and 7, and RJC's answers and requests in Prompts 1 to 7. Items
+under "Decided so far" are agreed. Smaller details elsewhere are Claude's proposals for RJC
+to change. No queries are open. New ones go in "Queries", near the end of this file, just
+before "Record of RJC's answers", each with its own heading.
 
 ## The game in a few sentences
 
-Baddies are marching on the castle. The child's own wizard stands at the castle gate inside
-a magic shield, and each times table has a wizard who is especially good at beating one
-kind of baddie. Before each battle, the child charges the shield by learning facts and
-charges the wands by remembering them. Then the child places the level's wizard beside the
-path and watches both wizards' spells turn the baddies into frogs, ducks, and other silly
-things. Learning a new table brings a new wizard and a new kind of baddie.
+Baddies are marching on the castle. One magic shield covers the castle and its wizards:
+the child's own wizard at the gate, and the wizard of each times table, who is especially
+good at beating one kind of baddie. Before each battle, the child charges the shield by
+learning facts and charges the wands by remembering them. Then the child places the
+level's wizard on a stone spot inside the shield and watches both wizards' spells turn the
+baddies into frogs, ducks, and other silly things. Learning a new table brings a new wizard
+and a new kind of baddie.
 
 ## Decided so far
 
@@ -53,17 +54,19 @@ things. Learning a new table brings a new wizard and a new kind of baddie.
 
 **The battle**
 
-- The child's own wizard stands at the castle gate, at the centre of the battle, and casts
-  the same spell as the level's wizard. The child places only the level's wizard (and the
-  returning wizard in a mixed battle). All the wands fill from the same wand round.
+- **One shield** covers the castle and every wizard (RJC, Prompt 6). The child's own
+  wizard stands at the castle gate and casts the same spell as the level's wizard. The
+  child places only the level's wizard (and the returning wizard in a mixed battle), on a
+  stone spot inside the shield. All the wands fill from the same wand round.
 - Earlier wizards do not help in later levels, with one exception: **mixed battles**. From
   level 3, every level has at least one mixed battle, and about one battle in three is
   mixed. A mixed battle brings an earlier kind of baddie as well ("The gremlins have
   invited some ogres!"), and that baddie's wizard comes back to deal with them. The earlier table is the one the heatmap shows needs the most practice. Its facts
   are re-taught in the shield round and repeated in the wand round. All the wizards share
   one wand charge.
-- Each time a baddie bumps the shield, the shield shrinks a little. When it gets close to
-  the wizards, the battle pauses and the child charges the shield and the wands again.
+- Each time a baddie bumps the shield, the shield shrinks a little, from the side facing
+  the forest, so it always covers the castle. When it gets close to the wizards, the battle
+  pauses and the child charges the shield and the wands again.
   This is the only thing that pauses a battle. Baddies still on the field stay, and when
   the battle starts again the shield grows back and pushes them away.
 - A battle is never lost. Over time the baddies should wear the shield down, and wave
@@ -82,24 +85,29 @@ things. Learning a new table brings a new wizard and a new kind of baddie.
 - There are twelve good wizards and twelve kinds of baddie. Their names and pictures come
   from `config/characters.toml`, which RJC edits, and either can be changed at any time
   without the other. Each character is one picture that the game moves by code, and each
-  baddie also has a picture of what it turns into. RJC has made all 24 baddie pictures and
-  all 28 wizard parts with an image tool, from Claude's briefs. RJC has approved the
-  baddies, to be checked again with children.
+  baddie also has a picture of what it turns into. RJC has made every picture in Claude's
+  briefs with an image tool (Prompt 6). RJC has approved the baddies and the friends, to
+  be checked again with children.
 - Every wizard, including the child's own, is built from parts drawn in the same style as
   the baddies, like a paper doll (RJC, Prompt 4). Claude checked that RJC's parts all line
-  up (Prompt 5). See "Wizard pictures, built from parts".
+  up (Prompts 5 and 6). The game sets each wizard's colours, height, and build, so each
+  part is drawn only once (agreed in Prompt 7). See "Wizard pictures, built from parts".
+- The twelve wizards have simple temporary pictures for now. Once the wizard designer
+  works (Stage 8), RJC chooses each wizard's parts (RJC, Prompt 7). They are kept in
+  `config/characters.toml`, so they can be adjusted after children's feedback.
 - The numbers that set the game's pace go in one tuning file, `config/tuning.toml`, so RJC
   can adjust them without changing code (see "Numbers to tune").
 - Everything is spoken. Every screen has a speaker button, always in the same place, that
   repeats the spoken words whenever the child presses it.
-- The child chooses an animal friend, from up to ten, who guides them through the whole
-  game, and designs and names their own wizard. The child can change the wizard's look at
-  any time with the magic mirror (RJC, Prompt 5). There is no gender choice, and no
-  pronouns are needed.
+- The child chooses one of ten animal friends, who guides them through the whole
+  game, and designs and names their own wizard. The child can change the wizard's look,
+  the friend, and the names at any time with the magic mirror (RJC, Prompts 5 and 7).
+  Every player is called a wizard. There is no gender choice, and no pronouns are needed.
 - The spell book is the one place progress is shown. There are no wizard stars, coins,
   shops, scores, leaderboards, lives, or speed bonuses.
 - There is no separate warm-up or free play. The child can stop after any battle. School
-  check practice is a separate mode: optional, off by default, and named neutrally.
+  check practice is a separate mode: optional, off by default, and named neutrally. It is
+  a calm practice battle, with the child's own wizard alone (RJC, Prompt 7).
 - A grown-ups area sits behind a simple 4-digit passcode that RJC sets in the tuning file.
 - Division opens once the spell book is full and every fact has been remembered on a later
   day. A grown-up can open it sooner.
@@ -113,7 +121,7 @@ Each level repeats these steps until it ends.
 1. **Charge the shield.** A shield round teaches new facts and re-teaches shaky ones.
 2. **Charge the wands.** A wand round asks the same facts again from memory, plus a few
    from the round before. Then the child chooses an upgrade.
-3. **Place the wizard.** The child puts the level's wizard on a spot beside the path.
+3. **Place the wizard.** The child puts the level's wizard on a spot inside the shield.
 4. **Watch the battle.** It runs until the shield shrinks close to the wizards, or until
    every baddie in the wave is beaten.
 
@@ -132,7 +140,7 @@ and Back always works.
 1. **Title screen.** The castle, with the game's name read aloud and one big Play button.
 2. **Who is playing?** A picture of each child's wizard, plus a "new player" picture. No
    typing and no reading are needed.
-3. **Choose a friend.** Up to ten animal friends, shown as large pictures in two rows (see
+3. **Choose a friend.** The ten animal friends, shown as large pictures in two rows (see
    "The animal friends"). Pointing at one says its name and plays its short sound, and
    "pick for me" is there too. The friend is the child's guide for the whole game: the
    friend gives instructions, help, and cheers.
@@ -140,16 +148,17 @@ and Back always works.
    (including head coverings), hair colour, height, build, robe colour, hat, and extras (a
    beard, glasses, a hearing aid, a wheelchair). Each choice is shown as pictures of the
    child's own wizard, never as words. Every step starts with a choice already made, so
-   the child can press "That's me!" and finish at any step. A "pick for me" button is
-   always there. Nothing is tied to a gender. See "Wizard pictures, built from parts".
+   the child can press "That's me!" and finish at any step. A "pick for me" button (the
+   dice picture, which RJC called "Random") is always there. Nothing is tied to a gender.
+   RJC agreed the eight steps in Prompt 7. See "Wizard pictures, built from parts".
 5. **Names.** Pick a name for the wizard and the friend from a spoken list of pictures, or
    type one. Typed names are never corrected.
 6. **The story.** Three short spoken pictures: the castle, the baddies, and "the wizards
    need your help". The child can skip this.
 7. **First level.** The 1 times table level teaches each step, one at a time.
 
-The child can change their wizard's look at any time with the magic mirror (see "Coming
-back"), and the names too.
+The child can change their wizard's look, their friend, and the names at any time with
+the magic mirror (see "Coming back").
 
 ## Coming back
 
@@ -164,6 +173,8 @@ back"), and the names too.
   like. "That's me!" keeps the changes, and Back leaves the wizard as it was. The new look
   shows straight away everywhere: in battle, on the castle map, and on the "Who is
   playing?" screen.
+- The mirror also lets the child choose a different friend, or change the wizard's or the
+  friend's name (RJC, Prompt 7). A new friend says hello, and nothing else changes.
 - The mirror is also in the settings, which are on every screen, so the child can reach it
   at any time. Opening it during a round or a battle pauses it, and the child carries on
   exactly where they were. There is no mirror button on the round and battle screens
@@ -177,10 +188,10 @@ back"), and the names too.
 
 The child chooses one friend, who guides them through the whole game: the friend gives the
 instructions, the help, and the cheers. RJC asked for more than four friends, up to ten
-(Prompt 5). The list is in `config/characters.toml`, where RJC can add, remove, or change a
-friend at any time, and the game offers every friend marked "approved". The six new friends
-are marked "proposed" until RJC agrees them (query 6). Their pictures are in
-`assets/images/friends/`, made from the briefs in `assets/art_prompts/friends/`.
+(Prompt 5), and approved all ten on Claude's list. The list is in `config/characters.toml`,
+where RJC can add, remove, or change a friend at any time, and the game offers every friend
+marked "approved". RJC made their pictures (Prompt 6), which are in
+`assets/images/friends/`, from the briefs in `assets/art_prompts/friends/`.
 
 | Friend | Look | Sound |
 |---|---|---|
@@ -188,14 +199,14 @@ are marked "proposed" until RJC agrees them (query 6). Their pictures are in
 | Bat | Lavender and fluffy, with its wings folded like a cape | A tiny, happy squeak |
 | Baby dragon | Mint green, with tiny wings, and no fire | A little puff of warm air |
 | Owl | Soft brown and cream, with big round eyes | A soft hoot |
-| Dog (new) | A sandy-gold puppy with long, floppy ears | A soft, happy woof |
-| Rabbit (new) | Soft grey, with long ears and a fluffy tail | A quick, soft sniff-sniff |
-| Unicorn (new) | Cream, with a golden horn and a pink and sky-blue mane | A soft twinkle of little bells |
-| Panda (new) | A round cub in cream and soft charcoal | A happy little munch |
-| Penguin (new) | Slate blue and cream, with orange feet | A cheerful little honk |
-| Elephant (new) | Blue-grey, with big round ears and a curled-up trunk | A gentle, quiet trumpet |
+| Dog | A sandy-gold puppy with long, floppy ears | A soft, happy woof |
+| Rabbit | Soft grey, with long ears and a fluffy tail | A quick, soft sniff-sniff |
+| Unicorn | Cream, with a golden horn and a pink and sky-blue mane | A soft twinkle of little bells |
+| Panda | A round cub in cream and soft charcoal | A happy little munch |
+| Penguin | Slate blue and cream, with orange feet | A cheerful little honk |
+| Elephant | Blue-grey, with big round ears and a curled-up trunk | A gentle, quiet trumpet |
 
-How the six new friends were chosen:
+How the six friends added in Prompt 5 were chosen:
 
 - Animals that children aged 6 to 12 are most fond of: two pets (the dog and the rabbit),
   three favourite wild animals (the panda, the penguin, and the elephant), and one more
@@ -212,7 +223,7 @@ How the six new friends were chosen:
 
 Ten pictures is a lot to choose from for a child with ADHD. The pictures are large, each
 friend says its own name, "pick for me" is always there, and the friend can be changed
-later (query 7), so the choice never feels final.
+later with the magic mirror, so the choice never feels final.
 
 ## Levels: the twelve wizards and baddies
 
@@ -251,22 +262,25 @@ rounds still teach new facts. That makes about 50 battles in the whole game.
   ideas from children, and the game reads every wizard's and baddie's name and picture
   from it. Names and pictures can be changed at any time, separately, including after the
   game is finished. When a name changes, the game makes its new voice clip by itself.
-- The pictures are in `assets/images/`, in a folder for each kind. `wizards/` has
-  `wizard_01.png` (the 1 times table) to `wizard_12.png`. `baddies/` has `baddie_01.png` to
-  `baddie_12.png`, and `baddie_01_turned.png` to `baddie_12_turned.png`, showing what each
-  baddie turns into. `friends/` has the animal friends, and `wizard_parts/`, `scene/`,
-  `effects/`, and `icons/` have the rest. Claude makes simple temporary pictures so the
-  game works before the final art is ready. RJC provides the final art, and has made all 24
-  baddie pictures, `wizard_01`, and the 28 wizard parts.
+- The pictures are in `assets/images/`, in a folder for each kind. `baddies/` has
+  `baddie_01.png` to `baddie_12.png`, and `baddie_01_turned.png` to `baddie_12_turned.png`,
+  showing what each baddie turns into. `friends/` has the animal friends, and
+  `wizard_parts/`, `scene/`, `effects/`, and `icons/` have the rest. The twelve wizards are
+  built from the parts as the game runs (see "Wizard pictures, built from parts"). RJC
+  provides the final art, and has made every picture in the briefs (Prompt 6). Claude makes
+  simple temporary pictures for anything still missing, so the game always works.
 - **Picture briefs.** `assets/art_prompts/` has a plain-text brief for every picture the
   game needs, for RJC to paste into an image tool such as Claude online, with a
   `README.txt` on the order and how to use them. There are briefs for the 24 baddie
-  pictures and the 28 wizard parts (both done), the half-moon glasses, the ten friends, the
-  scenery, the effects (sparks, bubbles, the shield, and each wizard's spell symbol), and
-  the button pictures. Each turned picture keeps one feature of its baddie (the troll's
-  tuft of purple hair stays on the frog), so children can see it is the same creature,
-  changed. A picture that arrives as an SVG drawing, or on a plain magenta background, is
-  turned into a PNG with a transparent background by a small tool.
+  pictures, the 29 wizard parts, the ten friends, the scenery, the effects (sparks,
+  bubbles, the shield, and each wizard's spell symbol), and the button pictures, and RJC
+  has made them all. RJC drew Mo's spell symbol (`spell_01`) a second time in Prompt 6,
+  because the first one looked like the moon on the child's hat when it was small. Each
+  turned picture keeps one
+  feature of its baddie (the troll's tuft of purple hair stays on the frog), so children
+  can see it is the same creature, changed. A picture that arrives as an SVG drawing, or on
+  a plain magenta background, is turned into a PNG with a transparent background by a
+  small tool.
 - **One picture each, moved by code.** The game makes each picture bob, waddle, sway, or
   squash and stretch, and a beaten baddie changes into its turned picture with a soft
   puff. With reduce motion on, the movement is smaller. Claude cannot draw new poses of
@@ -292,18 +306,18 @@ wizards of the times tables are made from the same parts.
   up when stacked: the body, then the hair, a hat, a wand, and any extras, in a fixed
   order. `assets/art_prompts/wizard_parts/wizard_template.svg` is RJC's `wizard_01.svg`
   split into named layers, with the drawing unchanged. The briefs in that folder describe
-  each part, starting with a bald `wizard_base.svg`. RJC made all 28 parts (Prompt 5),
-  which are in `assets/images/wizard_parts/`. Claude stacked each one on `wizard_base.svg`,
-  with and without a hat, and they all line up
+  each part, starting with a bald `wizard_base.svg`. RJC made 28 parts in Prompt 5 and the
+  half-moon glasses in Prompt 6, and they are in `assets/images/wizard_parts/`. Claude
+  stacked each one on `wizard_base.svg`, with and without a hat, and they all line up
   (`assets/art_prompts/wizard_parts/check_parts.png`).
-- **The game sets colours, height, and build** (query 1). Each part uses fixed key
+- **The game sets colours, height, and build** (Prompt 7). Each part uses fixed key
   colours, which the game swaps for the child's choices, so one drawing of a hairstyle
   serves every hair colour, and skin tones and robe colours need no pictures at all. The
   game makes a wizard taller, shorter, or broader by stretching the body a little, while
   the head stays the same size. Claude tested both on `wizard_01` in Prompt 4, and they
   looked clean and natural.
 - **Skin tone:** about eight swatches, from light to deep, with no names. Every wizard has
-  the same friendly face (query 3).
+  the same friendly face (agreed in Prompt 7).
 - **Hair:** short, ponytail, or long, each straight, wavy, or curly (RJC's list), plus two
   puffs (from `wizard_01`), an afro, two plaits, very short hair, a headscarf, and a patka.
   Head coverings take the robe colour.
@@ -320,20 +334,22 @@ wizards of the times tables are made from the same parts.
   glasses (flat on top, RJC's idea in Prompt 5), a hearing aid, and a wheelchair. They are
   part of the wizard, never a problem to solve. The half-moon glasses have their flat tops
   level with the tops of the eyes: Claude tried them lower, across the eyes, and the wizard
-  looked sleepy. Query 8 suggests clear lenses for all the glasses, so the eyes stay
-  bright.
+  looked sleepy. All the glasses have clear lenses, so the eyes stay bright (Prompt 6).
 - **Spell symbols.** Each of the twelve wizards has one symbol, drawn from their spell
   in `config/characters.toml` (golden sparkles for the 1 times table wizard, a leaf for
   the 3 times table wizard, and so on). The game uses it on the wizard's hat and robe, on
   their tower on the castle map, and as the spell itself in battle.
-- **The twelve wizards** are designed with the same parts and saved as `wizard_01.png` to
-  `wizard_12.png` in `assets/images/wizards/`, so `config/characters.toml` stays as it is
-  (query 2).
+- **The twelve wizards** have simple temporary pictures for now. Once the wizard designer
+  works (Stage 8), RJC makes each of them with it and lists its parts and colours in that
+  stage's document. They are then kept in `config/characters.toml`, where RJC can change
+  them after children's feedback, and the game builds each wizard from them as it runs,
+  just as it builds the child's own wizard (RJC, Prompt 7).
 - **Changing the look later.** The magic mirror opens this same designer at any time (see
   "Coming back").
 - **Drawn by the game, not by an image tool:** the path across the field, the fireworks
   and glows, the rows of sparks in the help pictures (from one spark picture), the spell
-  book's grid, and the robe patterns.
+  book's grid, the robe patterns, and the big shield in battle (from RJC's shield
+  picture; see "The battle").
 - **SVG drawings.** pygame's own SVG loader cannot draw the shading in these pictures,
   because it uses clip paths. The game uses a small library, resvg, which draws them
   exactly, taking about 20 milliseconds for each wizard (tested in Prompt 4).
@@ -352,7 +368,7 @@ This is where new facts are taught. It follows RJC's design.
      disappears, and the child answers again.
 - If the child slips on step 3, the answer comes back at the top and they copy it again.
   There is never a buzzer, a red cross, or the word "wrong".
-- Each finished shield spell makes the shield around the castle gate grow. When the round
+- Each finished shield spell makes the shield over the castle grow. When the round
   is done, the friend says "You now have a protective shield! Now let's charge your
   wands!"
 - **Which facts:** up to 2 new facts (4 in the 1 times table level), then facts that needed
@@ -422,11 +438,16 @@ back sooner, later in the same session.
 
 ## Placing the wizard
 
-- The field has a path from the forest on the left to the castle on the right. The
-  child's own wizard stands at the castle gate, inside the shield, and does not move.
-- The level's wizard waits beside the field. The child clicks one of the round stone
-  **spots** beside the path to place them. A level starts with 3 spots, and later levels
-  have up to 6.
+- The field has a path from the forest on the left to the castle on the right. One magic
+  shield covers the castle and the ground in front of it, with every wizard inside (RJC,
+  Prompt 6). The child's own wizard stands at the castle gate and does not move.
+- The level's wizard waits by the castle. The child clicks one of the round stone
+  **spots** inside the shield to place them. A level starts with 3 spots, and from level 3,
+  when mixed battles start, there are 4 (agreed in Prompt 7).
+- Every spot stays inside the shield even when it is at its smallest, so the battle pauses
+  at the same moment wherever the wizard stands, and no spot is a wrong choice. The spots
+  are close together, so the choice changes the battle only a little: it gives the child a
+  say, and the battle balances itself anyway.
 - When a spot is highlighted, a soft glow on the path shows how far the wizard's spells
   will reach. There are no numbers.
 - Clicking another spot moves the wizard. Moving is always free. The keyboard can move
@@ -444,12 +465,20 @@ back sooner, later in the same session.
 - The battle is like a short film. The child does not need to do anything, and there are
   no questions and no maths on screen.
 - A **wave** of baddies walks slowly along the path. Both wizards cast spells by themselves
-  at baddies within reach, and their wands run down as they cast.
+  at baddies within reach, and their wands run down as they cast. Spells fly out through
+  the shield, but baddies cannot get in.
 - Each baddie has up to **three bubbles** over its head, and each spell pops one. When the
   last bubble pops, the baddie turns into something silly and hops away. There are no
   health bars and no numbers.
 - **A baddie that reaches the shield** bounces off and keeps trying. Each bump shrinks the
-  shield a little.
+  shield a little. It shrinks from the side facing the forest, so it always covers the
+  castle, and at its smallest there is still a clear gap between the baddies and the
+  nearest wizard.
+- **The game draws the shield** at whatever size it needs, with the shape and colours of
+  RJC's shield picture and a rim as thick as the characters' outlines. Its tint is a little
+  lighter than in the picture, because it covers much of the screen, and the wizards are
+  drawn in front of it so they stay bright. See
+  `assets/art_prompts/scene/check_shield_layout.png`.
 - **When the shield has shrunk close to the wizards,** the battle pauses gently and the
   friend says "We need to charge the shield!" The child charges the shield and the wands
   again. Baddies still on the field stay where they are. When the battle starts again, the
@@ -524,11 +553,28 @@ Practice for the multiplication tables check that Year 4 pupils in England take 
 - Pace choices: no timer, then 12 seconds, then 9 seconds, then 6 seconds, as in the real
   check. The child or an adult chooses. Time is shown as a calm, shrinking candle, with no
   ticking sound and no numbers counting down.
+- **A practice battle** (RJC, Prompt 7). The child's own wizard is the only wizard, with no
+  specialist wizards, and the child chooses which stone spot to stand on. The field, the
+  castle, and the shield are the same as in the levels.
+- For each question, one baddie walks out of the forest and stops in front of the shield.
+  Then the fact, the number pad, and the candle appear. The baddie waits: the candle is the
+  only timer, so nothing creeps closer while the child thinks.
+- The baddie is the kind from the level that teaches that fact. The 6s level comes before
+  the 7s, so `6 × 7` brings a grumpy griffin. If the child has not reached that level yet,
+  a baddie they have already met comes instead, so later baddies stay a surprise.
+- A right answer casts the spell that beats that baddie (here the child's wizard can cast
+  every wizard's spell), and it turns into its silly thing. If the answer is not right, or
+  the candle runs out, the baddie bumps the shield gently, shrugs, and wanders back to the
+  forest. The shield never shrinks in practice, and there is no "wrong" sound, so nothing
+  is lost.
+- The field stays still while a question is showing. The spell and the baddie's change
+  come after the answer, before the next question, so the movement never pulls attention
+  from the fact or uses up the child's time.
 - At the end, the child sees "Well done for finishing!" and the facts they answered in
   time, shown as stars, with no score out of 25. The grown-ups area shows the number
   correct and the time taken for each question.
-- It never affects the wands, the shield, rewards, unlocked levels, the spell book, or
-  saved progress.
+- It never affects the wands, the shield in the levels, rewards, unlocked levels, the
+  spell book, or saved progress.
 
 ## Settings and grown-ups
 
@@ -563,6 +609,7 @@ and this table only records the starting values.
 | Times each upgrade can be chosen in a level | 3 |
 | Battle length at normal speed | about 1 minute |
 | Baddies in a wave | 6 at first, then between 4 and 10 |
+| Stone spots inside the shield | 3, then 4 from level 3 |
 | How much each bump shrinks the shield | set in the battle stage |
 | Wait before the friend helps with an upgrade or placing | about 15 seconds, then 30 |
 | Pause long enough to be left out of answer speed | 30 seconds |
@@ -604,20 +651,28 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | A speaker button on every screen (RJC, Prompt 3) | Agreed |
 | Picture briefs for an image tool (RJC, Prompt 3) | Written for the 24 baddie pictures, which RJC has made |
 | Every wizard built from parts in the baddies' style (RJC, Prompt 4) | Agreed. Briefs written for 28 parts, with a layered template made from `wizard_01`. RJC made all 28 in Prompt 5 |
-| The game sets colours, height, and build, so each part is drawn once | Proposed in Prompt 4 (query 1) |
-| More hairstyles and head coverings, and skin tones as unnamed swatches | Proposed in Prompt 4 (query 3) |
-| Briefs for the friends, scenery, effects, and buttons (RJC, Prompt 4) | Written: 54 briefs |
-| A spell symbol for each wizard, used on the hat, robe, tower, and spell | Proposed in Prompt 4 |
+| The game sets colours, height, and build, so each part is drawn once | Agreed in Prompt 7 |
+| More hairstyles and head coverings, and skin tones as unnamed swatches | Agreed in Prompt 7 |
+| Briefs for the friends, scenery, effects, and buttons (RJC, Prompt 4) | Written: 54 briefs. RJC made them all in Prompt 6 |
+| A spell symbol for each wizard, used on the hat, robe, tower, and spell | Accepted: RJC made all twelve in Prompt 6 |
 | The path, fireworks, and glows drawn by the game | Proposed in Prompt 4 |
 | A folder for each kind of picture (RJC, Prompt 5) | Done: `wizards`, `baddies`, `friends`, `wizard_parts`, `scene`, `effects`, and `icons` |
-| Half-moon glasses (RJC, Prompt 5) | Agreed. Brief written, with the flat tops level with the tops of the eyes |
-| Changing the wizard at any time (RJC, Prompt 5) | Agreed: the magic mirror, on the castle map and in the settings |
-| Up to ten animal friends (RJC, Prompt 5) | Six more proposed (query 6) |
-| Clear lenses for all the glasses | Proposed in Prompt 5 (query 8) |
+| Half-moon glasses (RJC, Prompt 5) | Agreed, with the flat tops level with the tops of the eyes. RJC made them in Prompt 6 |
+| Changing the wizard at any time (RJC, Prompt 5) | Agreed: the magic mirror, on the castle map and in the settings. It changes the friend and the names too (Prompt 7) |
+| Up to ten animal friends (RJC, Prompt 5) | Agreed: RJC approved all ten and made their pictures |
+| Clear lenses for all the glasses | Agreed in Prompt 6, and done |
+| One shield over the castle and all the wizards (RJC, Prompt 6) | Agreed. The spots move inside it: 3, then 4 from level 3 (Prompt 7) |
+| Mo's spell symbol drawn again, so it does not look like the child's moon | Done by RJC in Prompt 6 |
+| Eight design steps, each with "That's me!" and "pick for me" | Agreed in Prompt 7 |
+| "Wizard" for everyone, with no gender choice | Agreed in Prompt 7, to check with children |
+| The twelve wizards' parts kept in `config/characters.toml` (RJC, Prompt 7) | Agreed. RJC chooses them in Stage 8 |
+| A practice battle in school check practice (RJC, Prompt 7) | Agreed: the baddie waits while the candle times, and a miss just wanders off |
 
 ## Ideas considered and left out
 
-- **Questions during the battle** would be a timer in disguise. RJC agreed.
+- **Questions during the battle** would be a timer in disguise. RJC agreed. School check
+  practice, which is timed anyway, is the one exception: its baddie waits while the
+  candle shows the time (Prompt 7).
 - **Coins, shops, and prices** would add hidden maths to every choice. RJC agreed.
 - **Lives, hearts, castle damage, or "game over"** would punish the children who find maths
   hardest. RJC agreed.
@@ -645,96 +700,102 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 - **Wizard looks unlocked as rewards.** Every choice in the wizard designer is open from
   the start. Skin tone, hair, a wheelchair, or a hearing aid must never wait to be earned,
   and locking only the hats would be a shop by another name.
+- **A shield for each wizard,** or a small shield at the gate with the placed wizards
+  outside it. A small shield has little room to shrink, baddies would walk right past the
+  placed wizards, and it would be unclear which shield they should bump. RJC chose one
+  shield over the castle and all the wizards (Prompt 6).
 
 ## Queries
 
-Each query has Claude's recommendation. RJC's answer goes on the RJC line. Five queries
-from Prompt 4 and three from Prompt 5 are open. Query 5 from Prompt 4 (picture folders) was
-settled in Prompt 5, and the old query 6 is now query 5.
-
-1. **The game sets colours, height, and build.** RJC proposed drawing each hair colour,
-   skin tone, height, build, and clothes colour as separate pictures. Claude tested
-   `wizard_01` and found that the game can swap its colours and stretch its body cleanly.
-   See `assets/art_prompts/wizard_parts/test_colours_and_sizes.png`: the top row is your
-   wizard with three other sets of colours (the last with a charcoal robe), and the bottom
-   row is tall, short, petite, and large. So each part only needs drawing once: 28
-   pictures in all, where drawing every colour would need several hundred (nine
-   hairstyles in six colours is already 54). Recommendation: let the game set colours,
-   height, and build, and draw a separate body later only if a build does not look right
-   to children.
-
-   RJC:
-
-2. **The twelve wizards and `wizard_01`.** Recommendation: once the parts exist, design
-   each of the twelve wizards with the wizard designer, save them as `wizard_01.png` to
-   `wizard_12.png`, and keep `config/characters.toml` as it is. RJC can still replace any
-   picture with a hand-made one. Your `wizard_01` is the template for every part, and
-   would be remade the same way with the 1 times table wizard's spell symbol (golden
-   sparkles) on the hat, so that the moon stays the child's own. The alternative is to
-   list each wizard's parts in `config/characters.toml` and build them as the game runs,
-   which makes changes quicker but adds several lines for each wizard.
-
-   RJC:
-
-3. **Skin tones and head coverings.** RJC listed skin tones as "fair, white, caucasian,
-   black, asian". These mix colours with groups of people, and a child should be able to
-   choose their own skin colour without a label. Recommendation: about eight swatches from
-   light to deep, with no names, and the same friendly face for everyone. Changing eye
-   shapes or other features for different groups can easily become a caricature. Variety
-   comes instead from skin tone and hair: Claude added two puffs, an afro, plaits, very
-   short hair, a headscarf, and a patka. Head coverings are worn under the hat, or with no
-   hat. It would be worth checking the headscarf and patka pictures with families who wear
-   them, and the wheelchair and hearing aid with children who use them.
-
-   RJC:
-
-4. **Eight design steps.** Skin tone, hair, hair colour, height, build, robe colour, hat,
-   and extras make eight steps before the game starts, which is long for a child with
-   ADHD. Recommendation: every step starts with a choice already made, with "That's me!"
-   on every step so the child can finish at any time, and "pick for me" too. The child can
-   change the wizard later. The alternative is to merge height and build into one step of
-   three pictures (smaller, middle, bigger).
-
-   RJC:
-
-5. **"Witch" or "wizard".** RJC wrote "witch/wizard". The game calls every player a
-   wizard, because it has no gender choice, and the twelve times table characters are all
-   wizards. Recommendation: keep "wizard" for everyone. The alternative is to let the
-   child choose "witch" or "wizard" as a word for themselves, with no other change.
-
-   RJC:
-
-6. **The ten friends.** RJC asked for up to ten friends. Recommendation: add the dog, the
-   rabbit, the unicorn, the panda, the penguin, and the elephant to the four there are now
-   (see "The animal friends"). They are in `config/characters.toml`, marked "proposed":
-   change each one to "approved" or "rejected" there, or answer here. Their briefs are
-   ready in `assets/art_prompts/friends/`. The other animals considered were a fox and a
-   tiger cub (too like the ginger cat), a hamster (too like the puppy when small), and a
-   horse (too like the pony on the normal speed button).
-
-   RJC:
-
-7. **Changing the friend.** RJC asked for the wizard's look to be changeable at any time.
-   Recommendation: the magic mirror also lets the child change their friend and the
-   friend's name, because with ten friends a change of heart is more likely. The new friend
-   says hello, and nothing else changes. The alternative is to keep the first friend for
-   the whole game, as a steady guide.
-
-   RJC:
-
-8. **Clear lenses for the glasses.** The briefs asked for lenses tinted pale blue at 30%.
-   In RJC's round and square glasses, the tint turns the dark pupils a pale grey-blue, so
-   the eyes look cloudy. See `assets/art_prompts/wizard_parts/check_glasses_lenses.png`,
-   which shows each pair with the tint at 30%, 12%, and none. Recommendation: no tint. That
-   means changing `fill-opacity="0.3"` to `fill-opacity="0"` in `glasses_round.svg` and
-   `glasses_square.svg` (two places in each), which Claude can do if RJC agrees. The
-   half-moon brief already asks for empty lenses.
-
-   RJC:
+No queries are open. A new query gets its own heading here, with Claude's recommendation
+and an RJC line, and keeps its number until it is settled. Queries 1 to 9 were all settled
+by Prompt 7 (see the record below), so the next new query will be query 10.
 
 ### Record of RJC's answers
 
 These are RJC's words, kept as written. The decisions above come from them.
+
+#### Prompt 7
+
+RJC answered every open query in this file.
+
+- Query 1, the game sets colours, height, and build: "I agree with this plan. The player
+  should be able to select their own skin tone, hair colour, height and build from a list,
+  without having to choose from a limited set of pre-drawn images. The way the svg files
+  are stored means that the game can swap colours and stretch the body cleanly, so we can
+  keep the number of images to a minimum." (Claude read "from a list" as a row of choices
+  shown as pictures of the child's own wizard, as in "First time playing".)
+- Query 2, the twelve wizards and `wizard_01`: "For now, we only need placeholders. Once
+  the game is working, I will generate combinations of the wizard parts to create the
+  twelve wizards, and list them in one of the stage documents. When creating the stage
+  documents, please make this one of the steps that I will need to provide the full list of
+  12 wizard parts combinations. We can then store these permanently, or add them to the
+  `characters.toml` file so that we can make small adjustments if feedback from children
+  suggests we need to have different combinations of wizards." (Claude chose
+  `config/characters.toml`, for the reason RJC gave: small adjustments after children's
+  feedback.)
+- Query 3, skin tones and head coverings: "Great idea. Let's just have a variety of skin
+  tones and hair styles, without any labels."
+- Query 4, eight design steps: "Eight design steps is fine, and the child can change their
+  wizard later. The "That's me!" and "Random" buttons are a good idea, so that the child
+  can finish at any time." (The "Random" button is the "pick for me" button, with the dice
+  picture.)
+- Query 5, "Witch" or "wizard": "I agree, let's call everyone a wizard. That sounds fine at
+  this stage. If I get feedback from children that we should include witches as well, we
+  can consider adding that later."
+- Query 7, changing the friend: "I agree. The magic mirror is a great way to let the child
+  experiment with different friends and names."
+- Query 9, the stone spots inside the shield: "I agree with this approach for now. We will
+  also need to consider the best approach for the placement of the wizards and the shield
+  when we do the school practice check. My proposal for this part of the game is that the
+  player should play by themselves, as the only wizard (no specialist wizards to help out),
+  and they can choose which stone to stand on. They will be able to cast any spell that is
+  needed to fight against the baddie that is coming towards them. The baddies will be
+  determined based on the questions they are asked." (This became the practice battle: see
+  "School check practice" and the question session below.)
+
+#### Prompt 7 question session
+
+- In school check practice, should the baddie's walk act as the timer? **Baddie waits,
+  candle times.**
+- What should happen when an answer is wrong, or the candle runs out? **Baddie wanders
+  off.**
+- Which kind of baddie comes for each question? **Where the fact is taught.**
+
+#### Prompt 6
+- On the pictures: "I have now generated all the images needed for the game (although, we
+  can always request additional images later if they are needed) and I have placed them in
+  the appropriate directories of the assets folder. Please check that everything is there
+  that you need for the development as it is currently planned. If there are any missing
+  images, please let me know and I will generate them before we finalise the stage
+  development." (Claude checked every picture against its brief, and all are there. Mo's
+  spell symbol is to be drawn again.)
+- On the friends (query 6): RJC changed the six new friends to "approved" in
+  `config/characters.toml`, and made all ten pictures.
+- On the queries: "In your last response, you mentioned several queries, and I was unable
+  to locate them in the Queries section of the `gameplay.md` file. Could you please
+  clarify where these queries are located, and provide a summary of the queries that are
+  still open? This will help me to ensure that all queries are addressed and resolved."
+  (Each query now has its own heading, and keeps its number until it is settled.)
+- On the shield: "Finally, I was wondering if the shield will go around the wizards, the
+  castle, or both? I have originally envisioned one shield that protects both the castle
+  and both wizards at the same time. However, the current shield image looks like each
+  wizard will have their own shield. I wonder if this will create issues when the baddie
+  crashes into it (e.g. it won't shrink very easily, and it might upset the player that
+  the baddies are getting too close to the wizards). Also, it's not clear if a baddie will
+  get past the first wizard and shield, and therefore never get to the other shields.
+  Please consider the possibility that I proposed, that a single protective shield covers
+  all wizards and the castle, and consider if the current scene layout works with this
+  intended plan." (This led to one shield over the castle and all the wizards, and to
+  query 9.)
+- On clear lenses (query 8): "You mentioned to remove the tint from the glasses, and I
+  think this is a good idea to remove the tint." (Claude removed the tint from
+  `glasses_round.svg` and `glasses_square.svg`.)
+- After Claude's reply, in the chat: "Yes, I removed it on purpose. Also, have you checked
+  that the half moon glasses have no tint? Finally, I have updated the spell_01 file. I
+  will answer your queries next." ("It" is `wizard_01` and the `wizards/` folder. The
+  half-moon glasses have no tint, because their lenses have no fill at all. The new
+  `spell_01` is three gold sparkles with no band, and no longer looks like the moon.)
 
 #### Prompt 5
 
@@ -944,3 +1005,5 @@ These are RJC's words, kept as written. The decisions above come from them.
 3. I have responded to the queries in `PLAN.md`. Please read everything again and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time. Otherwise, make the relevant updates to the `PLAN.md` file and the `gameplay.md` file. I also note that the online version of Claude is able to generate images (and possibly it can draw animations, too). So, if any images need to be generated, please generate ascii text files that describe the images of the baddies (and what they turn into) that I can use as input to the online version of Claude.
 4. I have generated all the images for the baddies and what they turn into. These look fantastic, and the art style is great! I've had a great idea, too: The player will need to generate their own witch/wizard using the same art style. So, I propose that we ask the image generation tool to generate each individual piece of hair colour (orange, brown, black, blonde, silver, and possibly grey hair with a beard), hair length (short hair, pony tail, long hair), hair style (straight, curly, wavy), skin tone (fair, white, caucasian, black, asian), height (short, regular, tall), build (petite, medium, large), clothes (a range of colours with different colours. The primary colours together with black are probably best to give an excellent visual difference for the clothes). Then, we can also use these pieces of artwork to generate the twelve wizards. Could you please generate some descriptive text files for the pieces of wizard art? Also, is there anything else that we should generate images for while the style is fresh (e.g. the castle, the protective shield, some sparks, fireworks, etc.)? If there's anything else that we need to generate at this time, please generate these text files as well. I will then use these text files to generate the images.
 5. I have generated the pieces of wizard art, and placed them in the `assets/` folder. Please check that all pieces are in the folder as you expect. If there's anything missing, or if you think it should be organised into different subfolders, please move the files into a sensible folder structure. A few extra requests. Can we please introduce a new type of glasses, that have semi-circle shapes (flat on top)? This will offer a new shape other than just circles and squares. Given that players can now design their own wizard, we should allow them a menu option to change their wizard's appearance at any time. This will allow them to change their wizard's appearance as they wish (e.g. a new hairstyle or a different hat). Also, please provide a new list of possible friends that can be chosen. I think 4 is a bit too few. Perhaps we can add some more typical friends that children are very fond of (e.g. dog). Please suggest up to 10 total friends that can be chosen by the player.
+6. I have now generated all the images needed for the game (although, we can always request additional images later if they are needed) and I have placed them in the appropriate directories of the assets folder. Please check that everything is there that you need for the development as it is currently planned. If there are any missing images, please let me know and I will generate them before we finalise the stage development. In your last response, you mentioned several queries, and I was unable to locate them in the Queries section of the `gameplay.md` file. Could you please clarify where these queries are located, and provide a summary of the queries that are still open? This will help me to ensure that all queries are addressed and resolved. Finally, I was wondering if the shield will go around the wizards, the castle, or both? I have originally envisioned one shield that protects both the castle and both wizards at the same time. However, the current shield image looks like each wizard will have their own shield. I wonder if this will create issues when the baddie crashes into it (e.g. it won't shrink very easily, and it might upset the player that the baddies are getting too close to the wizards). Also, it's not clear if a baddie will get past the first wizard and shield, and therefore never get to the other shields. Please consider the possibility that I proposed, that a single protective shield covers all wizards and the castle, and consider if the current scene layout works with this intended plan. You mentioned to remove the tint from the glasses, and I think this is a good idea to remove the tint.
+7. I have responded to your queries in `gameplay.md`. Please read everything again and check that you are happy with the changes. If anything in the gameplay plan needs to change, please make the updates. If anything is unclear, please ask further questions. If it helps to run the `grill-me` skill on this document, please do so, and then we can work through any remaining queries one at a time. With my responses to these queries, please make the relevant updates to the `PLAN.md` file and the `gameplay.md` file.

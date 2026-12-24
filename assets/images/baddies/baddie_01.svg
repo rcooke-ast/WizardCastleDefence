@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <path id="body" d="
+      M 400 380
+      C 500 356 640 360 750 388
+      C 846 414 886 494 884 580
+      C 882 652 884 694 926 724
+      C 962 748 996 772 984 812
+      C 972 850 908 852 860 840
+      C 820 830 792 834 756 846
+      C 708 862 656 862 612 848
+      C 574 836 540 836 502 848
+      C 456 862 404 862 360 848
+      C 322 836 292 832 252 840
+      C 200 852 128 862 84 840
+      C 46 820 56 782 104 768
+      C 172 752 224 728 230 652
+      C 233 606 232 556 204 552
+      C 184 550 178 562 173 578
+      C 163 610 110 606 107 564
+      C 104 512 172 506 208 464
+      C 252 410 320 398 400 380 Z"/>
+    <clipPath id="bodyClip"><use xlink:href="#body"/></clipPath>
+    <clipPath id="nearEye"><circle cx="500" cy="340" r="128"/></clipPath>
+    <clipPath id="farEye"><ellipse cx="738" cy="348" rx="110" ry="120"/></clipPath>
+  </defs>
+
+  <g transform="translate(-12 -23)">
+    <!-- body: flat shade on the lower right, light from the top left -->
+    <g clip-path="url(#bodyClip)">
+      <use xlink:href="#body" fill="#6FB9E3"/>
+      <use xlink:href="#body" fill="#96D5F3" transform="translate(-30 -34)"/>
+    </g>
+    <use xlink:href="#body" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+
+    <!-- shine spot -->
+    <ellipse cx="306" cy="484" rx="62" ry="33" fill="#D6F1FB" transform="rotate(-28 306 484)"/>
+
+    <!-- far eye -->
+    <g clip-path="url(#farEye)">
+      <rect x="600" y="200" width="270" height="300" fill="#E3DCCB"/>
+      <ellipse cx="720" cy="332" rx="112" ry="122" fill="#FBF3E0"/>
+      <ellipse cx="770" cy="372" rx="50" ry="58" fill="#2C3B66"/>
+      <circle cx="753" cy="350" r="17" fill="#FBF3E0"/>
+      <path d="M 590 200 H 880 V 258 L 590 276 Z" fill="#6FB9E3"/>
+      <path d="M 590 276 L 880 258" stroke="#2C3B66" stroke-width="22"/>
+    </g>
+    <ellipse cx="738" cy="348" rx="110" ry="120" fill="none" stroke="#2C3B66" stroke-width="22"/>
+
+    <!-- near eye -->
+    <g clip-path="url(#nearEye)">
+      <rect x="360" y="200" width="280" height="300" fill="#E3DCCB"/>
+      <circle cx="482" cy="322" r="130" fill="#FBF3E0"/>
+      <circle cx="542" cy="368" r="61" fill="#2C3B66"/>
+      <circle cx="522" cy="344" r="19" fill="#FBF3E0"/>
+      <path d="M 360 190 H 640 V 274 L 360 254 Z" fill="#6FB9E3"/>
+      <path d="M 360 254 L 640 274" stroke="#2C3B66" stroke-width="22"/>
+    </g>
+    <circle cx="500" cy="340" r="128" fill="none" stroke="#2C3B66" stroke-width="22"/>
+
+    <!-- small grumpy mouth -->
+    <path d="M 596 608 C 618 566 690 562 720 598" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linecap="round"/>
+
+    <!-- falling drip -->
+    <clipPath id="dropClip"><path d="M 136 640 C 144 658 167 670 167 692 C 167 709 153 721 136 721 C 119 721 105 709 105 692 C 105 670 128 658 136 640 Z"/></clipPath>
+    <g clip-path="url(#dropClip)"><path d="M 136 640 C 144 658 167 670 167 692 C 167 709 153 721 136 721 C 119 721 105 709 105 692 C 105 670 128 658 136 640 Z" fill="#6FB9E3"/><path d="M 136 640 C 144 658 167 670 167 692 C 167 709 153 721 136 721 C 119 721 105 709 105 692 C 105 670 128 658 136 640 Z" fill="#96D5F3" transform="translate(-6 -8)"/></g>
+    <path d="M 136 640 C 144 658 167 670 167 692 C 167 709 153 721 136 721 C 119 721 105 709 105 692 C 105 670 128 658 136 640 Z" fill="none" stroke="#2C3B66" stroke-width="22" stroke-linejoin="round"/>
+  </g>
+</svg>
