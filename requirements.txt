@@ -1,0 +1,8 @@
+# The packages Wizard Castle Defence uses, as installed in the py313 conda environment
+# (Python 3.13).
+pygame-ce==2.5.8
+resvg-py==0.6.0
+numpy==2.4.3
+
+# For the tests.
+pytest==9.0.2

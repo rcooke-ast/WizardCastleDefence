@@ -1,0 +1,18 @@
+# Files that should never be committed (Stage 1, Query 2).
+
+# Finder's folder settings.
+.DS_Store
+
+# Python's caches.
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Pictures made by the screen-check tool.
+screen_checks/
+
+# Voice clips the game makes itself (Stage 3). They can always be remade.
+assets/audio/voice/
+
+# The editor's settings.
+.idea/

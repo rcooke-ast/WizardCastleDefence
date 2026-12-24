@@ -1,0 +1,19 @@
+[project]
+name = "wizardcastle"
+version = "0.1.0"
+description = "A wizard-themed castle defence game for learning the 1 to 12 times tables."
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# PEP 8 style, checked with ruff: lines of at most 79 characters (comments and
+# docstrings at most 72), single quotes, and the standard checks.
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]

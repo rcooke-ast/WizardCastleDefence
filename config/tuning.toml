@@ -1,0 +1,73 @@
+# Wizard Castle Defence: the numbers that set the game's pace.
+#
+# RJC edits this file. The starting values come from gameplay.md ("Numbers to tune").
+# Change a number here and the game uses it the next time it starts, with no change to
+# the code. If a value is missing or not allowed, the game says which one and stops,
+# so nothing odd happens in front of a child.
+#
+# Values still to come are added in the stage that needs them: how much each bump
+# shrinks the shield (Stage 5), and the grown-ups passcode (Stage 10).
+
+[levels]
+# The order the times tables are learned in, following English schools.
+# Every table from 1 to 12 appears once. The first is the tutorial level.
+order = [1, 2, 10, 5, 3, 4, 8, 11, 9, 6, 7, 12]
+
+[shield_round]
+# How many shield spells (facts) a shield round has.
+spells = 4
+# How many new facts one shield round teaches.
+new_facts = 2
+# How many new facts a shield round teaches in the first level (the 1 times table).
+new_facts_first_level = 4
+
+[wand_round]
+# How many questions a wand round has: the shield round's facts again, plus a few more.
+questions = 6
+
+[level_end]
+# How many later wand rounds each new fact needs before a level can end.
+wand_rounds_per_new_fact = 2
+
+[mixed_battles]
+# Mixed battles (an earlier kind of baddie comes back) start at this level number.
+from_level = 3
+# About one battle in this many is mixed. The first battle of a level is never mixed.
+about_one_battle_in = 3
+
+[upgrades]
+# How many times each upgrade can be chosen in one level.
+times_per_level = 3
+
+[battle]
+# About how long a battle should last at normal speed, in seconds.
+length_seconds = 60
+
+[waves]
+# How many baddies come in the first wave.
+first_wave = 6
+# The fewest and the most baddies in a wave, once waves start changing size.
+fewest = 4
+most = 10
+
+[spots]
+# How many stone spots there are for placing wizards inside the shield.
+first_levels = 3
+later_levels = 4
+# The level from which there are more spots (when mixed battles start).
+more_from_level = 3
+
+[friend_help]
+# How long the friend waits, in seconds, before helping with an upgrade or with
+# placing a wizard, and before helping a second time.
+first_wait_seconds = 15
+second_wait_seconds = 30
+
+[answer_speed]
+# A pause longer than this many seconds is left out of answer speed.
+ignore_pauses_over_seconds = 30
+
+[school_check]
+# The timed paces for school check practice, in seconds per question. "No timer" is
+# always offered first, before these.
+timed_paces_seconds = [12, 9, 6]

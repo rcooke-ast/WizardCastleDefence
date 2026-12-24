@@ -1,0 +1,74 @@
+---
+name: question-screen
+description: Build and review Wizard Castle Defence's question screens, where most of the learning happens. Covers the shield round (see it, copy it, remember it), the wand round (from memory, on the number pad), the one Help button, the upgrade choice, and the school check practice questions. Each fact is shown and spoken one at a time, an answer can be seen and changed before confirming, swapped digits get a kind second look, and every question ends with the right answer. Use whenever working on anything the child answers, such as the number pad, question flow, Help, feedback after an answer, the wand filling, or practice questions.
+---
+
+# question-screen
+
+The question screens are the heart of the game, and a child will see them hundreds of
+times. They must behave the same way every time, ask for one thing at a time, and make
+a mistake feel completely safe. `gameplay.md` ("Charging the shield", "Charging the
+wands", "School check practice") has the agreed rules; read it before changing anything.
+
+## Every question
+
+- One question at a time. The fact is written large (`6 × 7`) and spoken by the friend
+  ("six times seven"). The speaker button repeats it whenever the child presses it.
+- The child answers on a big number pad laid out like a phone (1, 2, 3 on the top row),
+  with "rub out" and a tick. The typed answer shows large and can be changed until the
+  tick is pressed. Number keys, Backspace, and Enter work too.
+- There is no time limit and nothing moves while the child thinks. If the child goes
+  quiet, one gentle prompt is enough. A pause is normal.
+- Progress is saved after every answer, so a child can stop at any moment and return to
+  exactly the same question.
+
+## The shield round (learning)
+
+Each shield spell is one fact in three steps: **see it** (the fact and answer at the
+top, with their picture), **copy it** (`1 × 1 = ?` in the centre, answer still showing),
+and **remember it** (the answer disappears and the child answers again). A slip on the
+third step brings the answer back to copy again. The shield grows with each finished
+spell.
+
+## The wand round (remembering)
+
+No picture at first, because this round is about memory. The empty sparks on the wand
+fill one per question. **Every question ends with the child giving the right answer**,
+with help if needed, and every question adds the same charge, whatever the size of the
+answer.
+
+## Mistakes and Help
+
+- Never a buzzer, a red cross, or the word "wrong". A wrong answer moves to the next Help
+  step by itself.
+- **Swapped digits** (24 for 42) get "Those are the right numbers! Look at the order."
+  This is not counted as a mistake.
+- **One Help button.** Each press goes one step further: the picture, then three choices
+  from the same times table (never trick answers such as swapped digits), then the
+  friend's explanation, which counts up to the answer (see `quantity-visuals`). Help
+  stops as soon as the child gets the answer. It never costs anything the child can see;
+  the heatmap notes it, so the fact comes back sooner (`progress-mastery`).
+- For a turn-around fact, the friend says so: "Remember, `3 × 4` is the same as `4 × 3`!"
+
+## After the wand round
+
+The upgrade choice shows three picture buttons. The friend stays quiet at first,
+explains the choices only after a wait, and suggests one after a longer wait.
+
+## School check practice
+
+Use the same pad and layout, so it feels familiar. A calm candle shows the time (no
+ticking, no numbers), and a baddie waits in front of the shield for each question. A
+right answer turns it, and otherwise it wanders back to the forest. Results go to the end
+screen and the grown-ups area, and never change progress. Whether practice offers Help
+is not decided yet: the real check has none, so raise it as a query in Stage 10.
+
+## Build it so it can be tested
+
+Write the question flow as a small state machine with no drawing (showing, answering,
+checking, each Help step, done) that reports results to the learning engine. Test that
+every path ends with the right answer, that swapped digits are handled, that Help goes
+in order, and that the child can never get stuck.
+
+Related skills: `maths-pedagogy`, `quantity-visuals`, `progress-mastery`, `child-copy`,
+`audio-cues`, `narration-pipeline`, `input-navigation`, `screen-check`. Follow PEP 8.

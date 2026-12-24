@@ -188,50 +188,28 @@ with their results (see the `stage-workflow` skill).
 
 ## Queries
 
-Each query has Claude's recommendation. Please answer on its RJC line. A query keeps its
-number until it is settled.
+No queries are open. A new query gets its own heading here, with Claude's
+recommendation and an RJC line, and keeps its number until it is settled. The next
+new query will be Query 4.
 
-### Query 1: Where progress and settings are saved
+### Record of RJC's answers
 
-Each child's progress and settings are saved as small text files. Recommendation: the
-usual place for a Mac program's own data:
-`~/Library/Application Support/WizardCastleDefence/`. It is outside the project folder,
-so switching or reverting a branch can never touch a child's progress, and it can never
-be committed by mistake.
-The grown-ups area (Stage 10) can show where it is. The alternative is a `saves/` folder
-inside the project, ignored by git. It is easier to find and back up, but it sits next
-to the code.
+RJC's words, kept as written.
 
-RJC: Let's instead make a folder in `~/.WizardCastleDefence/` for the saves. It is hidden, so children won't see it, and it is easier to find than `~/Library/Application Support/`. It is also outside the project folder, so switching or reverting a branch can never touch a child's progress, and it can never be committed by mistake. It also won't be in an application bundle folder, so this is preferred.
+#### Prompt 1
 
-### Query 2: A `.gitignore` file
-
-There is no `.gitignore` yet, and two `.DS_Store` files (folder settings that Finder
-makes) are staged for your next commit: `.claude/skills/.DS_Store` and
-`assets/images/.DS_Store`. Recommendation: Claude adds a `.gitignore` for files that
-should never be committed:
-- `.DS_Store`;
-- Python's `__pycache__/` and `.pytest_cache/`;
-- the screen-check pictures;
-- the voice clips the game makes (Stage 3);
-- your editor's `.idea/` folder.
-
-You would then unstage the two `.DS_Store` files with
-`git restore --staged .claude/skills/.DS_Store assets/images/.DS_Store`. Say if you
-would rather keep `.idea/` in git.
-
-RJC: Yes, please add the `.gitignore` file with the recommended entries, and unstage the two `.DS_Store` files. I prefer to keep `.idea/` out of git.
-
-### Query 3: Where the speaker, settings, and pause buttons go
-
-These three buttons stay in the same place on every screen, so a child always knows
-where to find them. Recommendation: the speaker button in the top left corner, where
-reading starts; pause and settings in the top right; and the strip of four steps in the
-top centre, as in `assets/art_prompts/scene/check_shield_layout.png`. The alternative is
-all three buttons together in the top right. That leaves the left side free, but puts
-the speaker button further from the words it reads.
-
-RJC: I agree with this plan.
+- Query 1: Where progress and settings are saved: "Let's instead make a folder in
+  `~/.WizardCastleDefence/` for the saves. It is hidden, so children won't see it, and it
+  is easier to find than `~/Library/Application Support/`. It is also outside the project
+  folder, so switching or reverting a branch can never touch a child's progress, and it can
+  never be committed by mistake. It also won't be in an application bundle folder, so this
+  is preferred." (Saves go in `~/.WizardCastleDefence/`.)
+- Query 2: A `.gitignore` file: "Yes, please add the `.gitignore` file with the recommended
+  entries, and unstage the two `.DS_Store` files. I prefer to keep `.idea/` out of git."
+  (Claude added the `.gitignore`. Unstaging the two `.DS_Store` files is a git operation,
+  so RJC runs it (`CLAUDE.md`).)
+- Query 3: Where the speaker, settings, and pause buttons go: "I agree with this plan."
+  (Agreed as recommended.)
 
 ## Prompts
 
