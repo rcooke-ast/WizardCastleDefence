@@ -434,7 +434,7 @@ words = [
 [level.new_wizard]
 words = [
     "Don't worry, {wizard} is here to help you! Let's get ready to defend the castle!",
-    "Look! {wizard} has come to help you. Let's get ready!",
+    "Good news! {wizard} has come to help you. Let's get ready!",
     "Don't worry, {wizard} has come to help! Let's get ready to defend the castle!",
 ]
 

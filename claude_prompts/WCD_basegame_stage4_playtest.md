@@ -226,7 +226,7 @@ about a second before "One times one is one. Now you try!"; the pad brightening 
 the friend finishes. Is the fading clear, and does it feel like "listen, then it's your
 turn"?
 
-RJC:
+RJC: This all works well!
 
 ### 16. Fresh words, and the pace of a round
 
@@ -240,7 +240,7 @@ the tick to the next question being ready now takes about 8 seconds in the wand 
 (about 10 in the shield round). Does that feel calm, or too slow? The pauses can be
 changed in `config/tuning.toml`, `[speaking]`, and the words in `config/script.toml`.
 
-RJC:
+RJC: This seems about right to me. I'll playtest with children as well to see if they feel it is a bit slow or too fast for them.
 
 ### 17. Swapped digits, in your words
 
@@ -252,7 +252,7 @@ Look and listen for: "6 and 3 are the correct numbers to use, but what order sho
 be in?", with the digits as you typed them; the second time, a pause, then the picture
 and "Here is a picture to help. If you need more help, just ask!"
 
-RJC:
+RJC: This works well. Another (additional) phrasing could be: "6 and 3 are the correct numbers to use, but which number comes first?"
 
 ### 18. Help's choices and the counting
 
@@ -266,7 +266,7 @@ each number said straight away as the mouse rests on it, and the choice working 
 while it is said; then the counting, at about one and a quarter seconds a number. Is that
 pace right for a child who is struggling?
 
-RJC:
+RJC: Yes, both of these are excellent. Let's keep these as they are.
 
 ### 19. The turn-around hint, with Help
 
@@ -278,7 +278,7 @@ Look and listen for: the question is only the fact: "ten times four". With Help,
 picture appears and the friend says the hint: "10 × 4 is the same as 4 × 10. Do you
 remember that one? If you need more help, just ask!" Does it feel like less to take in?
 
-RJC:
+RJC: This is much better. The hint is clear and concise, and it reinforces the commutative property of multiplication in a gentle way. The player is reminded of the concept without being overwhelmed with too much information.
 
 ### 20. The speaker button, pressed again and again
 
@@ -289,7 +289,7 @@ pressing while the friend says it again.
 
 Look and listen for: the friend finishing, then saying it again once, and only once.
 
-RJC:
+RJC: The way the code works at the moment is perfect.
 
 ### 21. The upgrade: waiting, and the glow
 
@@ -302,7 +302,7 @@ Look and listen for: nothing chosen until the friend has finished; after about 3
 seconds, "How about...?" and that upgrade glowing on and off with a wide gold glow. Is it
 easy to spot now?
 
-RJC:
+RJC: Yes, it is easy to spot the glowing upgrade.
 
 ### 22. The end of a level, in your order
 
@@ -314,7 +314,7 @@ Look and listen for: the praise first, then the baddies coming, then after a pau
 worry, ... is here to help you!", with the caption showing one message at a time. "Keep
 going" and "Stop here" wait until the friend has finished.
 
-RJC:
+RJC: Yes, this works well. I made a minor change, but I think this is clear now. I will need to read through all of the `script.toml` file to make several edits to the speech. I will do this once we have a fairly complete and extensive list of phrases that can be used at random, so that the game feels more lively and engaging for the player. This will help to keep the game fresh and less robotic. I will also wait until the game is a little more polished and playtested so that we know what works well and what needs to be updated further. If there are any additional phrases that you think would be good to include, please add them to the list in `script.toml` for me to review. It might be good to have at least 5 for every phrase that can be used in the game, except for the phrases that we want to keep consistent. 
 
 ### 23. No sound
 
@@ -325,11 +325,11 @@ Do: answer a question, and press Help three times.
 Look and listen for: each message showing in turn, long enough to read, and the pad
 waiting until each has gone.
 
-RJC:
+RJC: It's a little bit awkward with no sound, because the buttons are faded and cannot be clicked until the friend has finished speaking (but there is no sound to hear the speaking). The most awkward part is when the question is being read out loud ("1 x 4 is") and the friend isn't obviously speaking, so the player may get confused that they cannot click the buttons or type the answer. I'm not sure how commonly no sound will be used, so it's not very important at this stage, but let's keep it as a potential issue to consider for future development. Please add this to a new `deferred_work.md` file for future consideration. Any other times that we defer work to the future can be included in this document as well.
 
 ### 24. Overall, again
 
 Is the game calmer, clearer, and fresher? Anything that now feels too slow, or any words
 you'd like to add or change?
 
-RJC:
+RJC: The playability of this version is much better version - thanks!
