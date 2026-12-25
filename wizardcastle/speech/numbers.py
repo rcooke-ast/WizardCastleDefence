@@ -74,6 +74,19 @@ def answer_words(first: int, second: int) -> str:
     return f'{question_words(first, second)} is {answer}'
 
 
+def joined(items: list[str]) -> str:
+    """A list the way it is said: "6 and 3", or "1, 0, and 8"."""
+    if len(items) < 3:
+        return ' and '.join(items)
+    return ', '.join(items[:-1]) + ', and ' + items[-1]
+
+
+def digits_words(number: int) -> str:
+    """A number's digits, one at a time, in their order: "six and
+    three" for 63."""
+    return joined([ONES[int(digit)] for digit in str(number)])
+
+
 def groups_words(first: int, second: int) -> str:
     """The start of an explanation: "six groups of seven sparks"."""
     groups = 'group' if first == 1 else 'groups'

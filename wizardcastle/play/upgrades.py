@@ -8,10 +8,13 @@ with each new level. The battles use them from Stage 5.
 
 The friend stays quiet at first. After a wait it explains the choices,
 and after a longer wait it suggests one (``[friend_help]`` in the tuning
-file). The child is never hurried.
+file), which glows on and off, as Help does, so it stands out (RJC,
+Stage 4, Prompt 4). The child is never hurried.
 """
 
 from dataclasses import dataclass, field
+
+from wizardcastle.play.questions import pulse
 
 STRONGER = 'stronger'
 FURTHER = 'further'
@@ -108,7 +111,7 @@ class UpgradeHelp:
     Only quiet time counts, after the friend has said "Your wand is
     full! Choose an upgrade." After ``first_wait`` seconds the friend
     explains the three choices, and after ``second_wait`` it suggests
-    one. Each happens once.
+    one, which then glows on and off. Each happens once.
     """
 
     def __init__(self, first_wait: float, second_wait: float):
@@ -117,10 +120,14 @@ class UpgradeHelp:
         self.quiet = 0.0
         self.explained = False
         self.suggested = False
+        self._glowing_for = 0.0
 
     def update(self, dt: float, friend_speaking: bool) -> str | None:
         """Move on. Returns EXPLAIN or SUGGEST at the moment for it."""
-        if friend_speaking or self.suggested:
+        if self.suggested:
+            self._glowing_for += dt
+            return None
+        if friend_speaking:
             return None
         self.quiet += dt
         if not self.explained and self.quiet >= self.first_wait:
@@ -130,3 +137,11 @@ class UpgradeHelp:
             self.suggested = True
             return SUGGEST
         return None
+
+    def glow(self, reduce_motion: bool) -> float:
+        """How strongly the suggested upgrade glows, from 0 to 1: on and
+        off, from the moment it is suggested, or steadily with reduce
+        motion on."""
+        if not self.suggested:
+            return 0.0
+        return pulse(self._glowing_for, reduce_motion)

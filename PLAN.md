@@ -135,8 +135,11 @@ to start, with a setting). Recorded human voices could replace the voice later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
-**Built** (24 December 2026), waiting for RJC to try it, look at the pictures, and answer
-Queries 3 and 4: see `claude_prompts/WCD_basegame_stage4.md` and its log.
+**Built** (24 December 2026), with RJC's Prompt 2 and 3 answers and playtest findings.
+RJC played the 14 things to try and asked for changes (Prompt 4, 25 December 2026), now
+built. Waiting for RJC to try them (the second part of
+`claude_prompts/WCD_basegame_stage4_playtest.md`) and to answer Query 5: see
+`claude_prompts/WCD_basegame_stage4.md` and its log.
 
 The question screens, which are the heart of the learning.
 
@@ -152,14 +155,30 @@ The question screens, which are the heart of the learning.
 - The first playable loop: the game opens straight into the child's current round, with
   stand-ins for the battle and the celebration until Stages 5 and 9, and comes back to
   the same question after stopping.
+- The friend is never cut off: new words wait until the friend has finished (RJC, Stage 4,
+  Prompt 2). A child who waits in the shield round hears the step's words once (Query 3),
+  and swapped digits twice move Help on (Query 4).
+- `python -m tools.playtest` starts the game at any step, with its own save folder, for
+  RJC's playtests.
+- After a right answer, the friend says the fact with its answer and "Next question.", and
+  the shield, even at its smallest, covers the castle, the child's wizard at the gate,
+  and the stone spots (RJC, Stage 4, Prompt 3).
+- After RJC's playtest (Prompt 4): the child can't answer or choose while the friend
+  speaks, and the buttons fade to show it; the friend pauses between messages and counts
+  no faster than a number a second; praise and celebrations have several ways of saying
+  them, never the same twice in a row; RJC's words for swapped digits and the three
+  choices; the turn-around hint with Help's first step; the upgrade suggestion glowing on
+  and off; and the celebration in RJC's order. "More help" on the Help button doesn't fit
+  at the larger text sizes (Query 5).
 - A `playtest-simulation` walk-through of the finished screen.
 
 **Skills:** `question-screen`, `quantity-visuals`, `input-navigation`, `child-copy`,
 `motion-design`, `accessibility-review`, `playtest-simulation`, `screen-check`.
 
-**RJC input:** the layout and the wait (both answered), the pictures of every step, and
-Queries 3 and 4 (a child who waits in the shield round, and swapped digits again and
-again). Then try it and say how it feels.
+**RJC input:** Queries 1 to 4 are answered. RJC played it in Prompt 2 ("it worked
+well"), and found the friend's words being cut off on the upgrade screen, now fixed. RJC
+played the list of 14 things to try in Prompt 4 ("the game feels good to play"), and the
+changes asked for are built. Next: Query 5, and the second part of the playtest list.
 
 ## Stage 5 — Battle engine
 
@@ -229,8 +248,12 @@ Everything a child sees before and between levels.
 - Choosing a friend (every friend marked "approved" in `config/characters.toml`), each
   one introducing itself as the child points at it ("Meow... I'm a cat!"), designing a
   wizard, and choosing names. A speaker button beside a typed name says it aloud, so the
-  child can check how it sounds and change it (RJC, Stage 3, Prompt 2). How the change
-  works is `gameplay.md` Query 10, for RJC to answer before this stage.
+  child can check how it sounds and change it (RJC, Stage 3, Prompt 2). RJC answered
+  `gameplay.md` Query 10: a second spelling used only for speaking, "say it like this",
+  hidden until the child wants it. After the name is said, the friend asks whether it
+  sounds right, and says how to change it with a microphone button. Once the final
+  voice is made with Azure (Stage 11), a name typed later can't be said in that voice
+  (RJC, Stage 4, Prompt 2), so this stage also settles what the button says then.
 - The short story and the tutorial level (the 1 times table). The first time, the friend
   shows how to type an answer on the number pad and press the tick: in Stage 4, the first
   shield spell only says "Now you try!" (found in the Stage 4 walk-through).
@@ -249,6 +272,8 @@ Everything a child sees before and between levels.
   adjusted after children's feedback, and the game builds each wizard from them. Until
   then, each has a simple temporary picture.
 - The castle map, and continuing exactly where the child stopped.
+- The child's own wizard at the castle gate on the round screens. Until this stage it is
+  the template wizard, `wizard_parts/wizard_base` (Stage 4, Prompt 3).
 
 **Skills:** `pygame-scene`, `art-assets`, `child-copy`, `input-navigation`,
 `settings-profiles`, `accessibility-review`.
@@ -286,6 +311,9 @@ baddies after the try-out in Stage 7.
   that teaches that fact, which waits while the candle shows the time. A right answer
   turns it, and otherwise it wanders back to the forest. See `gameplay.md`, "School check
   practice".
+- To discuss with RJC: whether the child waits for the friend to finish speaking before
+  answering in school check practice, as everywhere else (RJC, Stage 4, Prompt 4), since
+  the candle times each question.
 
 **Skills:** `settings-profiles`, `theme-tokens`, `question-screen`, `castle-defence-design`,
 `motion-design`, `accessibility-review`, `screen-check`.
@@ -298,6 +326,18 @@ baddies after the try-out in Stage 7.
   made every picture in the briefs in Prompt 6, so most are in place from the start.
   Write briefs for anything still missing.
 - Add sound effects and music, and record every source and licence in `CREDITS.md`.
+- **The final voice** (RJC, Stage 4, Prompt 2): once the wizard names are chosen and
+  `config/script.toml` is final, make every spoken line with Microsoft Azure text to
+  speech, keep the files in `assets/audio/`, and commit them. RJC notes that 500,000
+  characters a month are free; all the game's speech is about 56,000 characters (counted
+  in Stage 4), so each voice offered in the settings fits easily. Things to settle then:
+  - the voice to use (Azure has British English voices, including a child's, worth
+    listening to);
+  - one player's name made with the rest (RJC: the child who plays the most), because a
+    name typed later can't be said in that voice. Making a name with Azure sends it to
+    Microsoft, which is a grown-up's choice;
+  - the Azure key stays out of git, like any secret;
+  - the game then plays the files, and the Mac's voice is only a fall-back.
 - Check every screen in every colour theme with `screen-check`.
 
 **Skills:** `art-assets`, `asset-pipeline`, `audio-cues`, `screen-check`.

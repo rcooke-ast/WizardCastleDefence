@@ -19,6 +19,11 @@ wands", "School check practice") has the agreed rules; read it before changing a
   (`6 × 7 = ?`), and can be changed until the tick is pressed. Number keys, Backspace,
   and Enter work too. Enter is the tick, unless the child moved round the pad with the
   keyboard.
+- The child listens first (RJC, Stage 4, Prompt 4): while the friend speaks, the pad,
+  Help, and the choices are faded and take no answers (`narrator.holding`, and
+  `ButtonGroup(waits_for=self.friend_speaking)`). The speaker and pause buttons always
+  work. The friend pauses about a second between messages, and counts up no faster than
+  about one number a second (`[speaking]` in the tuning file).
 - There is no time limit and nothing moves while the child thinks. In the wand round, a
   child who waits 15 quiet seconds hears once "Take your time. You can press Help if you
   like.", and Help glows on and off (RJC, Stage 4, Query 2). A pause is normal.
@@ -38,6 +43,13 @@ spell.
 
 ## The wand round (remembering)
 
+After every finished question, in both rounds, the friend says a cheer, the fact with
+its answer, and "Next question." or another way of saying it: "Well done! One times four
+is four. Let's try another one!" (RJC, Stage 4, Prompts 3 and 4). The cheers and "next"
+lines have several ways each, chosen at random, never the same twice in a row
+(`cheer.right`, `cheer.good_try`, `shield.next`, `wand.next`). Instructions keep one
+way. The last question of a round leads into what comes next instead.
+
 No picture at first, because this round is about memory. The empty sparks on the wand
 fill one per question. **Every question ends with the child giving the right answer**,
 with help if needed, and every question adds the same charge, whatever the size of the
@@ -47,8 +59,9 @@ answer.
 
 - Never a buzzer, a red cross, or the word "wrong". A wrong answer moves to the next Help
   step by itself.
-- **Swapped digits** (24 for 42) get "Those are the right numbers! Look at the order."
-  This is not counted as a mistake.
+- **Swapped digits** (24 for 42) get "2 and 4 are the correct numbers to use, but what
+  order should they be in?" (RJC's words, Stage 4, Prompt 4), with the digits as typed,
+  from the `{digits}` gap. This is not counted as a mistake.
 - **One Help button.** Each press goes one step further: the picture, then three choices
   from the same times table (never trick answers such as swapped digits), then the
   friend's explanation, which counts up to the answer (see `quantity-visuals`). A choice
@@ -56,12 +69,16 @@ answer.
   number. The shield round has no Help button: the answer is there to copy. Help
   stops as soon as the child gets the answer. It never costs anything the child can see;
   the heatmap notes it, so the fact comes back sooner (`progress-mastery`).
-- For a turn-around fact, the friend says so: "Remember, `3 × 4` is the same as `4 × 3`!"
+- For a turn-around fact, the shield round says so as it teaches: "`3 × 4` is the same as
+  `4 × 3`!" In the wand round, the question is only the fact, and the hint comes with
+  Help's first step: "`7 × 11` is the same as `11 × 7`. Do you remember that one? If you
+  need more help, just ask!" (RJC, Stage 4, Prompt 4).
 
 ## After the wand round
 
 The upgrade choice shows three picture buttons. The friend stays quiet at first,
-explains the choices only after a wait, and suggests one after a longer wait.
+explains the choices only after a wait, and suggests one after a longer wait, which glows
+on and off (steadily with reduce motion). The choices wait for the friend to finish.
 
 ## School check practice
 

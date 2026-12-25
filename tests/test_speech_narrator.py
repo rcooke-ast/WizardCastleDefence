@@ -2,8 +2,10 @@
 Tasks 5 and 6)."""
 
 import pygame
+import pytest
 
 from tests.helpers import click, key, make_app
+from wizardcastle.app import LONGEST_GOODBYE
 from wizardcastle.speech import narrator as narrators
 from wizardcastle.speech import voice as voices
 from wizardcastle.speech.script import Speech
@@ -20,10 +22,34 @@ def run_for(narrator, seconds):
 
 
 def run_until_quiet(narrator, longest=30):
+    """Until the friend has finished, and paused, so whatever is said
+    next starts straight away."""
     for _ in range(round(longest / STEP)):
-        if narrator.state == narrators.IDLE:
+        if narrator.state == narrators.IDLE and not narrator.waiting:
+            run_for(narrator, narrator.between_messages)
             return
         narrator.update(STEP)
+    raise AssertionError('The friend never stopped speaking.')
+
+
+def clip_length(narrator, words):
+    path = narrator.maker.ready(narrator.voice, narrator.rate, words)
+    return voices.clip_seconds(path)
+
+
+def start_times(narrator, longest=30):
+    """Run until the friend is quiet, and return when each part
+    started playing, in seconds, as (part, time)."""
+    starts, time, before = [], 0.0, None
+    for _ in range(round(longest / STEP)):
+        now = (id(narrator.current), narrator.part, narrator.state)
+        if narrator.state == narrators.PLAYING and now != before:
+            starts.append((narrator.current, narrator.part, time))
+        before = now
+        if narrator.state == narrators.IDLE and not narrator.waiting:
+            return starts
+        narrator.update(STEP)
+        time += STEP
     raise AssertionError('The friend never stopped speaking.')
 
 
@@ -38,7 +64,13 @@ def said(narrator):
     return narrator.current.caption if narrator.current else None
 
 
-SHIELD = "Let's charge the shield!"
+# A line with one way of saying it, read from the script so RJC can
+# change its words.
+LINE = 'wand.full'
+
+
+def words_of(app, line_id=LINE):
+    return app.script.line(line_id).words
 
 
 # --- Speaking
@@ -62,7 +94,7 @@ def test_no_animal_sound_comes_before_the_friend_speaks(pygame_ready):
     narrator = app.narrator
     run_until_quiet(narrator)
     played = recorder(app)
-    narrator.say_line('shield.start')
+    narrator.say_line(LINE)
     narrator.update(STEP)
     assert len(played) == 1  # the words only (RJC, Stage 3, Prompt 2)
     assert played[0] is not app.audio.sound('friend_cat')
@@ -71,6 +103,7 @@ def test_no_animal_sound_comes_before_the_friend_speaks(pygame_ready):
 def test_a_friend_introduces_itself_with_its_sound(pygame_ready):
     app = make_app()
     narrator = app.narrator
+    run_until_quiet(narrator)
     played = recorder(app)
     owl = next(f for f in app.characters.friends if f.kind == 'owl')
     narrator.introduce(owl)
@@ -98,15 +131,60 @@ def test_speeches_are_said_one_after_another(pygame_ready):
 def test_the_speaker_button_says_it_again_from_the_start(pygame_ready):
     app = make_app()
     narrator = app.narrator
-    run_for(narrator, 1)
+    run_until_quiet(narrator)
     played = recorder(app)
     click(app, layout.SPEAKER_BUTTON.center)
     assert said(narrator) == MESSAGE
     assert narrator.part == 0 and narrator.speaking
     assert played  # it started again
-    run_until_quiet(narrator)
+
+
+def test_the_speaker_button_never_cuts_the_friend_off(pygame_ready):
+    """Pressed while the friend is speaking, the line is said again
+    once the friend has finished (RJC, Stage 4, Prompt 2)."""
+    app = make_app()
+    narrator = app.narrator
+    run_for(narrator, 1)
+    first = narrator.current
     click(app, layout.SPEAKER_BUTTON.center)
-    assert said(narrator) == MESSAGE  # and again, at any time
+    click(app, layout.SPEAKER_BUTTON.center)  # twice adds nothing more
+    assert narrator.current is first and narrator.part == 0
+    assert len(narrator.waiting) == 1
+    while narrator.state != narrators.LINGERING:
+        narrator.update(STEP)
+    # Said again from the start, after the pause between messages.
+    run_for(narrator, narrator.between_messages + STEP)
+    assert said(narrator) == MESSAGE
+    assert narrator.state == narrators.PLAYING and narrator.part == 0
+    assert narrator.waiting == []
+
+
+def test_pressing_the_speaker_again_and_again_says_it_once(pygame_ready):
+    """RJC, Stage 4, Prompt 4: however many times the child presses the
+    speaker button while the friend is speaking, the friend says it
+    again only once, after they have finished."""
+    app = make_app()
+    narrator = app.narrator
+    starts, before = 0, None
+    # The child presses all the time the friend is speaking: through the
+    # test screen's words, the pause, and the words said again.
+    for _ in range(round(30 / STEP)):
+        if narrator.busy:
+            click(app, layout.SPEAKER_BUTTON.center)
+            assert len(narrator.waiting) <= 1
+        elif starts:
+            break
+        started = narrator.state == narrators.PLAYING and narrator.part == 0
+        if started and before != narrators.PLAYING:
+            starts += 1
+        before = narrator.state
+        narrator.update(STEP)
+    assert starts == 2  # the first time, and once again
+    run_for(narrator, 10)
+    assert narrator.state == narrators.IDLE and narrator.waiting == []
+    # Pressed once the friend is quiet, it is said again.
+    click(app, layout.SPEAKER_BUTTON.center)
+    assert said(narrator) == MESSAGE
 
 
 def test_a_click_anywhere_in_the_top_left_corner_counts(pygame_ready):
@@ -150,13 +228,15 @@ def test_the_speaker_button_glows_while_the_friend_speaks(pygame_ready):
 def test_the_caption_stays_a_moment_for_slower_readers(pygame_ready):
     app = make_app()
     narrator = app.narrator
-    narrator.say_line('shield.start')
-    assert narrator.caption == SHIELD
+    words = words_of(app)
+    run_until_quiet(narrator)
+    narrator.say_line(LINE)
+    assert narrator.caption == words
     while narrator.speaking:
         narrator.update(STEP)
-    assert narrator.caption == SHIELD
+    assert narrator.caption == words
     run_for(narrator, narrators.CAPTION_LINGER - 0.1)
-    assert narrator.caption == SHIELD
+    assert narrator.caption == words
     run_for(narrator, 0.2)
     assert narrator.caption is None
 
@@ -180,7 +260,7 @@ def test_captions_can_be_turned_off(pygame_ready):
     app = make_app()
     app.settings.captions = False
     app.apply_settings()
-    app.narrator.say_line('shield.start')
+    app.narrator.say_line(LINE)
     assert app.narrator.speaking
     assert app.narrator.caption is None
 
@@ -191,15 +271,16 @@ def test_with_no_sound_the_caption_always_shows_for_reading(pygame_ready):
     app.settings.speech_volume = 0
     app.apply_settings()
     narrator = app.narrator
+    words = words_of(app)
+    run_until_quiet(narrator)
     played = recorder(app)
-    narrator.say_line('shield.start')
-    assert narrator.caption == SHIELD  # even with captions turned off
+    narrator.say_line(LINE)
+    assert narrator.caption == words  # even with captions turned off
     assert narrator.state == narrators.READING and played == []
-    words = len(SHIELD.split())
     reading = narrators.READING_SECONDS
-    reading += narrators.READING_SECONDS_PER_WORD * words
+    reading += narrators.READING_SECONDS_PER_WORD * len(words.split())
     run_for(narrator, reading - 0.1)
-    assert narrator.caption == SHIELD
+    assert narrator.caption == words
     run_for(narrator, 0.2)
     assert narrator.caption is None
 
@@ -211,8 +292,9 @@ def test_with_no_voice_on_this_mac_the_game_shows_captions(
     app = make_app()
     assert app.narrator.voice is None
     assert app.narrator.state == narrators.READING
-    app.narrator.say_line('shield.start')
-    assert app.narrator.caption == SHIELD
+    run_until_quiet(app.narrator)
+    app.narrator.say_line(LINE)
+    assert app.narrator.caption == words_of(app)
 
 
 def test_every_screen_draws_the_caption(pygame_ready, monkeypatch):
@@ -294,9 +376,9 @@ def slow_narrator(app, tmp_path):
 def test_the_caption_shows_while_a_clip_is_being_made(pygame_ready, tmp_path):
     app = make_app()
     narrator, maker = slow_narrator(app, tmp_path)
-    narrator.say_line('shield.start')
-    assert maker.asked == ["Let's charge the shield!"]
-    assert narrator.caption == "Let's charge the shield!"
+    narrator.say_line(LINE)
+    assert maker.asked == [words_of(app)]
+    assert narrator.caption == words_of(app)
     run_for(narrator, 1)
     assert narrator.state == narrators.WAITING
     maker.allowed = True
@@ -309,12 +391,13 @@ def test_a_clip_that_never_comes_leaves_the_caption_to_read(
 ):
     app = make_app()
     narrator, maker = slow_narrator(app, tmp_path)
-    narrator.say_line('shield.start')
+    narrator.say_line(LINE)
     run_for(narrator, narrators.LONGEST_WAIT + 0.1)
     assert narrator.state == narrators.READING
-    assert narrator.caption == "Let's charge the shield!"
+    assert narrator.caption == words_of(app)
     maker.broken = True
-    narrator.say_line('shield.done')
+    run_until_quiet(narrator)
+    narrator.say_line('help.type_it')
     narrator.update(STEP)
     assert narrator.state == narrators.READING
 
@@ -349,11 +432,174 @@ def test_stop_here_saves_says_goodbye_then_closes(pygame_ready):
     click(app, app.scenes.top.buttons.buttons[1].rect.center)
     assert saved == [1]  # saved straight away
     assert app.closing
-    assert app.narrator.caption == 'Well done today! See you next time.'
+    # The friend finishes asking, then says goodbye: never cut off.
+    assert app.narrator.caption.startswith('The game is paused.')
     click(app, layout.PAUSE_BUTTON.center)  # nothing works while closing
+    goodbyes = [words for words, _ in app.script.line('pause.goodbye').ways]
+    while app.narrator.caption not in goodbyes:
+        app.tick()
     app.run(max_frames=600, realtime=False)
     assert app.running is False
-    assert app.game_time < 6
+    assert app.game_time < LONGEST_GOODBYE
+
+
+def test_the_friend_is_never_cut_off(pygame_ready):
+    """Something said while the friend is speaking waits its turn (RJC,
+    Stage 4, Prompt 2)."""
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    first = narrator.say(Speech.same('One, two, three, four.'))
+    second = narrator.say(Speech.same('Five.'))
+    assert narrator.current is first and narrator.is_waiting(second)
+    assert narrator.busy and narrator.speaking
+    while narrator.current is first:
+        narrator.update(STEP)
+    assert narrator.current is second and narrator.part == 0
+    run_until_quiet(narrator)
+
+
+# --- Taking time (RJC, Stage 4, Prompt 4) -----------------------------
+
+
+def test_the_friend_pauses_between_two_messages(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    assert narrator.between_messages == app.tuning.between_messages_seconds
+    run_until_quiet(narrator)
+    first = narrator.say(Speech.same('Are you ready?'))
+    second = narrator.say(Speech.same('One times one is one.'))
+    starts = start_times(narrator)
+    assert [item for item, _, _ in starts] == [first, second]
+    finished = starts[0][2] + clip_length(narrator, 'Are you ready?')
+    gap = starts[1][2] - finished
+    assert gap == pytest.approx(narrator.between_messages, abs=0.05)
+
+
+def test_the_friend_pauses_after_finishing_before_saying_more(pygame_ready):
+    """Even something said just after the friend has finished waits for
+    the pause, such as the next question after "Next question."."""
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    narrator.say(Speech.same('Next question.'))
+    while narrator.state != narrators.LINGERING:
+        narrator.update(STEP)
+    following = narrator.say(Speech.same('Six times seven.'))
+    assert narrator.is_waiting(following) and narrator.holding
+    run_for(narrator, narrator.between_messages - 0.1)
+    assert narrator.is_waiting(following)
+    run_for(narrator, 0.2)
+    assert narrator.current is following
+
+
+def test_a_short_pause_between_sentences_and_a_longer_one_for_a_break(
+    pygame_ready,
+):
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    words = ('Well done!', 'Six.', 'Seven.')
+    narrator.say(
+        Speech.same(words[0]),
+        Speech.same(words[1]),
+        narrators.BREAK,
+        Speech.same(words[2]),
+    )
+    starts = start_times(narrator)
+    assert [part for _, part, _ in starts] == [0, 1, 2]
+    ends = [
+        time + clip_length(narrator, said)
+        for (_, _, time), said in zip(starts, words)
+    ]
+    sentence = starts[1][2] - ends[0]
+    message = starts[2][2] - ends[1]
+    assert sentence == pytest.approx(narrator.between_sentences, abs=0.05)
+    assert message == pytest.approx(narrator.between_messages, abs=0.05)
+    # One utterance: the speaker button says all of it again.
+    assert narrator.last.caption == 'Well done! Six. Seven.'
+
+
+def test_counting_keeps_a_steady_beat(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    beat = narrators.Pause(beat=1.25)
+    narrator.say(
+        Speech.same('Seven...'),
+        beat,
+        Speech.same('Fourteen...'),
+        beat,
+        Speech.same('Twenty-one!'),
+    )
+    starts = [time for _, _, time in start_times(narrator)]
+    gaps = [later - earlier for earlier, later in zip(starts, starts[1:])]
+    assert all(gap == pytest.approx(1.25, abs=0.05) for gap in gaps)
+
+
+def test_a_line_is_never_said_the_same_way_twice_in_a_row(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    ways = {words for words, _ in app.script.line('cheer.right').ways}
+    assert len(ways) > 2
+    said_ = [narrator.speech('cheer.right').caption for _ in range(300)]
+    assert set(said_) == ways  # every way comes up
+    assert all(one != two for one, two in zip(said_, said_[1:]))
+    # A line with one way is always said that way.
+    assert {narrator.speech(LINE).caption for _ in range(5)} == {words_of(app)}
+
+
+def test_the_child_waits_while_the_friend_speaks(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    assert narrator.holding  # the test screen's words
+    run_until_quiet(narrator)
+    assert not narrator.holding
+    narrator.say(Speech.same('Choose one.'))
+    assert narrator.holding
+    while narrator.state != narrators.LINGERING:
+        narrator.update(STEP)
+    # The caption stays a moment, but the child can go on.
+    assert narrator.caption and not narrator.holding
+
+
+def test_an_aside_never_holds_the_child_up(pygame_ready):
+    """A choice's number, said as the child rests on it, lets the child
+    choose straight away, and the speaker button still repeats what the
+    friend asked."""
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    asked = narrator.say(Speech.same('Which one?'))
+    while narrator.state != narrators.LINGERING:
+        narrator.update(STEP)
+    number = narrator.say(Speech('', 'forty-two'), aside=True)
+    assert narrator.current is number  # at once: no pause first
+    assert narrator.speaking and not narrator.holding
+    assert narrator.last is asked
+    narrator.repeat()
+    assert narrator.is_waiting(asked)
+
+
+def test_only_the_newest_thing_waits(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    run_until_quiet(narrator)
+    first = narrator.say(Speech.same('One, two, three, four.'))
+    narrator.say(Speech.same('Five.'))
+    newest = narrator.say(Speech.same('Six.'), replace_waiting=True)
+    # "Five." was never started, so nothing is cut off by dropping it.
+    assert narrator.current is first
+    assert narrator.waiting == [newest]
+
+
+def test_pausing_silences_the_friend_and_what_was_waiting(pygame_ready):
+    app = make_app()
+    narrator = app.narrator
+    narrator.say(Speech.same('Five.'))
+    app.pause()
+    assert narrator.caption == 'The game is paused. Keep going, or stop here?'
+    assert narrator.waiting == []
 
 
 def test_closing_the_window_does_not_wait_for_a_goodbye(pygame_ready):

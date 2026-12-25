@@ -5,6 +5,10 @@ when they differ. Gaps in curly brackets, such as ``{wizard}``, are
 filled with a name or a fact when the line is spoken, so any name is
 spoken whatever it is (Stage 3, Query 1).
 
+A line can have several ways of saying it, such as the cheers, written
+as a list. The friend says one of them at random, never the same one
+twice in a row, so the game feels fresh (RJC, Stage 4, Prompt 4).
+
 The facts and numbers are not in the file. The functions at the end of
 this module make them, so they are always said the same way (the
 narration-pipeline skill).
@@ -34,6 +38,7 @@ GAPS = {
     'old_baddies': 'the baddies of an earlier table that come back',
     'fact': 'a fact, such as 6 × 7',
     'turned': 'the same fact the other way round, such as 7 × 6',
+    'digits': 'the digits a child typed, in their order, such as "6 and 3"',
 }
 _KEYS = ('words', 'spoken')
 
@@ -52,12 +57,27 @@ class Speech:
 
 @dataclass(frozen=True)
 class Line:
+    """A line, with each way of saying it: the words shown, and the
+    words spoken. Most lines have one way."""
+
     id: str
-    words: str
-    spoken: str
+    ways: tuple[tuple[str, str], ...]
+
+    @property
+    def words(self) -> str:
+        """The first way's words, such as for a button's label."""
+        return self.ways[0][0]
+
+    @property
+    def spoken(self) -> str:
+        return self.ways[0][1]
 
     def gaps(self) -> set[str]:
-        return _gaps(self.words) | _gaps(self.spoken)
+        """The gaps in every way of saying it."""
+        found = set()
+        for words, spoken in self.ways:
+            found |= _gaps(words) | _gaps(spoken)
+        return found
 
 
 class Script:
@@ -77,8 +97,9 @@ class Script:
                 f'There is no line "{line_id}" in config/script.toml.'
             ) from None
 
-    def speech(self, line_id: str, **gaps: Speech) -> Speech:
-        """A line, with its gaps filled in."""
+    def speech(self, line_id: str, way: int = 0, **gaps: Speech) -> Speech:
+        """A line, said its ``way`` (the first, unless it says), with
+        its gaps filled in."""
         line = self.line(line_id)
         missing = line.gaps() - set(gaps)
         if missing:
@@ -87,9 +108,13 @@ class Script:
             )
         written = {name: gap.caption for name, gap in gaps.items()}
         spoken = {name: gap.spoken for name, gap in gaps.items()}
-        return Speech(
-            line.words.format_map(written), line.spoken.format_map(spoken)
-        )
+        words, said = line.ways[way]
+        return Speech(words.format_map(written), said.format_map(spoken))
+
+    def speeches(self, line_id: str, **gaps: Speech) -> list[Speech]:
+        """Every way of saying a line, with its gaps filled in."""
+        count = len(self.line(line_id).ways)
+        return [self.speech(line_id, way, **gaps) for way in range(count)]
 
 
 def load_script(path: Path = paths.SCRIPT_FILE) -> Script:
@@ -136,36 +161,61 @@ def _read_line(line_id: str, table: dict, name: str) -> Line:
                 f'{where}: "{key}" is not something the game knows. A line '
                 f'has "words", and "spoken" if it is said differently.'
             )
-    values = {}
-    for key in _KEYS:
-        value = table.get(key, table['words'])
-        if not isinstance(value, str) or not value.strip():
+    words = _read_ways(table['words'], where, 'words')
+    if 'spoken' not in table:
+        spoken = words
+    else:
+        spoken = _read_ways(table['spoken'], where, 'spoken')
+        if isinstance(table['words'], list) != isinstance(
+            table['spoken'], list
+        ) or len(spoken) != len(words):
             raise ConfigError(
-                f'{where}: "{key}" must be some words in quotes, but it is '
-                f'{value!r}.'
+                f'{where}: "spoken" needs one way of saying it for each of '
+                f'the {len(words)} in "words", in the same order.'
             )
-        if any(ord(character) < 32 for character in value):
+    return Line(line_id, tuple(zip(words, spoken)))
+
+
+def _read_ways(value, where: str, key: str) -> list[str]:
+    """The words of a line: some words in quotes, or a list of ways of
+    saying it, each in quotes."""
+    if isinstance(value, list):
+        if not value:
             raise ConfigError(
-                f'{where}: "{key}" has a hidden character in it. Keep the '
-                f'text plain.'
+                f'{where}: "{key}" is an empty list. Put at least one way '
+                f'of saying it in the square brackets.'
             )
-        try:
-            gaps = _gaps(value)
-        except ValueError:
-            raise ConfigError(
-                f'{where}: "{key}" has a curly bracket that is not part of '
-                f'a gap, such as {{wizard}}.'
-            ) from None
-        unknown = gaps - set(GAPS)
-        if unknown:
-            raise ConfigError(
-                f'{where}: the game has no gap called '
-                f'{", ".join("{" + gap + "}" for gap in sorted(unknown))}. '
-                f'The gaps are '
-                f'{", ".join("{" + gap + "}" for gap in GAPS)}.'
-            )
-        values[key] = ' '.join(value.split())
-    return Line(line_id, values['words'], values['spoken'])
+        return [_read_words(way, where, key) for way in value]
+    return [_read_words(value, where, key)]
+
+
+def _read_words(value, where: str, key: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ConfigError(
+            f'{where}: "{key}" must be some words in quotes, but it is '
+            f'{value!r}.'
+        )
+    if any(ord(character) < 32 for character in value):
+        raise ConfigError(
+            f'{where}: "{key}" has a hidden character in it. Keep the '
+            f'text plain.'
+        )
+    try:
+        gaps = _gaps(value)
+    except ValueError:
+        raise ConfigError(
+            f'{where}: "{key}" has a curly bracket that is not part of '
+            f'a gap, such as {{wizard}}.'
+        ) from None
+    unknown = gaps - set(GAPS)
+    if unknown:
+        raise ConfigError(
+            f'{where}: the game has no gap called '
+            f'{", ".join("{" + gap + "}" for gap in sorted(unknown))}. '
+            f'The gaps are '
+            f'{", ".join("{" + gap + "}" for gap in GAPS)}.'
+        )
+    return ' '.join(value.split())
 
 
 def _gaps(text: str) -> set[str]:
@@ -189,6 +239,13 @@ LARGEST_NUMBER = 144
 
 def number(value: int) -> Speech:
     return Speech(str(value), numbers.number_words(value))
+
+
+def digits(value: int) -> Speech:
+    """A typed answer's digits in their order, as a gap in a line: "6
+    and 3", spoken "six and three"."""
+    written = numbers.joined(list(str(value)))
+    return Speech(written, numbers.digits_words(value))
 
 
 def fact(first: int, second: int) -> Speech:

@@ -15,7 +15,10 @@ from tests.play_helpers import (
     STEP,
     advance,
     answer_right,
+    answering,
     click_button,
+    friend_finished,
+    press_when_ready,
     start_game,
     to_wand_round,
     type_answer,
@@ -29,7 +32,7 @@ from wizardcastle.play import upgrades
 from wizardcastle.play.journey import Journey, Step
 from wizardcastle.saves import SaveStore
 from wizardcastle.scenes.pause import PauseMenu
-from wizardcastle.scenes.round import ANSWERING, RoundScreen
+from wizardcastle.scenes.round import RoundScreen
 from wizardcastle.scenes.stand_in import CELEBRATE, BattleStandIn
 from wizardcastle.scenes.upgrade import UpgradeScreen
 from wizardcastle.speech import script as scripts
@@ -155,7 +158,9 @@ def play_level(app, child: Child, most_seconds: float = 4000):
     time = 0.0
     while time < most_seconds:
         screen = app.scenes.top
-        if isinstance(screen, RoundScreen) and screen.phase == ANSWERING:
+        # The child acts only once the friend has finished speaking
+        # (RJC, Stage 4, Prompt 4), as the screens take nothing before.
+        if answering(app):
             child.act(app, screen)
             advance(app, 0.4)
             time += 0.4
@@ -163,7 +168,7 @@ def play_level(app, child: Child, most_seconds: float = 4000):
             advance(app, 2)
             time += 2
             open_choices = [b for b in screen.choice_buttons if b.enabled]
-            click_button(app, child.rng.choice(open_choices))
+            press_when_ready(app, child.rng.choice(open_choices))
         elif isinstance(screen, BattleStandIn):
             finished['battles'] += 1
             if screen.mode == CELEBRATE:
@@ -171,7 +176,8 @@ def play_level(app, child: Child, most_seconds: float = 4000):
             # Progress is already saved before the choice.
             saved = app.store.load_profile(app.profile.id)
             assert saved.progress == journey.progress()
-            click_button(app, screen.buttons.buttons[0])  # keep going
+            press_when_ready(app, screen.buttons.buttons[0])  # keep going
+            assert app.scenes.top is not screen
         else:
             app.tick(STEP)
             time += STEP
@@ -194,9 +200,13 @@ def test_a_simulated_child_plays_a_whole_level(pygame_ready):
     assert finished['questions'] == battles * TUNING.wand_questions
     # The celebration, then the next level's first battle.
     assert screen.mode == CELEBRATE
-    assert app.narrator.caption.startswith('You did it! The castle is safe!')
+    assert until(app, lambda: not app.narrator.waiting)
+    celebrations = [
+        words for words, _ in app.script.line('level.celebrate').ways
+    ]
+    assert app.narrator.caption.startswith(tuple(celebrations))
     assert journey.upgrades.to_dict() == dict.fromkeys(upgrades.KINDS, 0)
-    click_button(app, screen.buttons.buttons[0])
+    press_when_ready(app, screen.buttons.buttons[0])
     top = app.scenes.top
     assert isinstance(top, RoundScreen) and top.kind == 'shield'
     assert journey.table == TUNING.level_order[1]
@@ -209,8 +219,8 @@ def test_a_child_who_always_needs_help_still_finishes_rounds(pygame_ready):
         screen = wait_to_answer(app)
         # Wrong every time: Help goes one step at a time, by itself.
         for _ in range(3):
+            wait_to_answer(app)
             type_answer(app, screen.flow.fact.answer + 100)
-            assert until(app, lambda: screen.phase == ANSWERING)
         assert screen.flow.help_step == HelpStep.EXPLANATION
         assert until(app, lambda: screen.flow.shows_model)
         answer_right(app)
@@ -219,7 +229,7 @@ def test_a_child_who_always_needs_help_still_finishes_rounds(pygame_ready):
             lambda: (
                 not isinstance(app.scenes.top, RoundScreen)
                 or app.scenes.top is not screen
-                or screen.phase == ANSWERING
+                or answering(app)
             ),
         )
     assert until(app, lambda: isinstance(app.scenes.top, UpgradeScreen))
@@ -234,8 +244,11 @@ def test_stopping_and_starting_again_mid_question(pygame_ready):
     index = app.journey.question_number
     assert index == 1
     screen.press_help()
+    friend_finished(app)
     screen.press_help()  # the three choices
+    friend_finished(app)
     key(app, pygame.K_4)  # typed, but not confirmed
+    assert screen.entry.digits == '4'
     # Closing the window saves first.
     app.handle_event(pygame.event.Event(pygame.QUIT))
     assert not app.running
@@ -247,8 +260,10 @@ def test_stopping_and_starting_again_mid_question(pygame_ready):
     assert again.journey.question_number == index
     assert screen.finished == index  # the wand has its spark
     assert screen.flow.help_step == HelpStep.CHOICES
-    # The friend asks the same question again.
+    # The friend asks the same question again, after "Now let's charge
+    # your wands!"
     asked = scripts.fact(fact.first, fact.second).spoken
+    assert until(again, lambda: not again.narrator.waiting)
     assert again.narrator.current.speeches[-1].spoken == asked
     answer_right(again)
     assert again.journey.question_number == index + 1
@@ -261,6 +276,7 @@ def test_stopping_mid_spell_comes_back_to_the_same_spell(pygame_ready):
     type_answer(app, fact.answer)  # copied
     wait_to_answer(app)
     type_answer(app, fact.answer + 1)  # a slip
+    assert screen.flow.helped
     app.pause()
     assert isinstance(app.scenes.top, PauseMenu)
     app.scenes.top.stop_here()  # "Stop here" saves, then says goodbye
@@ -278,16 +294,20 @@ def test_stopping_after_a_battle(pygame_ready):
     app = start_game()
     to_wand_round(app)
     while not isinstance(app.scenes.top, UpgradeScreen):
-        if isinstance(app.scenes.top, RoundScreen):
-            if app.scenes.top.phase == ANSWERING:
-                answer_right(app)
+        if answering(app):
+            answer_right(app)
         app.tick(STEP)
-    click_button(app, app.scenes.top.choice_buttons[0])
+    press_when_ready(app, app.scenes.top.choice_buttons[0])
     assert until(app, lambda: isinstance(app.scenes.top, BattleStandIn))
     stand_in = app.scenes.top
     assert app.journey.step == Step.AFTER_BATTLE
-    assert app.narrator.caption.startswith('The battle is coming soon.')
-    click_button(app, stand_in.buttons.buttons[1])  # stop here
+    assert until(
+        app,
+        lambda: (app.narrator.caption or '').startswith(
+            'The battle is coming soon.'
+        ),
+    )
+    press_when_ready(app, stand_in.buttons.buttons[1])  # stop here
     assert app.closing
     battle = app.journey.learner.battle.number
 

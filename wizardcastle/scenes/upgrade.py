@@ -7,9 +7,16 @@ can't be chosen, and when all three are full this screen is skipped.
 
 The friend says "Your wand is full! Choose an upgrade." and then stays
 quiet. After a wait it explains the choices, and after a longer wait it
-suggests one, which glows (gameplay.md, "Choosing an upgrade"). Resting
-the mouse on a choice, or moving to it with the keyboard, says what it
-does, so no reading is needed.
+suggests one, which glows on and off (gameplay.md, "Choosing an
+upgrade"). Resting the mouse on a choice, or moving to it with the
+keyboard, says what it does, so no reading is needed. It waits until
+the friend has finished, so "Your wand is full! Choose an upgrade." is
+never cut off (RJC, Stage 4, Prompt 2).
+
+The choices wait for the friend too (RJC, Stage 4, Prompt 4): while the
+friend speaks, they are faded and can't be chosen. What a choice does,
+said as the child rests on it, is an aside, so the child can choose
+while it is said.
 """
 
 import pygame
@@ -19,7 +26,7 @@ from wizardcastle.canvas import Canvas
 from wizardcastle.play import upgrades
 from wizardcastle.play.upgrades import UpgradeHelp
 from wizardcastle.scenes.base import Scene
-from wizardcastle.ui import layout, round_layout, scenery
+from wizardcastle.ui import round_layout, scenery
 from wizardcastle.ui.button import (
     Button,
     ButtonGroup,
@@ -30,8 +37,11 @@ from wizardcastle.ui.button import (
 
 WAND_FULL_LINE = 'wand.full'
 EXPLAIN_LINE = 'upgrade.explain'
-POINT_SECONDS = 0.6  # resting on a choice this long says what it does
 SHORTEST_THANKS = 0.8  # the choice shows at least this long
+# The suggested upgrade's glow reaches this many times further than a
+# usual glow, so it stands out on the gold button (RJC, Stage 4, Prompt
+# 4).
+SUGGESTION_REACH = 3.0
 
 
 class UpgradeScreen(Scene):
@@ -45,7 +55,7 @@ class UpgradeScreen(Scene):
         self.suggested: str | None = None
         self.chosen: str | None = None
         self._hold = 0.0
-        self.dwell = Dwell(POINT_SECONDS)
+        self.dwell = Dwell()
         self._built_for = None
         self._build()
 
@@ -89,6 +99,7 @@ class UpgradeScreen(Scene):
                 self._chooser(kind),
                 label=labels[number],
                 glow=self._glower(kind),
+                glow_reach=SUGGESTION_REACH,
                 enabled=self._available(kind),
             )
             for number, kind in enumerate(upgrades.KINDS)
@@ -96,31 +107,29 @@ class UpgradeScreen(Scene):
         self.buttons = ButtonGroup(
             [self.speaker_button()]
             + self.choice_buttons
-            + [
-                Button(
-                    layout.PAUSE_BUTTON, 'icons/icon_pause', self.app.pause
-                ),
-                Button(
-                    layout.SETTINGS_BUTTON,
-                    'icons/icon_settings',
-                    self.open_settings,
-                ),
-            ],
+            + [self.pause_button(), self.settings_button()],
             audio=self.app.audio,
             grid=True,
+            waits_for=self.friend_speaking,
         )
 
     def _chooser(self, kind: str):
         return lambda: self.choose(kind)
 
     def _glower(self, kind: str):
-        return lambda: self.suggested == kind or self.chosen == kind
+        return lambda: self.glow(kind)
+
+    def glow(self, kind: str) -> float:
+        """How strongly a choice glows: steadily once chosen, and on
+        and off once the friend suggests it (RJC, Stage 4, Prompt 4)."""
+        if self.chosen is not None:
+            return 1.0 if self.chosen == kind else 0.0
+        if self.suggested == kind:
+            return self.help.glow(self.app.settings.reduce_motion)
+        return 0.0
 
     def _available(self, kind: str):
         return lambda: not self.journey.upgrades.full(kind)
-
-    def open_settings(self) -> None:
-        """The settings screen comes in Stage 10."""
 
     def enter(self) -> None:
         self.app.narrator.say_line(WAND_FULL_LINE)
@@ -132,7 +141,17 @@ class UpgradeScreen(Scene):
             return
         self.chosen = kind
         self.app.save()
-        self.app.narrator.say_line(upgrades.LINES[kind])
+        narrator = self.app.narrator
+        speech = narrator.speech(upgrades.LINES[kind])
+        current = narrator.current
+        # What it does, unless the friend is saying just that already,
+        # as the child rested on it.
+        if not (
+            current is not None
+            and current.aside
+            and current.speeches == (speech,)
+        ):
+            narrator.say(speech, replace_waiting=True)
         self._hold = SHORTEST_THANKS
 
     def handle_event(self, event) -> None:
@@ -147,12 +166,13 @@ class UpgradeScreen(Scene):
             if self._hold <= 0 and not narrator.busy:
                 self.app.show_current_step()
             return
-        pointed = self.dwell.update(
-            dt, pointed_at(self.buttons, self.choice_buttons)
-        )
+        pointed = None
+        if not narrator.busy:
+            pointed = pointed_at(self.buttons, self.choice_buttons)
+        pointed = self.dwell.update(dt, pointed)
         if pointed is not None:
             kind = upgrades.KINDS[pointed]
-            narrator.say_line(upgrades.LINES[kind])
+            narrator.say(narrator.speech(upgrades.LINES[kind]), aside=True)
         what = self.help.update(dt, narrator.busy)
         if what == upgrades.EXPLAIN:
             narrator.say_line(EXPLAIN_LINE)
@@ -168,7 +188,7 @@ class UpgradeScreen(Scene):
         lay = round_layout.for_theme(theme)
         scenery.draw_field(canvas, theme, assets)
         scenery.draw_steps(canvas, theme, assets, scenery.WAND_STEP)
-        scenery.draw_castle(canvas, theme, assets, lay.castle, lay.shield, 1.0)
+        scenery.draw_castle(canvas, theme, assets, lay, 1.0)
         total = self.app.tuning.wand_questions
         scenery.draw_wand(canvas, theme, assets, lay.wand_row, total, total)
         self.buttons.draw(canvas, theme, assets)

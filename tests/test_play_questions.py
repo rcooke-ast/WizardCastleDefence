@@ -29,11 +29,11 @@ NEVER_SAID = ('wrong', 'hurry', 'quick')
 
 
 def shield(fact=SIX_SEVEN, hint=False):
-    return ShieldSpellFlow(Question(fact, hint=hint), rng=random.Random(1))
+    return ShieldSpellFlow(Question(fact, hint=hint))
 
 
 def wand(fact=SIX_SEVEN, hint=False):
-    return WandQuestionFlow(Question(fact, hint=hint), rng=random.Random(1))
+    return WandQuestionFlow(Question(fact, hint=hint))
 
 
 def lines(outcome):
@@ -73,7 +73,7 @@ def test_copy_it_then_remember_it():
     assert not flow.shows_model and not flow.shows_picture
     outcome = flow.answer(RIGHT)
     assert outcome.finished and outcome.chime
-    assert lines(outcome)[0].startswith('cheer.')
+    assert lines(outcome)[0] == 'cheer.right'
     assert not flow.helped
 
 
@@ -102,6 +102,8 @@ def test_swapped_digits_in_the_shield_round_are_kind():
     flow.seen()
     outcome = flow.answer(SWAPPED)
     assert lines(outcome) == ['wand.swapped'] and outcome.keep
+    # "2 and 4 are the correct numbers to use...": the digits typed.
+    assert outcome.says[0].typed == SWAPPED
     assert flow.step == SpellStep.COPY
 
 
@@ -137,20 +139,39 @@ def test_the_wand_question_is_spoken_with_no_picture():
     assert flow.help_available
 
 
-def test_a_turned_around_fact_gets_rjcs_hint():
+def test_a_turned_around_fact_gets_rjcs_hint_with_the_picture():
+    """The hint comes with the first step of Help, only if the child
+    needs it, so the question itself is short (RJC, Stage 4, Prompt
+    4)."""
     flow = wand(hint=True)
-    assert flow.opening() == [
-        Say.question(SIX_SEVEN),
+    assert flow.opening() == [Say.question(SIX_SEVEN)]
+    outcome = flow.press_help()
+    assert outcome.says == [
         Say.line('help.turn_around', SIX_SEVEN),
+        Say.line('help.more'),
     ]
+    assert flow.shows_picture
 
 
 def test_a_right_answer_gets_a_cheer_and_a_chime():
     flow = wand()
     outcome = flow.answer(RIGHT)
     assert outcome.finished and outcome.chime
-    assert lines(outcome)[0] in {say.line_id for say in questions.CHEERS}
+    # One of the cheers: the narrator chooses which (RJC, Stage 4,
+    # Prompt 4).
+    assert outcome.says[0] == questions.CHEER
+    # Then the fact with its answer (RJC, Stage 4, Prompt 3).
+    assert outcome.says[1] == Say.answer(SIX_SEVEN)
     assert not flow.helped
+
+
+def test_a_finished_spell_says_the_fact_with_its_answer():
+    flow = shield()
+    flow.seen()
+    flow.answer(RIGHT)
+    outcome = flow.answer(RIGHT)
+    assert outcome.finished
+    assert outcome.says[1:] == [Say.answer(SIX_SEVEN)]
 
 
 def test_swapped_digits_are_not_a_mistake():
@@ -166,7 +187,7 @@ def test_swapped_digits_are_not_a_mistake():
 
 def test_help_goes_one_step_further_each_press():
     flow = wand()
-    assert lines(flow.press_help()) == ['help.picture']
+    assert lines(flow.press_help()) == ['help.picture', 'help.more']
     assert flow.shows_picture and not flow.shows_choices
     assert lines(flow.press_help()) == ['help.choices']
     assert flow.shows_choices and flow.choices == [36, 42, 48]
@@ -182,7 +203,7 @@ def test_a_wrong_answer_moves_to_the_next_step_by_itself():
     flow = wand()
     outcome = flow.answer(NOT_YET)
     assert flow.help_step == HelpStep.PICTURE
-    assert lines(outcome) == ['help.picture'] and outcome.clear
+    assert lines(outcome) == ['help.picture', 'help.more'] and outcome.clear
     flow.answer(NOT_YET)
     assert flow.help_step == HelpStep.CHOICES
     outcome = flow.answer(36)
@@ -209,7 +230,7 @@ def test_after_the_explanation_the_answer_shows_to_copy():
 def test_every_wand_question_ends_with_the_right_answer(seed):
     rng = random.Random(seed)
     fact = Fact(rng.randint(1, 12), rng.randint(1, 12))
-    flow = WandQuestionFlow(Question(fact), rng=rng)
+    flow = WandQuestionFlow(Question(fact))
     wrong = [n for n in range(1, 145) if n != fact.answer]
     for _ in range(12):
         action = rng.choice(('right', 'wrong', 'help', 'swapped'))
@@ -279,15 +300,21 @@ def test_each_row_lights_as_its_total_starts_to_be_said():
     assert counting.lit == 6 and counting.done
 
 
-def test_without_sound_the_rows_light_at_a_steady_pace():
-    counting = Counting(rows=3, follows_voice=False)
+@pytest.mark.parametrize('row_seconds', [None, 1.25, 2.0])
+def test_without_sound_the_rows_light_at_a_steady_pace(row_seconds):
+    counting = Counting(rows=3, follows_voice=False, row_seconds=row_seconds)
+    pace = counting.row_seconds
+    # No faster than one number a second (RJC, Stage 4, Prompt 4).
+    assert pace >= 1.0 and pace == (row_seconds or Counting.ROW_SECONDS)
     counting.update(Counting.READING_SECONDS - 0.1, 0, False, False)
     assert counting.lit == 0
     counting.update(0.2, 0, False, False)
     assert counting.lit == 1
-    counting.update(Counting.ROW_SECONDS, 0, False, False)
+    counting.update(pace - 0.2, 0, False, False)
+    assert counting.lit == 1  # not yet
+    counting.update(0.2, 0, False, False)
     assert counting.lit == 2
-    counting.update(2 * Counting.ROW_SECONDS, 0, False, False)
+    counting.update(2 * pace, 0, False, False)
     assert counting.lit == 3 and counting.done
 
 
@@ -331,7 +358,7 @@ def test_help_glows_on_and_off_gently():
         strengths.append(wait.glow(reduce_motion=False))
     assert min(strengths) < 0.1 and max(strengths) > 0.9
     # Slow enough never to flash: no more than once a second.
-    assert WaitPrompt.PERIOD >= 1.0
+    assert questions.GLOW_PERIOD >= 1.0
     # With reduce motion on, the glow is still.
     assert wait.glow(reduce_motion=True) == 1.0
     wait.help_pressed()
@@ -384,3 +411,89 @@ def test_the_friend_explains_after_a_wait_and_suggests_after_a_longer_one():
     assert helper.update(second - first - 1, False) is None
     assert helper.update(1, False) == upgrades.SUGGEST
     assert helper.update(100, False) is None
+
+
+def test_the_suggested_upgrade_glows_on_and_off():
+    """RJC, Stage 4, Prompt 4: a steady outline on a gold button was
+    hard to notice, so the suggestion glows on and off, as Help does."""
+    helper = upgrades.UpgradeHelp(15, 30)
+    assert helper.glow(reduce_motion=False) == 0.0
+    helper.update(30, False)
+    helper.update(30, False)
+    assert helper.suggested
+    strengths = []
+    for _ in range(40):
+        helper.update(0.1, False)
+        strengths.append(helper.glow(reduce_motion=False))
+    assert min(strengths) < 0.1 and max(strengths) > 0.9
+    assert helper.glow(reduce_motion=True) == 1.0  # still, not flashing
+
+
+# --- A child who waits in the shield round (Query 3) ------------------
+
+
+def test_the_shield_round_has_its_own_words_for_a_child_who_waits():
+    flow = shield()
+    assert flow.waiting_says() == []  # see it: the friend is showing it
+    flow.seen()
+    assert flow.waiting_says() == [Say.line('shield.take_your_time_copy')]
+    assert flow.glows_answer  # the answer to copy glows
+    flow.answer(RIGHT)
+    assert flow.waiting_says() == [Say.line('shield.take_your_time_remember')]
+    assert not flow.glows_answer  # the answer has gone
+    flow.answer(NOT_YET)  # a slip: the answer comes back to copy
+    assert flow.waiting_says() == [Say.line('shield.take_your_time_copy')]
+    assert flow.glows_answer
+
+
+def test_the_wand_round_offers_help_to_a_child_who_waits():
+    flow = wand()
+    assert flow.waiting_says() == [Say.line('wand.take_your_time')]
+    assert not flow.glows_answer
+    for _ in range(3):
+        flow.press_help()
+    assert flow.waiting_says() == []  # Help can go no further
+
+
+# --- Swapped digits again and again (Query 4) -------------------------
+
+
+def test_a_second_swap_brings_the_picture():
+    flow = wand()
+    outcome = flow.answer(SWAPPED)
+    assert lines(outcome) == ['wand.swapped']
+    assert flow.help_step == HelpStep.NONE and not flow.helped
+    outcome = flow.answer(SWAPPED)
+    # The same kind words, then after a pause, the picture appears by
+    # itself.
+    assert lines(outcome) == ['wand.swapped', 'help.picture', 'help.more']
+    assert outcome.says[1] == Say.pause()
+    assert flow.help_step == HelpStep.PICTURE and flow.shows_picture
+    assert outcome.keep and not outcome.finished
+    assert flow.helped  # it counts as Help, so the fact comes back sooner
+    outcome = flow.answer(SWAPPED)
+    assert lines(outcome) == ['wand.swapped', 'help.choices']
+    assert flow.help_step == HelpStep.CHOICES
+    flow.answer(SWAPPED)
+    assert flow.help_step == HelpStep.EXPLANATION
+    # At the last step, the answer is showing to copy: just the words.
+    outcome = flow.answer(SWAPPED)
+    assert lines(outcome) == ['wand.swapped']
+    assert flow.answer(RIGHT).finished
+
+
+def test_a_second_swap_while_remembering_brings_the_answer_back():
+    flow = shield()
+    flow.seen()
+    flow.answer(SWAPPED)  # copying: the answer is showing, so just words
+    flow.answer(SWAPPED)
+    assert flow.step == SpellStep.COPY and not flow.helped
+    flow.answer(RIGHT)
+    outcome = flow.answer(SWAPPED)
+    assert lines(outcome) == ['wand.swapped']
+    assert flow.step == SpellStep.REMEMBER
+    outcome = flow.answer(SWAPPED)
+    assert lines(outcome) == ['wand.swapped', 'shield.look_again']
+    assert flow.step == SpellStep.COPY_AGAIN and flow.shows_model
+    assert flow.helped  # as after a slip
+    assert flow.answer(RIGHT).finished

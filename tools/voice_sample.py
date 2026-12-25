@@ -37,7 +37,7 @@ def samples(script, characters) -> list[tuple[str, Speech]]:
         ('question', scripts.fact(6, 7)),
         ('answer', scripts.answer(6, 7)),
         ('counting', scripts.explanation(3, 7)[1]),
-        ('cheer', script.speech('cheer.well_done')),
+        ('cheer', script.speech('cheer.right')),
         ('names', Speech.same('Mo, Tam, and Kit.')),
     ]
 

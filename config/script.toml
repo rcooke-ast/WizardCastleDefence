@@ -11,6 +11,15 @@
 #   uses them to find each line. The words can be changed at any time.
 # - If the voice should say something different from the words shown, add a
 #   "spoken" line below the words. The words still show as written.
+# - A line can have several ways of saying it, written as a list in square
+#   brackets, one way on each line, each in quotes and followed by a comma (see
+#   [cheer.right]). The friend says one of them at random, and never the same
+#   one twice in a row, so the game stays fresh (RJC, Stage 4, Prompt 4). Add
+#   or take away ways at any time. A line with a list of ways needs a list of
+#   "spoken" ways too, one for each, if it has "spoken" at all.
+# - Praise, encouragement, and celebrations have several ways. Instructions,
+#   such as "Now try it by yourself!", have one, so a child always hears the
+#   same words for the same thing to do.
 # - Gaps in curly brackets are filled in when the line is spoken:
 #     {my_wizard}     the name the child gives their wizard
 #     {my_friend}     the friend's name
@@ -26,6 +35,8 @@
 #                     back in a mixed battle
 #     {fact}, {turned}
 #                     a fact, and the same fact the other way round
+#     {digits}        the digits a child typed, in the order typed, such as
+#                     "6 and 3"
 # - Facts and numbers are not in this file. The game says them the same way
 #   every time: "six times seven", "six times seven is forty-two", and "one
 #   hundred and forty-four".
@@ -50,7 +61,11 @@ words = "Keep going"
 words = "Stop here"
 
 [pause.goodbye]
-words = "Well done today! See you next time."
+words = [
+    "Well done today! See you next time.",
+    "Thank you for playing! See you next time.",
+    "Great work today! See you soon.",
+]
 
 # ---------------------------------------------------- First time playing ---
 
@@ -175,8 +190,13 @@ words = "This is your spell book. Each fact lights up when you know it."
 
 # ---------------------------------------------------- Charging the shield ---
 
+# Said first, with a pause before the first fact (RJC, Stage 4, Prompt 4).
 [shield.start]
-words = "Let's charge the shield!"
+words = [
+    "Let's charge the shield! Are you ready?",
+    "Time to charge the shield! Are you ready?",
+    "The shield needs charging! Are you ready?",
+]
 
 # After the fact and its answer: "One times one is one. Now you try!"
 [shield.now_you_try]
@@ -189,6 +209,22 @@ words = "Now try it by yourself!"
 [shield.copy_this]
 words = "Look at the top. Type the same number."
 
+# Said once, if a child waits a while with nothing typed (RJC, Stage 4,
+# Query 3). The first is for copying, when the answer at the top glows.
+[shield.take_your_time_copy]
+words = [
+    "Take your time. Copy the answer from the top.",
+    "There's no rush. Copy the answer from the top.",
+    "Take all the time you need. Copy the answer from the top.",
+]
+
+[shield.take_your_time_remember]
+words = [
+    "Take your time. Try it by yourself.",
+    "There's no rush. Try it by yourself.",
+    "Take all the time you need. Try it by yourself.",
+]
+
 # Before "Now you try!", for a fact seen before the other way round
 # (gameplay.md, "Order").
 [shield.turn_around]
@@ -198,41 +234,91 @@ words = "{fact} is the same as {turned}!"
 [shield.look_again]
 words = "Here it is again. Copy it once more."
 
-# RJC's words (gameplay.md, "Charging the shield").
+# After the cheer and the fact with its answer, when another shield spell
+# follows (RJC, Stage 4, Prompts 3 and 4).
+[shield.next]
+words = [
+    "Next question.",
+    "Let's try another one!",
+    "Here comes another question!",
+    "Keep going, you're doing great!",
+    "How about another question?",
+    "Let's keep charging the shield!",
+    "Here's the next challenge!",
+    "You're doing fantastic!",
+]
+
+# The first way is RJC's words (gameplay.md, "Charging the shield").
 [shield.done]
-words = "You now have a protective shield! Now let's charge your wands!"
+words = [
+    "You now have a protective shield! Now let's charge your wands!",
+    "The shield is ready! Now let's charge your wands!",
+    "Your shield is nice and strong! Now let's charge your wands!",
+]
 
 # ----------------------------------------------------- Charging the wands ---
 
 [wand.start]
-words = "Let's charge your wands!"
+words = "Now let's charge your wands!"
 
+# Swapped digits, such as 63 for 36. {digits} are the digits the child typed,
+# in their order: "6 and 3" (RJC, Stage 4, Prompt 4).
 [wand.swapped]
-words = "Those are the right numbers! Look at the order."
+words = "{digits} are the correct numbers to use, but what order should they be in?"
 
 [wand.full]
 words = "Your wand is full! Choose an upgrade."
 
 # Said once, if a child waits a while on a question with nothing typed,
-# as Help starts to glow (RJC, Stage 4, Query 2).
+# as Help starts to glow (RJC, Stage 4, Query 2 and Prompt 4).
 [wand.take_your_time]
-words = "Take your time. You can press Help if you like."
+words = [
+    "Take your time. You can press Help if you like.",
+    "There's no rush. You can press the Help button at any time.",
+    "Take all the time you need. Help is here if you want it.",
+]
 
-# Cheers after an answer. "Good try" follows an answer found with Help.
-[cheer.well_done]
-words = "Well done!"
+# After the cheer and the fact with its answer, when another wand question
+# follows (RJC, Stage 4, Prompts 3 and 4).
+[wand.next]
+words = [
+    "Next question.",
+    "Let's try another one!",
+    "Here comes another question!",
+    "Keep going, you're doing great!",
+    "How about another question?",
+    "Let's keep charging the wands!",
+    "Here's the next challenge!",
+    "You're doing fantastic!",
+]
 
-[cheer.thats_right]
-words = "That's right!"
+# A cheer after a right answer, then the fact with its answer: "Well done! Six
+# times seven is forty-two." (RJC, Stage 4, Prompts 3 and 4).
+[cheer.right]
+words = [
+    "Well done!",
+    "That's right!",
+    "You got it!",
+    "Brilliant!",
+    "Excellent!",
+    "Fantastic!",
+    "You're amazing!",
+    "What a wizard!",
+    "Keep up the great work!",
+    "You're a number ninja!",
+    "You're a maths wizard!",
+    "Great remembering!",
+]
 
-[cheer.brilliant]
-words = "Brilliant!"
-
-[cheer.you_got_it]
-words = "You got it!"
-
+# The cheer after an answer found with Help, or after a slip: it praises
+# keeping going.
 [cheer.good_try]
-words = "Good try! You got there."
+words = [
+    "Good try! You got there.",
+    "You got there in the end!",
+    "Well done for keeping going!",
+    "Great effort! You got there.",
+]
 
 # The word on the Help button.
 [help.button]
@@ -241,15 +327,23 @@ words = "Help"
 [help.picture]
 words = "Here is a picture to help."
 
+# After the picture, for every fact, so the child knows Help goes further (RJC,
+# Stage 4, Prompt 4).
+[help.more]
+words = "If you need more help, just ask!"
+
+# RJC's words (Stage 4, Prompt 4).
 [help.choices]
-words = "Which one is right?"
+words = "Which one of these options do you think is the correct answer?"
 
 [help.type_it]
 words = "Now you type it in."
 
-# RJC's words (Stage 2, Query 1), for a fact seen before the other way round.
+# For a fact seen before the other way round: said with the picture, the first
+# step of Help, instead of when the question is asked, so it comes only when it
+# helps (RJC, Stage 2, Query 1, and Stage 4, Prompt 4).
 [help.turn_around]
-words = "{fact} is the same as {turned}! And you've seen that one before! Can you remember it?"
+words = "{fact} is the same as {turned}. Do you remember that one?"
 
 # The words under the three upgrade pictures.
 [upgrade.label_stronger]
@@ -319,14 +413,30 @@ words = "Hooray! Every baddie has gone!"
 [battle.after]
 words = "Well done! Keep going, or stop here?"
 
+# At the end of a level, the friend says these in order: the celebration, then
+# the next baddies, then, after a pause, the next wizard. So the child is
+# praised first, then hears what comes next, then that help is here (RJC, Stage
+# 4, Prompt 4).
 [level.celebrate]
-words = "You did it! The castle is safe!"
-
-[level.new_wizard]
-words = "Look! {wizard} has come to help you."
+words = [
+    "You did it! The castle is safe!",
+    "Hooray! The castle is safe!",
+    "You did it! Every baddie has gone!",
+]
 
 [level.next_baddies]
-words = "Next time, {baddies} are coming!"
+words = [
+    "Wait a moment, it looks like some {baddies} are coming to attack the castle!",
+    "Look out, here come some {baddies}!",
+    "Oh! Some {baddies} are coming this way!",
+]
+
+[level.new_wizard]
+words = [
+    "Don't worry, {wizard} is here to help you! Let's get ready to defend the castle!",
+    "Look! {wizard} has come to help you. Let's get ready!",
+    "Don't worry, {wizard} has come to help! Let's get ready to defend the castle!",
+]
 
 # ------------------------------------------- Stand-ins, until later stages ---
 # Until the battle comes (Stages 5 and 6), the wizards win straight away.

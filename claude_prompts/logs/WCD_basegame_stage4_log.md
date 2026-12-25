@@ -382,3 +382,542 @@ Changed:
 - **Git:** `wizardcastle/speech/` (six files from Stage 3) is still not in git, although
   the committed game imports it. `assets/art_prompts/` is not in git either. Nothing in
   this stage is committed.
+
+## 24 December 2026: Prompt 2
+
+RJC answered Queries 3 and 4 (both as recommended), asked for a list of things to
+playtest with steps to follow, decided on Microsoft Azure for the final audio, and
+reported a playtest: "it worked well", with one problem. On the upgrade screen, the mouse
+resting on a choice cut off "Your wand is full! Choose an upgrade." RJC asked that the
+friend is never cut off, there or anywhere. RJC's words are in the stage document's
+record. No new query was needed.
+
+### The friend is never cut off
+
+`wizardcastle/speech/narrator.py`: anything said while the friend is speaking now waits
+until they have finished.
+- **The waiting list.** The narrator has a list of utterances waiting their turn, and
+  `busy` and `speaking` count it. `say` returns the utterance, so a screen can follow it,
+  and `is_waiting` says whether it has started.
+- **Only the newest waits.** With `replace_waiting=True`, a new utterance takes the place
+  of anything still waiting. Nothing is cut off, because the child never heard any of it.
+  The round screen uses this for its answers to what the child does, so the friend never
+  falls behind.
+- **The speaker button and S key.** While the friend speaks, they now say the line again
+  once the friend has finished, instead of starting it again at once. Pressing twice adds
+  nothing more.
+- **Pausing** is the one exception: `stop()` silences the friend and forgets what was
+  waiting, because the whole game stops. "Stop here" lets the friend finish asking, then
+  says goodbye; the game still closes within 8 seconds.
+- **Resting on a choice** speaks only when the friend is quiet. This applies to Help's
+  three choices and the upgrades, so "Your wand is full! Choose an upgrade." is always
+  heard in full. That was RJC's finding.
+- **The counting in Help** now waits for the explanation to start, and no row lights
+  early. If the explanation is said again (the speaker button), the rows count again in
+  step. "Now you type it in." follows the counting only if nothing else is waiting and
+  the question isn't done. If a right answer replaces an explanation that never started,
+  every row lights quietly and the answer shows.
+
+### Query 3: a child who waits in the shield round
+
+`ShieldSpellFlow.waiting_says` and `glows_answer`:
+- after 15 quiet seconds while copying (or copying again after a slip), the friend says
+  once "Take your time. Copy the answer from the top." (a new line), and the gold answer
+  at the top glows on and off until the copy is done;
+- while remembering, the friend says once "Take your time. Try it by yourself." (a new
+  line);
+- each step has its own wait, so the round screen starts a new `WaitPrompt` when the
+  spell's step changes;
+- with reduce motion on, the answer glows steadily.
+
+The wand round's wait (Query 2) now goes through the same `waiting_says`.
+
+### Query 4: swapped digits again and again
+
+- **In the wand round,** the second swap on a question says the same kind words, then
+  Help moves on by itself: "Those are the right numbers! Look at the order. Here is a
+  picture to help." It counts as Help. Each swap after that moves Help on one more step,
+  as a wrong answer does, so a child can never go round and round. At the explanation,
+  where the answer shows to copy, a swap gets only the words.
+- **In the shield round,** a second swap while remembering brings the answer back to copy,
+  as a slip does (new: `ShieldSpell.slip()`). While copying, the answer is showing, so
+  swaps only get the words.
+
+RJC wants to see how this feels in playtesting: it is task 5 on the playtest list.
+
+### The playtest list, and a way to start anywhere
+
+- `claude_prompts/WCD_basegame_stage4_playtest.md` has 14 things for RJC to try. Each
+  says how to start, what to do, what to look and listen for, and has an `RJC:` line.
+- `tools/playtest.py` starts the game for a playtest:
+  - its own save folder, `~/.WizardCastleDefence-playtest/`, so it never touches a
+    child's real progress;
+  - `--fresh`, `--level 1-12`, and `--at shield|wand|upgrade|battle|celebration`, where a
+    pretend child who is always right plays the battles before, so the game is just as it
+    would be;
+  - `--window`;
+  - settings for one run: `--font`, `--text-size`, `--reduce-motion`, `--no-captions`,
+    and `--no-sound`.
+- The `stage-workflow` skill and the stage template now end every stage with a playtest
+  list like this one.
+
+### Azure for the final audio
+
+Recorded in `gameplay.md` ("The final voice"), `PLAN.md` (Stage 11, and a note in Stage 8
+on typed names), and the `narration-pipeline` skill: Joelle stays until the names and the
+script are final, then every line is made with Microsoft Azure text to speech, kept in
+`assets/audio/`, and committed.
+
+All the game's speech today is 1,308 clips and 55,875 characters, about a ninth of the
+500,000 free characters a month that RJC mentions. Things to settle then are listed in
+`PLAN.md`:
+- which voice (Azure has British voices, including a child's, to listen to);
+- one player's name made with the rest;
+- the key kept out of git;
+- the Mac's voice as a fall-back.
+
+Making a child's name with Azure sends it to Microsoft. `PLAN.md` notes that this is a
+grown-up's choice.
+
+### Screen-check
+
+Two new moments: `shield_waiting` (the answer glowing, with the friend's words) and
+`wand_swapped_twice` (the picture after a second swap). Four moments now wait for the
+friend's words before the picture is taken: the goodbye, Help's choices, the upgrade, and
+the stand-ins. Before, the pictures caught the friend still finishing the line before. The
+tool opens the Stage 1 test screen first, so its words now stop before a play screen
+opens, as they would in the game.
+
+I looked at the whole set (`screen_checks/overview.png`): nothing cut off or overlapping,
+and every caption is the one meant.
+
+### Tests
+
+`conda run -n py313 python -m pytest -q` gives 854 passed, 1 warning (lines not used
+yet), on three runs in a row.
+
+New and changed tests:
+- **`tests/test_speech_narrator.py`, 24 tests:**
+  - the friend is never cut off, and only the newest thing waits;
+  - pausing silences the friend and what was waiting;
+  - the speaker button never cuts off;
+  - "Stop here" finishes the question, then says goodbye;
+  - five tests from Stage 3 now let the test screen's words finish before saying
+    something new.
+- **`tests/test_play_questions.py`, 310 tests:** the wait words for each step of both
+  rounds, a second swap bringing the picture (and then each further step), and a second
+  swap while remembering bringing the answer back.
+- **`tests/test_round_screen.py`, 34 tests:**
+  - a child who waits while copying, then while remembering;
+  - two swaps bringing the picture on screen;
+  - RJC's case: resting on a choice as the upgrade screen opens never cuts off "Your wand
+    is full!";
+  - the explanation waiting its turn with no row lit early;
+  - an upgrade's words waiting for the friend.
+- **`tests/test_playtest_tool.py`, 7 tests:** every `--at` step is reached, a later level
+  is reached, and the playtest never uses the real save folder.
+
+`ruff format --check` and `ruff check` pass, and no comment or docstring line is over 72
+characters. The voice clips for the two new lines were made with Joelle: 1,326 clips,
+none missing.
+
+### Files changed in Prompt 2
+
+- **New:** `tools/playtest.py`, `tests/test_playtest_tool.py`, and
+  `claude_prompts/WCD_basegame_stage4_playtest.md`.
+- **Code:**
+  - `wizardcastle/speech/narrator.py`;
+  - `wizardcastle/scenes/round.py` and `wizardcastle/scenes/upgrade.py`;
+  - `wizardcastle/play/questions.py` and `wizardcastle/learning/answers.py`
+    (`ShieldSpell.slip`);
+  - `config/script.toml` (two new lines);
+  - `tools/play_moments.py` and `tools/screen_check.py`.
+- **Tests:** `tests/test_speech_narrator.py`, `test_play_questions.py`, and
+  `test_round_screen.py`.
+- **Documents:**
+  - `gameplay.md` (thirteenth draft) and `PLAN.md`;
+  - the stage document;
+  - the `narration-pipeline` and `stage-workflow` skills, and the stage template.
+
+### Left open
+
+- RJC's playtest, from the list.
+- Carried forward:
+  - the first-time pad instruction (Stage 8);
+  - watching whether children read the wand's sparks as an answer (Stage 7);
+  - what the button to hear a typed name says once the final voice comes from Azure
+    (Stage 8, with `gameplay.md` Query 10);
+  - the Azure audio itself (Stage 11).
+- Git: `wizardcastle/speech/` is in the "working on stage 4" commit now.
+  `assets/art_prompts/` is still not in git. Nothing from Prompt 2 is committed.
+
+## 24 December 2026: Prompt 3
+
+RJC asked for two changes before playtesting the list. RJC's words are in the stage
+document's record. No query was needed.
+
+### The fact again after a right answer
+
+After every finished question, in both rounds, the friend says:
+- the cheer;
+- the fact with its answer, spoken but not captioned, because the question line already
+  shows it;
+- "Next question." (a new line, `cheer.next_question`).
+
+So the friend says "Well done! One times four is four. Next question.", and the caption
+reads "Well done! Next question."
+
+The last question of a round leads on instead. In the shield round that is "...You now
+have a protective shield! Now let's charge your wands!"; in the wand round, it is the
+upgrade.
+
+The flows give the cheer and the fact (`well_done`), and the round screen adds "Next
+question." when another question follows. Each question now takes about two seconds
+longer, as the friend says more. The friend is never cut off, so the next question waits.
+
+### The shield covers the castle and the wizards
+
+The castle's corner now follows RJC's battle picture,
+`assets/art_prompts/scene/check_shield_layout.png`:
+- **The scene.** The castle sits on the right, with the child's wizard at the gate and two
+  stone spots just in front, towards the forest. Until the wizard designer (Stage 8), the
+  wizard is `wizard_parts/wizard_base`, the template every wizard is built from.
+- **The shield** is a dome centred just past the castle's far side, as in the battle.
+  - **At its smallest,** it covers the castle, the wizard, and the spots (`shield_rects`
+    works out the height so every corner is inside).
+  - **As it charges,** it grows out towards the forest and the sky. Fully charged, it is
+    about twice its smallest height and fills the corner, with a gap from the number pad.
+  - **The shield round** starts at the smallest shield (before, there was none) and grows
+    a step with each spell. In the wand round, the upgrade, and the stand-ins it is full.
+  - **Drawing order:** the wizard is drawn in front of the shield, so it stays bright, as
+    `gameplay.md` says for the battle.
+- **Room for it.** The question panel is now 780 wide (it was 860), so the corner is 560.
+  The fact still fits at every size: OpenDyslexic at the middle size goes from 96 to 95.8.
+  12 × 12's sparks are unchanged, at 23.8 to 30.6 units.
+- **Drawing it.** The shield picture is drawn once at full size, and a growing shield is
+  shrunk from it, keeping the last size. Before, each in-between size drew the picture
+  afresh, which would have stuttered and filled the picture cache.
+
+New theme sizes: the castle is now 230 (it was 360); `gate_wizard` is 125, and `spot` is
+110.
+
+### Checks
+
+- **Screen-check:** all 30 moments were redrawn in both fonts at three text sizes, and the
+  castle's moments at all four. Nothing is cut off or overlapping, the wizard and spots
+  are under the shield at every step, and the caption after a right answer reads "...Next
+  question.".
+- **Frame rate** at this Mac's full resolution:
+
+  | Screen | Frames a second |
+  |---|---|
+  | shield round | 72 |
+  | waiting, with the answer glowing | 71 |
+  | wand question | 67 |
+  | upgrade | 70 |
+  | counting | 61 |
+  | 12 × 12 | 62 |
+
+  The counting is close to the 60 limit (16.3 ms a frame, against 16.7). If it matters, or
+  for the battle in Stage 5, keep the still background as one picture.
+- **Voice:** the clip for "Next question." was made with Joelle: 1,327 clips, none missing.
+- **Tests:** `conda run -n py313 python -m pytest -q` gives 864 passed, 1 warning (lines
+  not used yet), on three runs in a row.
+  - `tests/test_round_screen.py`: the smallest shield covers the castle, the wizard, and
+    the spots at every text size and font; the full shield is bigger both ways and clear
+    of the pad, Help, and the wand; the fact and "Next question." are said after a right
+    answer; the last question leads on.
+  - `tests/test_play_questions.py`: the fact follows the cheer in both rounds.
+- **Style:** `ruff format --check` and `ruff check` pass, and no comment or docstring line
+  is over 72 characters.
+
+### Files changed in Prompt 3
+
+- **Code:**
+  - `wizardcastle/play/questions.py` and `wizardcastle/scenes/round.py`;
+  - `wizardcastle/ui/round_layout.py` and `wizardcastle/ui/scenery.py`;
+  - `wizardcastle/scenes/upgrade.py` and `wizardcastle/scenes/stand_in.py`;
+  - `wizardcastle/theme.py` and `config/script.toml`.
+- **Tests:** `tests/test_round_screen.py` and `tests/test_play_questions.py`.
+- **Documents:**
+  - `gameplay.md` (fourteenth draft) and `PLAN.md` (Stage 4, and the gate wizard in
+    Stage 8);
+  - the stage document, and the playtest list (tasks 1 and 4 now listen for the fact and
+    "Next question.", and task 1 looks at the shield);
+  - the `question-screen` skill.
+
+### Left open
+
+- RJC's playtest of the 14 tasks.
+- Carried forward, as before:
+  - the first-time pad instruction (Stage 8);
+  - children and the wand's sparks (Stage 7);
+  - typed names once the voice comes from Azure (Stage 8);
+  - the Azure audio (Stage 11);
+  - the child's own wizard at the gate (Stage 8).
+- Nothing from Prompt 3 is committed.
+
+## 25 December 2026: Prompt 4
+
+RJC played the 14 things to try ("Overall, the game feels good to play") and asked for
+changes on the `RJC:` lines of `claude_prompts/WCD_basegame_stage4_playtest.md`. RJC's
+words are quoted in the stage document's record. Every change is built, except "More help"
+on the Help button, which doesn't fit at the larger text sizes: that is Query 5, in the
+stage document.
+
+Checking every `RJC:` line also found RJC's answer to `gameplay.md` Query 10 (a typed
+name that sounds wrong). It had been in the file since the end of Stage 3, but no one had
+recorded it. It is now recorded and settled, and noted for Stage 8.
+
+The tests at the start of this prompt: 858 passed and 6 failed, all because RJC changed
+"Let's charge the shield!" to "...Are you ready?" and the tests had the old words written
+in. The tests now read the words from the script.
+
+### The child listens first
+
+RJC: "it should not be possible to interact with the game until the friend has finished
+speaking ... a general principle that should be applied throughout the game".
+- **`narrator.holding`**: whether the child waits for the friend. It is true while the
+  friend says something, and while something waits its turn, including the pause between
+  messages.
+- **Buttons that wait.** `Button(waits=True)` is the default, and
+  `ButtonGroup(waits_for=...)` fades those buttons and ignores their presses while the
+  friend speaks. The focus ring still moves. The round screen, the upgrade, and the
+  stand-ins wait. The round screen's `accepting()` also checks `holding`, so the number
+  keys on the keyboard wait too.
+- **Never waiting:** the speaker button, the pause button, the settings button, and the
+  pause menu. New `Scene.pause_button()` and `settings_button()` make the corner buttons
+  in one place, replacing three copies.
+- **The fade** is the same look as the tick before a digit is typed, so faded always means
+  "not now". It is drawn in faded colours, with the picture see-through. Covering each
+  button with a see-through layer cost about 1.5 ms a frame. The first try at drawing
+  only the pictures see-through left pale squares around them, seen in the screen-check
+  pictures and fixed.
+- **Asides.** Words the child asks for by resting on a choice (Help's numbers, what an
+  upgrade does) are said with `aside=True`. They start at once, never hold the child up,
+  and the speaker button doesn't repeat them: it repeats the question. Choosing an upgrade
+  while its words are being said doesn't say them twice.
+- **The speaker button** (task 8): pressing while the friend speaks says it again once,
+  after they finish. Pressing while the friend is already saying it again adds nothing. A
+  test presses all the way through both and counts two starts. With the new rule taken
+  out, it counted six.
+
+### The friend takes their time
+
+- **Pauses** (`[speaking]` in `config/tuning.toml`, new, read by `config.py`):
+  `between_messages_seconds = 1.0`, `between_sentences_seconds = 0.3`. The narrator has a
+  new `RESTING` state between the parts of one utterance. Something said within a second
+  of the friend finishing waits for the pause. `narrator.BREAK` starts a new message within
+  one utterance. This is used before "You now have a protective shield!", after the first
+  swap's words when the picture follows, in the battle's stand-in, and before the next
+  wizard at the end of a level.
+- **"Let's charge the shield! Are you ready?"** is said as its own utterance, so the
+  friend pauses a second before the first fact. The speaker button then repeats the fact,
+  not the greeting.
+- **Counting** (task 6): `counting_seconds_per_number = 1.25`. Each running total is
+  followed by `Pause(beat=1.25)`, so each number starts 1.25 seconds after the one before,
+  or 0.3 seconds after a long one finishes. Without sound, the rows light at the same
+  pace.
+- **One message at a time in the caption**: a caption now shows only the message being
+  said. That keeps the celebration's bubble from covering the question panel at the
+  largest sizes, which a test found. Without sound, the messages show one after another,
+  each long enough to read.
+- **Resting on a choice** says it after 0.25 seconds (it was 0.6), from one value,
+  `button.POINT_SECONDS`.
+
+### Fresh words
+
+- `config/script.toml`: `words` can be a list. `Line.ways`, `Script.speech(id, way)`, and
+  `Script.speeches(id)` handle it, with clear messages for an empty list or a "spoken" list
+  that doesn't match. `narrator.speech(id)` picks a way at random, never the way it used
+  last time for that line.
+- **New and changed lines:**
+  - `cheer.right` (12 ways, replacing the four cheer lines) and `cheer.good_try` (4);
+  - `shield.next` and `wand.next` (8 each, replacing `cheer.next_question`), each with its
+    own "Let's keep charging the shield!" or "...wands!";
+  - the three waiting lines (3 each, with RJC's "There's no rush...");
+  - `shield.start`, `shield.done`, and `pause.goodbye` (3 each, RJC's first);
+  - `level.celebrate`, `level.next_baddies`, and `level.new_wizard` (3 each), in RJC's
+    order;
+  - `wand.swapped` and `help.choices` in RJC's words;
+  - `help.more` ("If you need more help, just ask!");
+  - `help.turn_around` in RJC's words.
+- **Instructions keep one way.** "Now you try!", "Now try it by yourself!", the Help
+  lines, and the upgrade lines, so a child always hears the same words for the same thing.
+  The script's header explains how to add ways.
+- **`{digits}`**, a new gap: the digits as typed, "6 and 3" (spoken "six and three"), or
+  "1, 0, and 8". Every swapped answer a child can type (41 of them) gets its clip.
+
+### Help, the hint, and the upgrade
+
+- **The turn-around hint** ("Other feedback"): the wand question is only the fact. Help's
+  first step shows the picture and says "7 × 11 is the same as 11 × 7. Do you remember
+  that one?" for a fact seen the other way round, or "Here is a picture to help."
+  otherwise, then "If you need more help, just ask!" The shield round keeps its hint,
+  because there the fact is being taught.
+- **"More help" on the button** (task 5): built, measured, and taken out. The Help button
+  is 420 wide, with 276 beside its picture. "Even more help" needs 327 at the middle size,
+  and "More help" needs 419 at the largest OpenDyslexic size. Query 5 has the
+  recommendation and the other ways. A test now checks that the word "Help" fits at every
+  size and font.
+- **The upgrade suggestion** (task 9): it glows on and off every 2 seconds, steadily with
+  reduce motion (`UpgradeHelp.glow`, and a shared `questions.pulse`). Its glow reaches 3
+  times as far (`Button(glow_reach=...)`), so it shows on the grass instead of being gold
+  on gold. A chosen upgrade still glows steadily.
+- **The celebration** (task 12): "You did it! The castle is safe! Wait a moment, it looks
+  like some trolls are coming to attack the castle!", a pause, then "Don't worry, Tam is
+  here to help you! Let's get ready to defend the castle!"
+
+### Tools
+
+- `tools/playtest.py`: `--at hint`, a wand round that starts with a fact seen before the
+  other way round. It chooses one that isn't a square and has the biggest numbers, such as
+  10 × 4 at level 3.
+- `tools/play_moments.py`:
+  - moments wait for the friend before each thing the child does, as a child must;
+  - new moments: `wand_listening` (the pad faded), `help_hint`, `upgrade_ready`,
+    `battle_stand_in_ready`, and `celebration_helper`;
+  - `upgrade_suggest` is caught after the friend has finished, at the glow's brightest.
+- `tools/screen_check.py`: each picture starts from a new player (the end of a level was
+  changing where the next moment started), and the friend's choice of words is seeded, so
+  the pictures are the same every run.
+- `tools/voice_sample.py`: `cheer.right` in place of the old cheer line.
+
+### Checks
+
+- **Tests:** `conda run -n py313 python -m pytest -q` gives 907 passed, 1 warning (lines
+  not used yet), on three runs.
+  - `tests/test_speech_narrator.py`:
+    - the pauses between messages and sentences;
+    - a break within one utterance;
+    - the counting beat;
+    - never the same way twice;
+    - `holding`, and asides;
+    - RJC's speaker test.
+  - `tests/test_round_screen.py`:
+    - nothing answered while the friend speaks, with speaker and pause still working;
+    - the pause before the first fact;
+    - the hint with Help;
+    - the counting at 1.25 seconds a row;
+    - the Help word fitting;
+    - no upgrade chosen while the friend speaks;
+    - the suggestion pulsing, and steady with reduce motion;
+    - "Keep going" waiting;
+    - the celebration's order;
+    - every caption fitting, now with every way of every line and the longest names, on
+      both screens.
+  - `tests/test_play_questions.py`: Help's words, the hint, the pulse, and the counting
+    pace without sound.
+  - `tests/test_speech_script.py`: lists of ways, their mistakes, `{digits}`, and every
+    way having its clip.
+  - `tests/test_play_loop.py`, `tests/play_helpers.py`, and
+    `tests/test_playtest_tool.py`: the simulated child waits for the friend, as a child
+    must.
+- **Style:** `ruff format` and `ruff check` pass on `wizardcastle`, `tools`, and `tests`.
+- **Screen-check:** all 34 moments, in both fonts, at all four text sizes, and with each
+  kind of colour blindness and in grey (`screen_checks/overview.png`). I looked at them:
+  nothing cut off or overlapping. The fade shows in grey and with colour blindness, and
+  the suggestion's wide glow is easy to see. Two things were found and fixed: the pale
+  squares, and pictures caught before the friend's words appeared, after the new pause.
+- **Frame rate** at this Mac's full resolution, in a hidden window, the same way as
+  before:
+
+  | Screen | Each frame | Frames a second |
+  |---|---|---|
+  | shield round, friend speaking | 14.2 ms | 71 |
+  | wand question, pad faded | 15.3 ms | 65 |
+  | wand question, pad bright | 15.0 ms | 67 |
+  | counting, everything faded | 16.6 ms | 60 |
+  | 12 × 12 | 16.3 ms | 61 |
+  | upgrade, suggestion glowing | 15.5 ms | 65 |
+
+  The counting is at the 60-frame limit, as it was in Prompt 3 (16.3 ms). For Stage 5,
+  keeping the still background as one picture would win back time.
+- **Voice:** `python -m tools.make_voice` made 268 new clips with Joelle (1,449 in all,
+  none missing). All the game's speech is now 60,879 characters, about an eighth of
+  Azure's free month.
+- **How long the child listens** between questions, with Joelle's real clips: from
+  pressing the tick to the next question being ready takes 8.3 seconds on average in the
+  wand round (7.8 to 8.7) and 9.8 in the shield round (9.5 to 10.2). Most of that is the
+  cheer, the fact again, the "next" line, the second's pause, and the next question. RJC
+  asked for more time, so it is unchanged, but it is on the playtest list (task 16).
+- **Accessibility review** (weaknesses first):
+  - should-fix: "just ask" doesn't say what to do, since a child can't ask out loud, so
+    it is in Query 5, with "press Help again" recommended;
+  - to watch: the listening time above;
+  - nice-to-have: RJC's longer wordings (12 and 15 words) could be shorter ("Which one do
+    you think is right?", "6 and 3 are the right numbers! What order do they go in?");
+  - nice-to-have: some cheers praise the child ("You're amazing!") rather than the effort.
+    Effort praise holds up better for children who struggle, so this is to watch with
+    children in Stage 7;
+  - nice-to-have: "attack the castle" and "the next challenge" are a little stronger than
+    the game's usual "silly baddies";
+  - nice-to-have: a key pressed while the friend speaks is ignored without a sound. A
+    confident child who types during "six times seven" types again.
+
+  Everything else passes. Verdict: ready for RJC's playtest.
+- **Playtest-simulation** of the changes:
+  - **Dana (dyslexia):** hears every message, with a pause to take each in, and reads one
+    short caption at a time. The faded pad tells Dana when to listen without any reading.
+    "Just ask" could puzzle a literal reader (Query 5).
+  - **Milo (dyscalculia):** the counting is slower, and the hint comes only with Help, so
+    the question is one fact to hold, not two. "6 and 3 are the correct numbers"
+    names the digits without giving the answer.
+  - **Alex (ADHD):** fresh words help keep attention, but there is more listening between
+    questions (about 8 seconds). Pressing during the friend's words does nothing, which
+    could frustrate. The fade shows why. The look-away path is unchanged: the waiting words
+    vary, and Help still glows.
+
+### Decisions made in this prompt (Claude's, for RJC to change)
+
+1. Pausing never waits: the pause button, Escape, and the pause menu, so a child can
+   always stop. The speaker button never waits either.
+2. Only presses wait: the focus ring still moves with Tab and the arrows while the friend
+   speaks.
+3. Asides: hearing a choice's number or an upgrade's words never holds the child up, and
+   the speaker button repeats the question, not the number.
+4. Instructions keep one way of saying them, and only praise, encouragement,
+   celebrations, and the goodbye vary. I added a few ways of my own (such as "Great
+   remembering!", "Well done for keeping going!", and "The shield is ready!"), all in
+   `config/script.toml` to change.
+5. A 0.3-second pause between sentences, as well as RJC's second between messages.
+6. Counting at 1.25 seconds a number, the slower of RJC's two suggestions.
+7. A response to a very quick answer also waits for the second's pause. The chime is
+   immediate.
+8. The suggested upgrade's glow reaches three times as far as other glows.
+9. After a second swap: the swapped words, a pause, then the picture's words.
+
+### Files changed in Prompt 4
+
+- **Code:**
+  - `wizardcastle/speech/narrator.py`, `script.py`, `names.py`, and `numbers.py`;
+  - `wizardcastle/play/questions.py` and `upgrades.py`;
+  - `wizardcastle/scenes/base.py`, `round.py`, `upgrade.py`, and `stand_in.py`;
+  - `wizardcastle/ui/button.py`, `wizardcastle/canvas.py`, `wizardcastle/text.py`,
+    `wizardcastle/config.py`, and `wizardcastle/app.py`.
+- **Config:** `config/script.toml` (with RJC's own edits kept) and `config/tuning.toml`
+  (`[speaking]`).
+- **Tools:** `tools/playtest.py`, `play_moments.py`, `screen_check.py`, and
+  `voice_sample.py`.
+- **Tests:** `tests/test_speech_narrator.py`, `test_speech_script.py`,
+  `test_round_screen.py`, `test_play_questions.py`, `test_play_loop.py`,
+  `test_playtest_tool.py`, and `play_helpers.py`.
+- **Documents:**
+  - `gameplay.md` (fifteenth draft), with Query 10 settled, and `PLAN.md` (Stages 4, 8,
+    and 10);
+  - the stage document (Query 5, and the record of Prompt 4);
+  - the second part of the playtest list (tasks 15 to 24);
+  - the `question-screen`, `narration-pipeline`, and `input-navigation` skills.
+
+### Left open
+
+- Query 5 (the Help button's word, and "just ask"), and RJC's second playtest.
+- Carried forward:
+  - school check practice and waiting for the friend (Stage 10);
+  - the first-time pad instruction (Stage 8);
+  - children and the wand's sparks (Stage 7);
+  - typed names with the Azure voice (Stage 8);
+  - the Azure audio (Stage 11);
+  - the child's own wizard at the gate (Stage 8).
+- Nothing from Prompts 3 and 4 is committed. `tools/playtest.py`,
+  `tests/test_playtest_tool.py`, and `assets/art_prompts/` are still not in git.

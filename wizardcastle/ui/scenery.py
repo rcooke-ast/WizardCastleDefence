@@ -21,9 +21,10 @@ SPARK = 'effects/spark'
 EMPTY_SPARK = 'effects/spark_empty'
 WAND = 'icons/icon_step_wand'
 CASTLE = 'scene/castle'
-# The shield starts this big, as a share of its full size, and grows to
-# full size as the round's spells are finished.
-SMALLEST_SHIELD = 0.4
+SPOT = 'scene/spot'
+# The child's own wizard, until the wizard designer comes (Stage 8):
+# the template every wizard is built from.
+GATE_WIZARD = 'wizard_parts/wizard_base'
 # The steps in the strip, by number.
 SHIELD_STEP = 0
 WAND_STEP = 1
@@ -78,27 +79,53 @@ def draw_steps(canvas: Canvas, theme: Theme, assets, current: int) -> None:
         )
 
 
-def shield_rect(full: pygame.FRect, level: float) -> pygame.FRect | None:
-    """The shield at ``level`` (0 to 1) of the way to full: none at 0,
-    then growing from SMALLEST_SHIELD of its size, from the ground up,
-    so it always sits over the castle."""
-    if level <= 0:
-        return None
-    share = SMALLEST_SHIELD + (1 - SMALLEST_SHIELD) * min(1.0, level)
-    rect = pygame.FRect(0, 0, full.width * share, full.height * share)
+def shield_rect(
+    smallest: pygame.FRect, full: pygame.FRect, level: float
+) -> pygame.FRect:
+    """The shield at ``level`` (0 to 1): from its smallest, which still
+    covers the castle and the wizards, to fully charged. It grows from
+    the castle's side, out towards the forest and the sky."""
+    level = max(0.0, min(1.0, level))
+    width = smallest.width + (full.width - smallest.width) * level
+    height = smallest.height + (full.height - smallest.height) * level
+    rect = pygame.FRect(0, 0, width, height)
     rect.midbottom = full.midbottom
     return rect
 
 
+class _Scaled:
+    """The shield picture at the size it is drawn now.
+
+    The picture is drawn once at full size, and shrunk from that, so a
+    growing shield never draws the picture again each frame. The latest
+    size is kept, so a shield that isn't growing costs nothing.
+    """
+
+    def __init__(self):
+        self.key = None
+        self.image = None
+
+    def get(self, full_image: pygame.Surface, size) -> pygame.Surface:
+        if size == full_image.get_size():
+            return full_image
+        key = (full_image, size)
+        if key != self.key:
+            self.key = key
+            self.image = pygame.transform.smoothscale(full_image, size)
+        return self.image
+
+
+_SCALED = _Scaled()
+
+
 def draw_castle(
-    canvas: Canvas,
-    theme: Theme,
-    assets,
-    castle: pygame.FRect,
-    full_shield: pygame.FRect,
-    shield_level: float,
+    canvas: Canvas, theme: Theme, assets, lay, shield_level: float
 ) -> None:
-    """The castle, with the shield over it at ``shield_level``."""
+    """The stone spots, the castle, the shield at ``shield_level`` over
+    them, and the child's wizard at the gate. The wizard is drawn in
+    front of the shield, so it stays bright (gameplay.md, "The
+    battle")."""
+    castle = lay.castle
     picture(
         canvas,
         assets,
@@ -108,16 +135,27 @@ def draw_castle(
         castle.height,
         anchor='midbottom',
     )
-    rect = shield_rect(full_shield, shield_level)
-    if rect is not None:
-        picture(
-            canvas,
-            assets,
-            SHIELD,
-            rect.topleft,
-            rect.width,
-            rect.height,
-        )
+    for spot in lay.spots:  # on the ground in front of the castle
+        picture(canvas, assets, SPOT, spot.topleft, spot.width, spot.height)
+    full = lay.shield_full
+    rect = shield_rect(lay.shield_smallest, full, shield_level)
+    full_image = assets.image(
+        SHIELD, canvas.px(full.width), canvas.px(full.height)
+    )
+    image = _SCALED.get(
+        full_image, (canvas.px(rect.width), canvas.px(rect.height))
+    )
+    canvas.blit(image, rect.topleft)
+    wizard = lay.gate_wizard
+    picture(
+        canvas,
+        assets,
+        GATE_WIZARD,
+        wizard.midbottom,
+        wizard.width,
+        wizard.height,
+        anchor='midbottom',
+    )
 
 
 def draw_wand(

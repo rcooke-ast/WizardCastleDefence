@@ -177,7 +177,7 @@ def draw_text(
     text: str,
     position,
     role: str = 'body',
-    colour: str = 'text',
+    colour: str | tuple[int, int, int] = 'text',
     bold: bool = False,
     max_width: float | None = None,
     anchor: str = 'topleft',
@@ -187,11 +187,13 @@ def draw_text(
 
     ``position`` is where the ``anchor`` point of the whole block goes,
     in logical units. Lines are always left-aligned within the block.
+    ``colour`` is the name of a theme colour, or a colour worked out
+    from one, such as a faded button's words.
     """
     block = make_block(canvas, theme, text, role, bold, max_width, px)
     pixel_rect = pygame.Rect(0, 0, round(block.width), round(block.height))
     setattr(pixel_rect, anchor, canvas.point(position))
-    ink = theme.colour(colour)
+    ink = theme.colour(colour) if isinstance(colour, str) else colour
     glyph_offset = (block.line_height - block.font.get_height()) / 2
     for number, line in enumerate(block.lines):
         x = pixel_rect.x

@@ -104,7 +104,9 @@ SIZES = {
     'fact_largest': 96,  # the largest a fact is written, at any text size
     'pad_key': 128,  # each key of the number pad
     'pad_gap': 18,  # the gap between the keys
-    'castle': 360,  # the castle on the right of the round screen
+    'castle': 230,  # the castle on the right of the round screen
+    'gate_wizard': 125,  # the child's wizard at the castle gate
+    'spot': 110,  # a stone spot, where a wizard stands
     'wand_spark': 54,  # each spark in the wand's row
     'upgrade_button': 300,  # each of the three upgrade buttons
 }

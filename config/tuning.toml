@@ -83,6 +83,21 @@ more_from_level = 3
 first_wait_seconds = 15
 second_wait_seconds = 30
 
+[speaking]
+# How the friend takes their time (RJC, Stage 4, Prompt 4). These can have a
+# decimal point, such as 1.25.
+#
+# Seconds of quiet between two things the friend says, such as "Let's charge the
+# shield! Are you ready?" and the first fact.
+between_messages_seconds = 1.0
+# Seconds of quiet between two sentences of one thing the friend says, such as
+# "Well done!" and "Six times seven is forty-two."
+between_sentences_seconds = 0.3
+# How long each number takes, in seconds, as the friend counts up in Help's
+# explanation ("Seven... fourteen... twenty-one..."): no faster than one number
+# a second.
+counting_seconds_per_number = 1.25
+
 [answer_speed]
 # Answer speed is kept privately, for choosing questions and for the grown-ups
 # area. The child never sees it, and it never locks a level.

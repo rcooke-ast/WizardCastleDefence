@@ -5,6 +5,10 @@ on to one step: the shield round's three steps, the wand round, each
 step of Help, a child who waits, the upgrade, and the stand-ins. The
 facts are chosen to show the picture well: 3 × 4 in the shield round,
 6 × 7 in the wand round, and 12 × 12, the biggest picture.
+
+The child can't answer or choose while the friend speaks (RJC, Stage 4,
+Prompt 4), so each moment waits for the friend before the next thing
+the child does, as a child would.
 """
 
 import pygame
@@ -26,6 +30,20 @@ def advance(app: App, seconds: float) -> None:
         app.tick(STEP)
 
 
+def quiet(app: App) -> None:
+    """The tool opens the Stage 1 test screen first: its words stop, so
+    the play screen speaks as it would in the game."""
+    app.narrator.stop()
+
+
+def until_caption(app: App, words: str) -> None:
+    """Move on until the friend's caption is ``words``."""
+    for _ in range(round(30 / STEP)):
+        if app.narrator.caption == words:
+            return
+        app.tick(STEP)
+
+
 def until_answering(app: App) -> RoundScreen:
     screen = app.scenes.top
     for _ in range(round(30 / STEP)):
@@ -35,8 +53,36 @@ def until_answering(app: App) -> RoundScreen:
     return screen
 
 
+def until_said(app: App) -> None:
+    """Until the friend has started saying what is waiting, after the
+    pause between messages, with a moment to show its caption."""
+    for _ in range(round(30 / STEP)):
+        if not app.narrator.waiting:
+            break
+        app.tick(STEP)
+    advance(app, 0.3)
+
+
+def until_turn(app: App) -> None:
+    """Until the friend has finished, and the child can act."""
+    for _ in range(round(30 / STEP)):
+        if not app.narrator.holding:
+            return
+        app.tick(STEP)
+
+
+def press_help(app: App, times: int) -> RoundScreen:
+    """Press Help, waiting for the friend each time, as a child must."""
+    screen = app.scenes.top
+    for _ in range(times):
+        until_turn(app)
+        screen.press_help()
+    return screen
+
+
 def round_screen(app: App, kind: str, fact: Fact, done: int) -> RoundScreen:
     """A round with ``done`` questions finished, asking ``fact``."""
+    quiet(app)
     journey = app.journey
     journey.begin_battle()
     learner = journey.learner
@@ -98,6 +144,18 @@ def shield_slip(app: App) -> None:
     advance(app, 0.5)
 
 
+def shield_waiting(app: App) -> None:
+    """A child who waits while copying: the friend's words once, and
+    the answer to copy glowing (caught at its brightest)."""
+    screen = round_screen(app, SHIELD, Fact(3, 4), done=2)
+    until_answering(app)
+    advance(app, app.tuning.friend_first_wait_seconds + 0.5)
+    for _ in range(round(3 / STEP)):
+        if screen.answer_glow() > 0.95:
+            break
+        app.tick(STEP)
+
+
 def shield_done(app: App) -> None:
     """The last spell is right: the shield is full, and the friend says
     so."""
@@ -118,6 +176,13 @@ def wand_question(app: App) -> None:
     until_answering(app)
 
 
+def wand_listening(app: App) -> None:
+    """While the friend asks the question, the pad and Help are faded:
+    the child listens first (RJC, Stage 4, Prompt 4)."""
+    round_screen(app, WAND, Fact(6, 7), done=2)
+    advance(app, 0.3)
+
+
 def wand_typed(app: App) -> None:
     """The child has typed 42, ready to press the tick."""
     wand_question(app)
@@ -128,7 +193,19 @@ def wand_swapped(app: App) -> None:
     """Swapped digits: a kind second look, with 24 still showing."""
     wand_question(app)
     type_answer(app, 24)
-    advance(app, 0.3)
+    until_said(app)
+
+
+def wand_swapped_twice(app: App) -> None:
+    """Swapped digits a second time: the picture appears by itself, and
+    after a pause, the friend says so."""
+    wand_question(app)
+    type_answer(app, 24)
+    until_turn(app)
+    type_answer(app, 24)
+    until_caption(
+        app, 'Here is a picture to help. If you need more help, just ask!'
+    )
 
 
 def wand_cheer(app: App) -> None:
@@ -160,27 +237,35 @@ def wand_waiting(app: App) -> None:
 def help_picture(app: App) -> None:
     """Help, step 1: the picture beside the question."""
     wand_question(app)
-    app.scenes.top.press_help()
-    advance(app, 0.3)
+    press_help(app, 1)
+    until_said(app)
+
+
+def help_hint(app: App) -> None:
+    """Help, step 1, for a fact seen before the other way round: the
+    friend's hint comes with the picture (RJC, Stage 4, Prompt 4)."""
+    screen = round_screen(app, WAND, Fact(7, 11), done=2)
+    learner = app.journey.learner
+    learner.round[learner.index] = Question(Fact(7, 11), hint=True)
+    screen._start_question(first=False)
+    until_answering(app)
+    press_help(app, 1)
+    until_said(app)
 
 
 def help_choices(app: App) -> None:
     """Help, step 2: three choices in place of the number keys, with
     one chosen."""
     wand_question(app)
-    screen = app.scenes.top
-    screen.press_help()
-    screen.press_help()
+    screen = press_help(app, 2)
+    until_turn(app)
     screen.choose(1)
-    advance(app, 0.3)
 
 
 def help_counting(app: App) -> None:
     """Help, step 3: the friend has counted three rows so far."""
     wand_question(app)
-    screen = app.scenes.top
-    for _ in range(3):
-        screen.press_help()
+    screen = press_help(app, 3)
     for _ in range(round(30 / STEP)):
         if screen.counting.lit >= 3:
             break
@@ -190,9 +275,7 @@ def help_counting(app: App) -> None:
 def help_explained(app: App) -> None:
     """After the counting: 6 × 7 = 42 at the top, to copy."""
     wand_question(app)
-    screen = app.scenes.top
-    for _ in range(3):
-        screen.press_help()
+    press_help(app, 3)
     advance(app, 25)
 
 
@@ -200,9 +283,7 @@ def help_biggest(app: App) -> None:
     """The biggest picture, 12 × 12, fully counted."""
     round_screen(app, WAND, Fact(12, 12), done=4)
     until_answering(app)
-    screen = app.scenes.top
-    for _ in range(3):
-        screen.press_help()
+    press_help(app, 3)
     advance(app, 40)
 
 
@@ -214,8 +295,16 @@ def upgrade(app: App) -> None:
     app.journey.begin_battle()
     app.journey.step = Step.UPGRADE
     app.journey.upgrades.choose(upgrades.FURTHER)
+    quiet(app)
     app.scenes.switch(UpgradeScreen(app))
     advance(app, 0.5)
+
+
+def upgrade_ready(app: App) -> None:
+    """The friend has finished: the three upgrades brighten, ready to
+    choose."""
+    upgrade(app)
+    until_turn(app)
 
 
 def upgrade_suggest(app: App) -> None:
@@ -225,31 +314,57 @@ def upgrade_suggest(app: App) -> None:
     app.journey.step = Step.UPGRADE
     for _ in range(3):
         app.journey.upgrades.choose(upgrades.MORE_OFTEN)
+    quiet(app)
     screen = UpgradeScreen(app)
     app.scenes.switch(screen)
     for _ in range(round(60 / STEP)):
         if screen.suggested is not None:
             break
         app.tick(STEP)
-    advance(app, 0.5)
+    # Once the friend has said so, caught at its brightest, as it glows
+    # on and off.
+    until_turn(app)
+    for _ in range(round(3 / STEP)):
+        if screen.glow(screen.suggested) > 0.95:
+            break
+        app.tick(STEP)
 
 
 def battle_stand_in(app: App) -> None:
     """The battle's stand-in: keep going, or stop here?"""
     app.journey.begin_battle()
     app.journey.step = Step.BATTLE
+    quiet(app)
     app.scenes.switch(BattleStandIn(app))
     advance(app, 0.5)
 
 
 def celebration(app: App) -> None:
-    """The level's stand-in celebration."""
+    """The level's stand-in celebration, and what comes next."""
     journey = app.journey
     journey.begin_battle()
     journey.learner.battle.last = True
     journey.step = Step.BATTLE
+    quiet(app)
     app.scenes.switch(BattleStandIn(app))
     advance(app, 0.5)
+
+
+def celebration_helper(app: App) -> None:
+    """After a pause, the next wizard comes to help."""
+    celebration(app)
+    narrator = app.narrator
+    for _ in range(round(30 / STEP)):
+        if narrator.state == 'playing' and narrator.part >= 2:
+            break
+        app.tick(STEP)
+    advance(app, 0.5)
+
+
+def battle_stand_in_ready(app: App) -> None:
+    """The friend has finished: keep going, or stop here?"""
+    battle_stand_in(app)
+    until_turn(app)
 
 
 MOMENTS = {
@@ -257,20 +372,27 @@ MOMENTS = {
     'shield_copy': shield_copy,
     'shield_remember': shield_remember,
     'shield_slip': shield_slip,
+    'shield_waiting': shield_waiting,
     'shield_done': shield_done,
+    'wand_listening': wand_listening,
     'wand_question': wand_question,
     'wand_typed': wand_typed,
     'wand_swapped': wand_swapped,
+    'wand_swapped_twice': wand_swapped_twice,
     'wand_cheer': wand_cheer,
     'wand_focus': wand_focus,
     'wand_waiting': wand_waiting,
     'help_picture': help_picture,
+    'help_hint': help_hint,
     'help_choices': help_choices,
     'help_counting': help_counting,
     'help_explained': help_explained,
     'help_biggest': help_biggest,
     'upgrade': upgrade,
+    'upgrade_ready': upgrade_ready,
     'upgrade_suggest': upgrade_suggest,
     'battle_stand_in': battle_stand_in,
+    'battle_stand_in_ready': battle_stand_in_ready,
     'celebration': celebration,
+    'celebration_helper': celebration_helper,
 }

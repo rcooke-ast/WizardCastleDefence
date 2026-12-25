@@ -6,6 +6,8 @@ changing the name (Stage 3). A name a child types is never corrected,
 only spoken.
 """
 
+from itertools import permutations
+
 from wizardcastle.config import Characters, Friend
 from wizardcastle.speech import script as scripts
 from wizardcastle.speech.script import Script, Speech
@@ -88,16 +90,32 @@ def every_line(
     player: dict[str, Speech],
     line_ids=None,
 ) -> list[Speech]:
-    """Every line, or those in ``line_ids``, filled in every way it can
-    be: for each level, each earlier table, and each fact. Used to make
+    """Every line, or those in ``line_ids``, said every way it can be,
+    and filled in every way it can be: for each level, each earlier
+    table, each fact, and each answer with swapped digits. Used to make
     clips ahead of time, and by the check that every line can be
     spoken."""
     speeches = []
     for line_id in script.lines if line_ids is None else line_ids:
         gaps = script.line(line_id).gaps()
         for filling in _fillings(gaps, characters):
-            speeches.append(script.speech(line_id, **(player | filling)))
+            speeches += script.speeches(line_id, **(player | filling))
     return speeches
+
+
+def swapped_answers() -> list[int]:
+    """Every answer a child can type with the right digits in the wrong
+    order, such as 24 for 42, smallest first. No typed answer starts
+    with 0."""
+    found = set()
+    for first in TABLES:
+        for second in TABLES:
+            answer = str(first * second)
+            for order in permutations(answer):
+                typed = ''.join(order)
+                if typed[0] != '0' and typed != answer:
+                    found.add(int(typed))
+    return sorted(found)
 
 
 def _fillings(gaps: set[str], characters: Characters) -> list[dict]:
@@ -129,5 +147,11 @@ def _fillings(gaps: set[str], characters: Characters) -> list[dict]:
             for first in TABLES
             for second in TABLES
             if first != second
+        ]
+    if 'digits' in gaps:
+        fillings = [
+            filling | {'digits': scripts.digits(typed)}
+            for filling in fillings
+            for typed in swapped_answers()
         ]
     return fillings

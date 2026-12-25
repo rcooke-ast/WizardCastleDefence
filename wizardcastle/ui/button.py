@@ -11,6 +11,12 @@ the wrong thing.
 A button can be hidden (such as the number keys while Help's three
 choices show) or switched off (such as the tick before a digit is
 typed). A button that is switched off looks faded and does nothing.
+
+While the friend is speaking, the child waits (RJC, Stage 4, Prompt 4):
+a group told to wait for the friend fades its buttons and takes no
+presses until the friend has finished, so the fading says "listen
+first", and the buttons brighten when it is the child's turn. The
+speaker, pause, and settings buttons never wait.
 """
 
 from collections.abc import Callable
@@ -33,6 +39,22 @@ DIRECTIONS = {
 }
 # How faded a button that is switched off looks (0 to 255).
 OFF_ALPHA = 150
+# Resting on a button this many seconds says what it is: long enough
+# that passing over it says nothing, and short enough to feel at once
+# (RJC, Stage 4, Prompt 4).
+POINT_SECONDS = 0.25
+
+
+def ink(theme: Theme, name: str, fade: bool) -> tuple[int, int, int]:
+    """A theme colour, or as it looks on a faded button: mixed with the
+    panel colour, as if seen through it."""
+    colour, panel = theme.colour(name), theme.colour('panel')
+    if not fade:
+        return colour
+    share = OFF_ALPHA / 255
+    return tuple(
+        round(c * (1 - share) + p * share) for c, p in zip(colour, panel)
+    )
 
 
 def label_room(theme: Theme, button_width: float) -> float:
@@ -64,7 +86,12 @@ class Button:
     a digit on the number pad. ``glow`` says how strongly the button
     glows now, from 0 to 1 (True is 1), such as the speaker button while
     the friend is speaking. ``visible`` and ``enabled`` say whether the
-    button is showing, and whether it can be pressed.
+    button is showing, and whether it can be pressed. ``waits`` says
+    whether it waits for the friend to finish speaking, in a group that
+    waits; the speaker, pause, and settings buttons don't.
+    ``glow_reach`` makes the glow reach further, such as for the upgrade
+    the friend suggests, which must stand out on a gold button (RJC,
+    Stage 4, Prompt 4).
     """
 
     def __init__(
@@ -80,6 +107,8 @@ class Button:
         text_role: str = 'key',
         visible: Callable[[], bool] | None = None,
         enabled: Callable[[], bool] | None = None,
+        waits: bool = True,
+        glow_reach: float = 1.0,
     ):
         self.rect = pygame.FRect(rect)
         self.icon = icon
@@ -93,6 +122,9 @@ class Button:
         self.text_role = text_role
         self._visible = visible
         self._enabled = enabled
+        self.waits = waits
+        self.glow_reach = glow_reach
+        self._faded_icon = None  # (the picture, its faded copy)
 
     @property
     def visible(self) -> bool:
@@ -117,14 +149,17 @@ class Button:
         assets,
         focused: bool = False,
         hovered: bool = False,
+        resting: bool = False,
     ) -> None:
+        """Draw the button. ``resting`` fades it while the friend
+        speaks, as a button switched off is faded."""
         corner = theme.size('corner_radius') * min(1.0, self.rect.height / 160)
         strength = self.glow_strength()
         if strength > 0:
             # A soft glow. The speaker button's glow is still. Help's
             # glows gently on and off after a long wait (Stage 4,
             # Query 2), slowly enough never to flash.
-            reach = theme.size('glow')
+            reach = theme.size('glow') * self.glow_reach
             if focused:
                 # Outside the focus ring, so both can be seen.
                 reach += 2 * theme.size('focus_ring') + 4
@@ -151,19 +186,22 @@ class Button:
                 width=ring,
                 radius=corner + gap,
             )
-        enabled = self.enabled
-        fill = theme.colour(
-            'button_hover' if hovered and enabled else 'button'
+        enabled = self.enabled and not resting
+        # A faded button is drawn in faded colours, with its picture
+        # see-through, which is quicker than covering the whole button.
+        fade = not enabled
+        fill = ink(
+            theme, 'button_hover' if hovered and enabled else 'button', fade
         )
         canvas.draw_rect(fill, self.rect, radius=corner)
         canvas.draw_rect(
-            theme.colour('outline'),
+            ink(theme, 'outline', fade),
             self.rect,
             width=theme.size('outline'),
             radius=corner,
         )
         if self.icon:
-            self._draw_icon(canvas, theme, assets)
+            self._draw_icon(canvas, theme, assets, fade)
         if self.text:
             text.draw_text(
                 canvas,
@@ -171,18 +209,31 @@ class Button:
                 self.text,
                 self.rect.center,
                 role=self.text_role,
+                colour=ink(theme, 'text', fade),
                 bold=True,
                 anchor='center',
             )
-        if not enabled:
-            canvas.draw_soft_rect(
-                theme.colour('panel'), self.rect, OFF_ALPHA, radius=corner
-            )
 
-    def _draw_icon(self, canvas: Canvas, theme: Theme, assets) -> None:
+    def _blit_icon(self, canvas: Canvas, image, centre, anchor, fade) -> None:
+        if fade:
+            image = self._faded(image)
+        canvas.blit(image, centre, anchor=anchor)
+
+    def _faded(self, image: pygame.Surface) -> pygame.Surface:
+        """The picture, see-through, made once and kept."""
+        kept = self._faded_icon
+        if kept is None or kept[0] is not image:
+            copy = image.copy()
+            copy.set_alpha(255 - OFF_ALPHA)
+            self._faded_icon = kept = (image, copy)
+        return kept[1]
+
+    def _draw_icon(
+        self, canvas: Canvas, theme: Theme, assets, fade: bool = False
+    ) -> None:
         padding = min(self.rect.width, self.rect.height) * 0.12
         if self.label and self.rect.width >= 2 * self.rect.height:
-            self._draw_side_by_side(canvas, theme, assets, padding)
+            self._draw_side_by_side(canvas, theme, assets, padding, fade)
             return
         if self.label:
             # A long label wraps onto more lines, so it always fits.
@@ -198,7 +249,7 @@ class Button:
         image = assets.image(
             self.icon, canvas.px(icon_size), canvas.px(icon_size)
         )
-        canvas.blit(image, icon_centre, anchor='center')
+        self._blit_icon(canvas, image, icon_centre, 'center', fade)
         if self.label:
             text.draw_text(
                 canvas,
@@ -206,13 +257,14 @@ class Button:
                 self.label,
                 (self.rect.centerx, self.rect.bottom - padding * 0.6),
                 role='button',
+                colour=ink(theme, 'text', fade),
                 bold=True,
                 anchor='midbottom',
                 max_width=label_room(theme, self.rect.width),
             )
 
     def _draw_side_by_side(
-        self, canvas: Canvas, theme: Theme, assets, padding: float
+        self, canvas: Canvas, theme: Theme, assets, padding: float, fade
     ) -> None:
         """A wide button, such as Help: the picture, then the word
         beside it, together in the middle."""
@@ -225,13 +277,16 @@ class Button:
         image = assets.image(
             self.icon, canvas.px(icon_size), canvas.px(icon_size)
         )
-        canvas.blit(image, (left, self.rect.centery), anchor='midleft')
+        self._blit_icon(
+            canvas, image, (left, self.rect.centery), 'midleft', fade
+        )
         text.draw_text(
             canvas,
             theme,
             self.label,
             (left + icon_size + gap, self.rect.centery),
             role='button',
+            colour=ink(theme, 'text', fade),
             bold=True,
             anchor='midleft',
         )
@@ -242,6 +297,9 @@ class ButtonGroup:
 
     With ``grid`` on, the arrow keys move to the nearest button in that
     direction, as on the number pad, and Tab still goes in order.
+    ``waits_for`` says whether the friend is speaking: while it does,
+    the buttons that wait are faded and do nothing. The focus ring
+    still moves, so the child can look around.
     """
 
     def __init__(
@@ -250,11 +308,13 @@ class ButtonGroup:
         audio=None,
         focus: int | None = None,
         grid: bool = False,
+        waits_for: Callable[[], bool] | None = None,
     ):
         self.buttons = buttons
         self.audio = audio
         self.focus = focus
         self.grid = grid
+        self.waits_for = waits_for
         # Whether the focus was moved with the keyboard (and not by a
         # click), so Enter means "press this button".
         self.focus_from_keys = False
@@ -346,15 +406,25 @@ class ButtonGroup:
         if best is not None:
             self.focus = best
 
+    @property
+    def waiting(self) -> bool:
+        """Whether the buttons that wait are waiting for the friend."""
+        return self.waits_for is not None and self.waits_for()
+
+    def resting(self, button: Button) -> bool:
+        """Whether ``button`` is waiting for the friend to finish."""
+        return button.waits and self.waiting
+
     def press(self, number: int) -> None:
         button = self.buttons[number]
-        if not button.enabled:
+        if not button.enabled or self.resting(button):
             return
         if self.audio is not None and button.sound:
             self.audio.play_effect(button.sound)
         button.action()
 
     def draw(self, canvas: Canvas, theme: Theme, assets) -> None:
+        waiting = self.waiting
         for number, button in enumerate(self.buttons):
             if not button.visible:
                 continue
@@ -364,6 +434,7 @@ class ButtonGroup:
                 assets,
                 focused=number == self.focus,
                 hovered=number == self.hover,
+                resting=waiting and button.waits,
             )
 
 
@@ -375,7 +446,7 @@ class Dwell:
     hear it. Passing over a button quickly says nothing.
     """
 
-    def __init__(self, seconds: float = 0.6):
+    def __init__(self, seconds: float = POINT_SECONDS):
         self.seconds = seconds
         self.pointed = None
         self.time = 0.0

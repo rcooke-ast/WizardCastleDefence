@@ -48,8 +48,20 @@ def until(app: App, condition, most: float = 60.0) -> bool:
 
 
 def answering(app: App) -> bool:
+    """Whether the child can answer now: the friend has finished
+    speaking (RJC, Stage 4, Prompt 4)."""
     screen = app.scenes.top
-    return isinstance(screen, RoundScreen) and screen.phase == ANSWERING
+    return (
+        isinstance(screen, RoundScreen)
+        and screen.phase == ANSWERING
+        and screen.accepting()
+    )
+
+
+def friend_finished(app: App) -> bool:
+    """Wait until the friend has finished speaking, so the child can
+    press things again."""
+    return until(app, lambda: not app.narrator.holding)
 
 
 def wait_to_answer(app: App) -> RoundScreen:
@@ -79,3 +91,9 @@ def to_wand_round(app: App) -> RoundScreen:
 
 def click_button(app: App, button) -> None:
     click(app, button.rect.center)
+
+
+def press_when_ready(app: App, button) -> None:
+    """Wait for the friend to finish, then click ``button``."""
+    friend_finished(app)
+    click_button(app, button)

@@ -133,6 +133,12 @@ class ShieldSpell:
             if result == Result.RIGHT:
                 self.step = SpellStep.DONE
             elif result == Result.NOT_YET:
-                self.slipped = True
-                self.step = SpellStep.COPY_AGAIN
+                self.slip()
         return result
+
+    def slip(self) -> None:
+        """A slip on the last step: the answer comes back, to copy
+        again, and the spell counts as having needed help."""
+        if self.step == SpellStep.REMEMBER:
+            self.slipped = True
+            self.step = SpellStep.COPY_AGAIN

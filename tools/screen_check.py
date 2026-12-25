@@ -23,6 +23,7 @@ tools/play_moments.py.
 
 import argparse
 import os
+import random
 import sys
 import tempfile
 from pathlib import Path
@@ -111,9 +112,15 @@ def pause_menu(app: App) -> None:
 
 
 def goodbye(app: App) -> None:
-    """After "Stop here": the friend says goodbye before closing."""
+    """After "Stop here": the friend finishes asking, then says goodbye
+    before closing."""
     app.pause()
     app.stop_here()
+    goodbyes = {words for words, _ in app.script.line('pause.goodbye').ways}
+    for _ in range(60 * 10):
+        if app.narrator.caption in goodbyes:
+            break
+        app.tick()
 
 
 def long_caption(app: App) -> None:
@@ -170,6 +177,11 @@ def variants(full: bool) -> list[dict]:
 
 
 def draw_moment(moment, settings: dict, size) -> pygame.Surface:
+    # A new player for each picture, so one moment (such as the end of
+    # a level) never changes where the next one starts.
+    os.environ['WIZARDCASTLE_SAVE_DIR'] = tempfile.mkdtemp(
+        prefix='wizardcastle-screens-'
+    )
     display = Display.offscreen(size)
     app = App(
         display,
@@ -181,6 +193,9 @@ def draw_moment(moment, settings: dict, size) -> pygame.Surface:
     for name, value in settings.items():
         setattr(app.settings, name, value)
     app.apply_settings()
+    # The friend chooses the same ways of saying things every time, so
+    # the pictures are the same from one run to the next.
+    app.narrator.rng = random.Random(1)
     app.scenes.switch(FoundationsScreen(app))
     moment(app)
     app.run(max_frames=1, realtime=False)

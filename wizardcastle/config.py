@@ -74,6 +74,9 @@ class Tuning:
     more_spots_from_level: int
     friend_first_wait_seconds: int
     friend_second_wait_seconds: int
+    between_messages_seconds: float
+    between_sentences_seconds: float
+    counting_seconds_per_number: float
     ignore_pauses_over_seconds: int
     speed_target_seconds: int
     speed_from_strength: int
@@ -166,6 +169,30 @@ _WHOLE_NUMBERS = (
     ('speed_last_answers', 'answer_speed', 'last_answers', 1, 50),
     ('voice_words_per_minute', 'voice', 'words_per_minute', 80, 300),
 )
+# Each value that can have a decimal point, in the same way.
+_DECIMALS = (
+    (
+        'between_messages_seconds',
+        'speaking',
+        'between_messages_seconds',
+        0,
+        5,
+    ),
+    (
+        'between_sentences_seconds',
+        'speaking',
+        'between_sentences_seconds',
+        0,
+        3,
+    ),
+    (
+        'counting_seconds_per_number',
+        'speaking',
+        'counting_seconds_per_number',
+        0.5,
+        5,
+    ),
+)
 _LISTS = (
     ('level_order', 'levels', 'order'),
     ('school_check_paces_seconds', 'school_check', 'timed_paces_seconds'),
@@ -187,7 +214,7 @@ def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
     data = _read_toml(path)
     name = _show(path)
     expected = {}
-    for field, section, key, *_ in _WHOLE_NUMBERS:
+    for field, section, key, *_ in _WHOLE_NUMBERS + _DECIMALS:
         expected.setdefault(section, set()).add(key)
     for field, section, key in _LISTS:
         expected.setdefault(section, set()).add(key)
@@ -203,6 +230,16 @@ def load_tuning(path: Path = paths.TUNING_FILE) -> Tuning:
                 f'from {lowest} to {highest}, but it is {value!r}.'
             )
         values[field] = value
+
+    for field, section, key, lowest, highest in _DECIMALS:
+        value = _get(data, section, key, name)
+        number = _is_whole_number(value) or isinstance(value, float)
+        if not number or not lowest <= value <= highest:
+            raise ConfigError(
+                f'{name}, [{section}] {key}: this must be a number from '
+                f'{lowest} to {highest}, such as 1.25, but it is {value!r}.'
+            )
+        values[field] = float(value)
 
     order = _get(data, 'levels', 'order', name)
     if (

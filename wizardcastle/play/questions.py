@@ -12,11 +12,19 @@ is finished. Every question ends with the child giving the right answer
   step of Help by itself, and swapped digits get a kind second look and
   don't count as a mistake.
 
+Swapped digits a second time on the same question move Help on too, so
+a child who doesn't see "the order" is never stuck (RJC, Stage 4, Query
+4). A child who waits a while is helped once, gently (Queries 2 and 3).
+
+The friend's words vary where they can (RJC, Stage 4, Prompt 4): the
+cheers, "next question", and the waiting words are lines with several
+ways of saying them, and the narrator chooses one. Instructions have
+one way, so a child always hears the same words for the same thing.
+
 Nothing here ever says "wrong", and there is never a buzzer.
 """
 
 import math
-import random
 from dataclasses import dataclass, field
 
 from wizardcastle.learning.answers import (
@@ -34,6 +42,7 @@ LINE = 'line'
 QUESTION = 'question'  # the fact asked: "six times seven"
 ANSWER = 'answer'  # the fact and its answer: "six times seven is ..."
 EXPLANATION = 'explanation'  # Help's last step, counting up
+PAUSE = 'pause'  # a pause before a new message (RJC, Stage 4, Prompt 4)
 
 
 @dataclass(frozen=True)
@@ -44,10 +53,13 @@ class Say:
     kind: str
     line_id: str = ''
     fact: Fact | None = None
+    typed: int | None = None  # the answer typed, for {digits}
 
     @classmethod
-    def line(cls, line_id: str, fact: Fact | None = None) -> 'Say':
-        return cls(LINE, line_id, fact)
+    def line(
+        cls, line_id: str, fact: Fact | None = None, typed: int | None = None
+    ) -> 'Say':
+        return cls(LINE, line_id, fact, typed)
 
     @classmethod
     def question(cls, fact: Fact) -> 'Say':
@@ -61,17 +73,32 @@ class Say:
     def explanation(cls, fact: Fact) -> 'Say':
         return cls(EXPLANATION, fact=fact)
 
+    @classmethod
+    def pause(cls) -> 'Say':
+        """A pause, before the friend goes on to something new."""
+        return cls(PAUSE)
 
-# A right answer gets one of these cheers, and an answer found with Help
-# (or after a slip) gets "Good try! You got there."
-CHEERS = (
-    Say.line('cheer.well_done'),
-    Say.line('cheer.thats_right'),
-    Say.line('cheer.brilliant'),
-    Say.line('cheer.you_got_it'),
-)
+
+# A right answer gets a cheer, and an answer found with Help (or after a
+# slip) gets "Good try! You got there.". Each line has several ways of
+# saying it, and the narrator chooses one.
+CHEER = Say.line('cheer.right')
 GOOD_TRY = Say.line('cheer.good_try')
-SWAPPED = Say.line('wand.swapped')
+SWAPPED_LINE = 'wand.swapped'
+# Swapped digits this many times on one question move Help on (Query 4).
+SWAPS_BEFORE_HELP = 2
+# A glow goes on and off once in this many seconds: slowly enough never
+# to flash (Stage 4, Query 2).
+GLOW_PERIOD = 2.0
+
+
+def pulse(seconds: float, reduce_motion: bool) -> float:
+    """How strongly something glows, from 0 to 1, ``seconds`` after it
+    started: on and off gently, starting from nothing. With reduce
+    motion on, it glows steadily instead."""
+    if reduce_motion:
+        return 1.0
+    return 0.5 - 0.5 * math.cos(2 * math.pi * seconds / GLOW_PERIOD)
 
 
 @dataclass
@@ -86,8 +113,22 @@ class Outcome:
     keep: bool = False  # the typed answer stays on show, as tried
 
 
-def cheer(helped: bool, rng: random.Random) -> Say:
-    return GOOD_TRY if helped else rng.choice(CHEERS)
+def cheer(helped: bool) -> Say:
+    return GOOD_TRY if helped else CHEER
+
+
+def well_done(fact: Fact, helped: bool) -> list[Say]:
+    """After a right answer: a cheer, then the fact with its answer, so
+    the child hears the whole fact once more: "Well done! One times four
+    is four." (RJC, Stage 4, Prompt 3). The screen adds "Next question."
+    (or another way of saying it) when another question follows."""
+    return [cheer(helped), Say.answer(fact)]
+
+
+def swapped(typed: int) -> Say:
+    """Swapped digits: "6 and 3 are the correct numbers to use, but
+    what order should they be in?" (RJC, Stage 4, Prompt 4)."""
+    return Say.line(SWAPPED_LINE, typed=typed)
 
 
 class ShieldSpellFlow:
@@ -95,15 +136,10 @@ class ShieldSpellFlow:
 
     kind = 'shield'
 
-    def __init__(
-        self,
-        question: Question,
-        slipped: bool = False,
-        rng: random.Random | None = None,
-    ):
+    def __init__(self, question: Question, slipped: bool = False):
         self.question = question
         self.spell = ShieldSpell(question.fact, slipped=slipped)
-        self.rng = rng or random.Random()
+        self.swaps = 0  # swapped digits while remembering it
 
     @property
     def fact(self) -> Fact:
@@ -145,6 +181,22 @@ class ShieldSpellFlow:
     counting = False
     help_available = False
 
+    @property
+    def glows_answer(self) -> bool:
+        """Whether the answer at the top is there to copy, so it can
+        glow for a child who waits (Query 3)."""
+        return self.step in (SpellStep.COPY, SpellStep.COPY_AGAIN)
+
+    def waiting_says(self) -> list[Say]:
+        """What the friend says once to a child who waits on this step
+        (RJC, Stage 4, Query 3). There is no Help button in the shield
+        round, so it is the step's own instruction again."""
+        if self.glows_answer:
+            return [Say.line('shield.take_your_time_copy')]
+        if self.step == SpellStep.REMEMBER:
+            return [Say.line('shield.take_your_time_remember')]
+        return []
+
     def opening(self) -> list[Say]:
         """See it: "One times one is one. Now you try!" A fact seen
         before the other way round says so too (gameplay.md,
@@ -159,6 +211,9 @@ class ShieldSpellFlow:
         """The friend has finished showing it: now copy it."""
         self.spell.seen()
 
+    def well_done(self) -> list[Say]:
+        return well_done(self.fact, self.helped)
+
     def answer(self, value: int) -> Outcome:
         # Typing before the friend finishes moves straight on to
         # copying.
@@ -166,7 +221,17 @@ class ShieldSpellFlow:
         before = self.step
         result = self.spell.answer(value)
         if result == Result.SWAPPED:
-            return Outcome(result, [SWAPPED], keep=True)
+            if before == SpellStep.REMEMBER:
+                self.swaps += 1
+                if self.swaps >= SWAPS_BEFORE_HELP:
+                    # The answer comes back to copy, as after a slip.
+                    self.spell.slip()
+                    return Outcome(
+                        result,
+                        [swapped(value), Say.line('shield.look_again')],
+                        clear=True,
+                    )
+            return Outcome(result, [swapped(value)], keep=True)
         if before == SpellStep.COPY:
             if result == Result.RIGHT:
                 # Remember it: the answer at the top goes.
@@ -180,7 +245,7 @@ class ShieldSpellFlow:
         if result == Result.RIGHT:
             return Outcome(
                 result,
-                [cheer(self.helped, self.rng)],
+                self.well_done(),
                 finished=True,
                 chime=True,
             )
@@ -197,20 +262,15 @@ class WandQuestionFlow:
 
     kind = 'wand'
 
-    def __init__(
-        self,
-        question: Question,
-        help_step: int = 0,
-        rng: random.Random | None = None,
-    ):
+    def __init__(self, question: Question, help_step: int = 0):
         self.question = question
         self.wand = WandQuestion(question.fact, help_step=HelpStep(help_step))
-        self.rng = rng or random.Random()
         # The explanation has reached the answer, which now shows at the
         # top, to copy.
         self.explained = self.wand.help_step == HelpStep.EXPLANATION
         self.seconds = 0.0  # time spent answering, leaving out pauses
         self.timing = False
+        self.swaps = 0  # swapped digits on this question
 
     @property
     def fact(self) -> Fact:
@@ -258,17 +318,27 @@ class WandQuestionFlow:
         """Three answers from the same times table, never tricks."""
         return three_choices(self.fact)
 
+    glows_answer = False
+
+    def waiting_says(self) -> list[Say]:
+        """What the friend says once to a child who waits (RJC, Stage
+        4, Query 2), while Help can still go further."""
+        if self.help_step < HelpStep.EXPLANATION:
+            return [Say.line('wand.take_your_time')]
+        return []
+
     def opening(self) -> list[Say]:
-        """The fact, spoken: "six times seven". For a fact seen before
-        the other way round, the friend gives RJC's hint too (Stage 2,
-        Query 1)."""
-        says = [Say.question(self.fact)]
-        if self.question.hint:
-            says.append(Say.line('help.turn_around', self.fact))
-        return says
+        """The fact, spoken: "six times seven", and nothing more. A
+        fact seen before the other way round gets RJC's hint with the
+        first step of Help, if the child needs it (Stage 4, Prompt
+        4)."""
+        return [Say.question(self.fact)]
 
     # --- What the child does
     # ---------------------------------------------
+
+    def well_done(self) -> list[Say]:
+        return well_done(self.fact, self.helped)
 
     def begin_timing(self) -> None:
         """The friend has asked the question: the answer time starts."""
@@ -290,7 +360,15 @@ class WandQuestionFlow:
 
     def _help_says(self, step: HelpStep) -> list[Say]:
         if step == HelpStep.PICTURE:
-            return [Say.line('help.picture')]
+            # "Here is a picture to help.", or for a fact seen before
+            # the other way round, "6 × 7 is the same as 7 × 6. Do you
+            # remember that one?" Then "If you need more help, just
+            # ask!" (RJC, Stage 4, Prompt 4).
+            if self.question.hint:
+                first = Say.line('help.turn_around', self.fact)
+            else:
+                first = Say.line('help.picture')
+            return [first, Say.line('help.more')]
         if step == HelpStep.CHOICES:
             return [Say.line('help.choices')]
         return [Say.explanation(self.fact)]
@@ -302,12 +380,25 @@ class WandQuestionFlow:
         if result == Result.RIGHT:
             return Outcome(
                 result,
-                [cheer(self.helped, self.rng)],
+                self.well_done(),
                 finished=True,
                 chime=True,
             )
         if result == Result.SWAPPED:
-            return Outcome(result, [SWAPPED], keep=True)
+            self.swaps += 1
+            if (
+                self.swaps >= SWAPS_BEFORE_HELP
+                and before < HelpStep.EXPLANATION
+            ):
+                # Not a mistake, but Help moves on: the picture first,
+                # after a pause.
+                step = self.wand.press_help()
+                return Outcome(
+                    result,
+                    [swapped(value), Say.pause()] + self._help_says(step),
+                    keep=True,
+                )
+            return Outcome(result, [swapped(value)], keep=True)
         if self.help_step != before:
             return Outcome(result, self._help_says(self.help_step), clear=True)
         # After the explanation, the answer is showing at the top: the
@@ -343,11 +434,16 @@ class Counting:
 
     FIRST_TOTAL = 2  # the clip that says the first row's total
     READING_SECONDS = 3.0  # without sound, before the first row lights
-    ROW_SECONDS = 1.0  # without sound, between rows
+    ROW_SECONDS = 1.25  # without sound, between rows, unless told
 
-    def __init__(self, rows: int, follows_voice: bool):
+    def __init__(
+        self, rows: int, follows_voice: bool, row_seconds: float | None = None
+    ):
         self.rows = rows
         self.follows_voice = follows_voice
+        # With the voice, the narrator keeps the pace (the tuning
+        # file's counting_seconds_per_number); without it, this does.
+        self.row_seconds = row_seconds or self.ROW_SECONDS
         self.lit = 0
         self.done = False
         self._elapsed = 0.0
@@ -364,10 +460,10 @@ class Counting:
             self._elapsed += dt
             after = self._elapsed - self.READING_SECONDS
             rows = (
-                math.floor(after / self.ROW_SECONDS) + 1 if after >= 0 else 0
+                math.floor(after / self.row_seconds) + 1 if after >= 0 else 0
             )
             self.lit = max(0, min(self.rows, rows))
-            if after >= self.rows * self.ROW_SECONDS:
+            if after >= self.rows * self.row_seconds:
                 self.done = True
             return
         if finished:
@@ -391,8 +487,6 @@ class WaitPrompt:
     same question, but Help keeps glowing until it is pressed or the
     question ends. Waiting is never counted against the child.
     """
-
-    PERIOD = 2.0  # seconds for the glow to go on and off once
 
     def __init__(self, wait_seconds: float):
         self.wait_seconds = wait_seconds
@@ -427,6 +521,4 @@ class WaitPrompt:
         on, the glow stays still instead of going on and off."""
         if not self.glowing:
             return 0.0
-        if reduce_motion:
-            return 1.0
-        return 0.5 - 0.5 * math.cos(2 * math.pi * self._time / self.PERIOD)
+        return pulse(self._time, reduce_motion)

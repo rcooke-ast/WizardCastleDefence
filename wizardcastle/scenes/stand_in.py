@@ -5,9 +5,14 @@ now, the wizards win each battle straight away, and the friend says so.
 Then the child chooses "Keep going" or "Stop here" (gameplay.md, "The
 core loop"). Both are equally welcome, and progress is already saved.
 
-When the learning engine ends the level, the friend celebrates and says
-which wizard comes next. After the last level, the friend says every
-level is finished.
+When the learning engine ends the level, the friend celebrates, says
+which baddies come next, and then, after a pause, which wizard comes to
+help: praise first, then what comes next, then reassurance (RJC, Stage
+4, Prompt 4). After the last level, the friend says every level is
+finished.
+
+The two choices wait for the friend to finish speaking (RJC, Stage 4,
+Prompt 4).
 """
 
 import pygame
@@ -17,7 +22,8 @@ from wizardcastle.canvas import Canvas
 from wizardcastle.play.journey import Step
 from wizardcastle.scenes.base import Scene
 from wizardcastle.speech import names
-from wizardcastle.ui import layout, round_layout, scenery
+from wizardcastle.speech.narrator import BREAK
+from wizardcastle.ui import round_layout, scenery
 from wizardcastle.ui.button import Button, ButtonGroup
 
 BATTLE = 'battle'
@@ -92,27 +98,20 @@ class BattleStandIn(Scene):
             ]
             + [
                 self.speaker_button(),
-                Button(
-                    layout.PAUSE_BUTTON, 'icons/icon_pause', self.app.pause
-                ),
-                Button(
-                    layout.SETTINGS_BUTTON,
-                    'icons/icon_settings',
-                    self.open_settings,
-                ),
+                self.pause_button(),
+                self.settings_button(),
             ],
             audio=self.app.audio,
             focus=0,
+            waits_for=self.friend_speaking,
         )
-
-    def open_settings(self) -> None:
-        """The settings screen comes in Stage 10."""
 
     def enter(self) -> None:
         narrator = self.app.narrator
         if self.mode == BATTLE:
             narrator.say(
                 narrator.speech('stand_in.battle'),
+                BREAK,
                 narrator.speech('battle.after'),
             )
         elif self.mode == CELEBRATE:
@@ -121,10 +120,14 @@ class BattleStandIn(Scene):
             if journey.learner.finished_all_levels:
                 speeches.append(narrator.speech('stand_in.all_done'))
             else:
+                # "You did it! The castle is safe! Wait a moment, it
+                # looks like some trolls are coming..." Then: "Don't
+                # worry, Tam is here to help you!"
                 gaps = names.level_gaps(self.app.characters, journey.table)
                 speeches += [
-                    narrator.speech('level.new_wizard', **gaps),
                     narrator.speech('level.next_baddies', **gaps),
+                    BREAK,
+                    narrator.speech('level.new_wizard', **gaps),
                 ]
             narrator.say(*speeches)
         else:
@@ -152,7 +155,7 @@ class BattleStandIn(Scene):
         lay = round_layout.for_theme(theme)
         scenery.draw_field(canvas, theme, assets)
         scenery.draw_steps(canvas, theme, assets, scenery.BATTLE_STEP)
-        scenery.draw_castle(canvas, theme, assets, lay.castle, lay.shield, 1.0)
+        scenery.draw_castle(canvas, theme, assets, lay, 1.0)
         first = self.buttons.buttons[0].rect
         choices = [b for b in self.buttons.buttons if b.label]
         last = choices[-1].rect

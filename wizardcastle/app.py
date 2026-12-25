@@ -134,6 +134,8 @@ class App:
             self.tuning.voice_words_per_minute,
             captions=self.settings.captions,
             gaps=names.player_gaps(friend),
+            between_sentences=self.tuning.between_sentences_seconds,
+            between_messages=self.tuning.between_messages_seconds,
         )
 
     def _choose_voice(self) -> str | None:

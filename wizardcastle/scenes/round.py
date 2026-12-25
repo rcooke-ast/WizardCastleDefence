@@ -12,6 +12,16 @@ what the child does.
   reduce motion on, they change at once.
 - The fact is written large and spoken, and never captioned, because it
   is already on the screen. The friend's other words are captioned.
+- The friend is never cut off (RJC, Stage 4, Prompt 2): what the friend
+  says after something the child does waits until the friend has
+  finished, and only the newest thing waits.
+- The child waits for the friend (RJC, Stage 4, Prompt 4): while the
+  friend speaks, the pad, Help, and the choices are faded and take no
+  answers, and they brighten when it is the child's turn. The speaker
+  and pause buttons always work. The friend pauses between messages,
+  and counts no faster than one number a second.
+- A child who waits is helped once: in the wand round Help glows, and in
+  the shield round the answer to copy glows (Queries 2 and 3).
 - The answer time leaves out pauses: the screen stops moving while the
   pause menu is open.
 - Progress is saved after every answer, and whenever Help or a slip
@@ -25,7 +35,7 @@ import pygame
 
 from wizardcastle import text
 from wizardcastle.canvas import Canvas
-from wizardcastle.learning.answers import HelpStep, SpellStep
+from wizardcastle.learning.answers import SpellStep
 from wizardcastle.play import questions
 from wizardcastle.play.questions import (
     Counting,
@@ -39,7 +49,6 @@ from wizardcastle.speech import narrator as narration, script as scripts
 from wizardcastle.speech.script import Speech
 from wizardcastle.ui import (
     fact as facts,
-    layout,
     round_layout,
     scenery,
     sparks,
@@ -51,8 +60,9 @@ SHIELD = 'shield'
 WAND = 'wand'
 SHIELD_START_LINE = 'shield.start'
 SHIELD_DONE_LINE = 'shield.done'
+SHIELD_NEXT_LINE = 'shield.next'
 WAND_START_LINE = 'wand.start'
-TAKE_YOUR_TIME_LINE = 'wand.take_your_time'
+WAND_NEXT_LINE = 'wand.next'
 HELP_BUTTON_LINE = 'help.button'
 CHIME = 'chime'
 
@@ -62,7 +72,6 @@ ANSWERING = 'answering'
 CHEERING = 'cheering'  # a right answer: a moment before moving on
 
 SHORTEST_CHEER = 0.8  # seconds the right answer shows, at least
-POINT_SECONDS = 0.6  # resting on one of Help's choices says its number
 CATCH_UP = 4.0  # how quickly the shield and the wand catch up
 POP_SECONDS = 0.35  # how long a row grows for as it lights
 
@@ -89,11 +98,12 @@ class RoundScreen(Scene):
         self.wait = WaitPrompt(app.tuning.friend_first_wait_seconds)
         self.counting: Counting | None = None
         self._explanation = None  # the narrator's explanation, when said
-        self._pending: list[Say] = []  # to say once the friend is done
+        self._explanation_playing = False
+        self._wait_step = None  # the step the wait prompt belongs to
         self._hold = 0.0
         self._pop_row = None
         self._pop_time = POP_SECONDS
-        self.dwell = Dwell(POINT_SECONDS)
+        self.dwell = Dwell()
         self._built_for = None
         self._build()
 
@@ -143,18 +153,10 @@ class RoundScreen(Scene):
             [self.speaker_button(), self.help_button]
             + self.choice_buttons
             + self.pad.buttons
-            + [
-                Button(
-                    layout.PAUSE_BUTTON, 'icons/icon_pause', self.app.pause
-                ),
-                Button(
-                    layout.SETTINGS_BUTTON,
-                    'icons/icon_settings',
-                    self.open_settings,
-                ),
-            ],
+            + [self.pause_button(), self.settings_button()],
             audio=self.app.audio,
             grid=True,
+            waits_for=self.friend_speaking,
         )
         if old is not None:
             self.buttons.focus = old.focus
@@ -176,9 +178,6 @@ class RoundScreen(Scene):
         for button, value in zip(self.choice_buttons, choices):
             button.text = str(value)
 
-    def open_settings(self) -> None:
-        """The settings screen comes in Stage 10."""
-
     # --- Questions
     # ------------------------------------------------------
 
@@ -188,23 +187,23 @@ class RoundScreen(Scene):
     def _start_question(self, first: bool) -> None:
         question = self.journey.current_question()
         state = self.journey.question_state
-        rng = self.journey.rng
         if self.kind == SHIELD:
             self.flow = ShieldSpellFlow(
-                question, slipped=bool(state.get('slipped')), rng=rng
+                question, slipped=bool(state.get('slipped'))
             )
         else:
             step = state.get('help_step', 0)
             if not isinstance(step, int) or not 0 <= step <= 3:
                 step = 0
-            self.flow = WandQuestionFlow(question, help_step=step, rng=rng)
+            self.flow = WandQuestionFlow(question, help_step=step)
             self.flow.begin_timing()
         self.entry.clear()
         self.wait = WaitPrompt(self.app.tuning.friend_first_wait_seconds)
-        self.dwell = Dwell(POINT_SECONDS)
+        self._wait_step = self._step_key()
+        self.dwell = Dwell()
         self.counting = None
         self._explanation = None
-        self._pending = []
+        self._explanation_playing = False
         if self.flow.counting:
             # Back after stopping in the middle of the explanation: the
             # rows are all counted, and the answer shows to copy.
@@ -212,17 +211,28 @@ class RoundScreen(Scene):
             self.counting.lit = self.counting.rows
             self.counting.done = True
         self._label_choices()
-        says = []
+        self.phase = OPENING
         if first and self.announce:
+            # "Let's charge the shield! Are you ready?" is a message of
+            # its own, so the friend pauses before the first fact (RJC,
+            # Stage 4, Prompt 4), and the speaker button repeats the
+            # fact.
             start = (
                 SHIELD_START_LINE if self.kind == SHIELD else WAND_START_LINE
             )
-            says.append(Say.line(start))
-        self.phase = OPENING
-        self._say(says + self.flow.opening())
+            self._say([Say.line(start)])
+            self._say(self.flow.opening(), replace=False)
+        else:
+            self._say(self.flow.opening())
 
     def accepting(self) -> bool:
-        return self.phase in (OPENING, ANSWERING) and self.flow is not None
+        """Whether the child can answer now: not while the friend is
+        speaking, or after a right answer."""
+        return (
+            self.phase in (OPENING, ANSWERING)
+            and self.flow is not None
+            and not self.app.narrator.holding
+        )
 
     def _typed(self) -> None:
         """A digit was typed or rubbed out."""
@@ -277,19 +287,26 @@ class RoundScreen(Scene):
         flow = self.flow
         if outcome.chime:
             self.app.audio.play_effect(CHIME)
+        # "Well done! One times four is four. Next question." (or
+        # another way of saying it). The last question of a round leads
+        # into what comes next instead, after a pause.
         says = list(outcome.says)
         if self.kind == SHIELD:
             self.round_done = self.journey.finish_spell(flow.helped)
             if self.round_done:
-                says.append(Say.line(SHIELD_DONE_LINE))
+                says += [Say.pause(), Say.line(SHIELD_DONE_LINE)]
         else:
             seconds = None if flow.helped else flow.seconds
             self.round_done = self.journey.finish_wand_question(
                 flow.helped, seconds
             )
+        if not self.round_done:
+            next_line = (
+                SHIELD_NEXT_LINE if self.kind == SHIELD else WAND_NEXT_LINE
+            )
+            says.append(Say.line(next_line))
         self.finished += 1
         self.app.save()
-        self._pending = []
         self._say(says)
         self.phase = CHEERING
         self._hold = SHORTEST_CHEER
@@ -313,13 +330,17 @@ class RoundScreen(Scene):
         result = []
         for say in says:
             fact = say.fact
-            if say.kind == questions.LINE:
+            if say.kind == questions.PAUSE:
+                result.append(narration.BREAK)
+            elif say.kind == questions.LINE:
                 gaps = {}
                 if fact is not None:
                     gaps = {
                         'fact': scripts.fact(fact.first, fact.second),
                         'turned': scripts.fact(fact.second, fact.first),
                     }
+                if say.typed is not None:
+                    gaps['digits'] = scripts.digits(say.typed)
                 result.append(narrator.speech(say.line_id, **gaps))
             elif say.kind == questions.QUESTION:
                 spoken = scripts.fact(fact.first, fact.second).spoken
@@ -330,30 +351,49 @@ class RoundScreen(Scene):
             elif say.kind == questions.EXPLANATION:
                 # "6 × 7 means 6 groups of 7 sparks. Let's count up in
                 # sevens!" is captioned. The running totals are written
-                # beside the rows as they are said, so they are not.
+                # beside the rows as they are said, so they are not. The
+                # friend counts at a steady pace, no faster than one
+                # number a second (RJC, Stage 4, Prompt 4).
                 parts = scripts.explanation(fact.first, fact.second)
+                beat = narration.Pause(beat=self._row_seconds())
                 result += parts[:2]
-                result += [Speech('', part.spoken) for part in parts[2:]]
+                for part in parts[2:-1]:
+                    result += [Speech('', part.spoken), beat]
+                result.append(Speech('', parts[-1].spoken))
         return result
 
-    def _say(self, says: list[Say]) -> None:
+    def _row_seconds(self) -> float:
+        return self.app.tuning.counting_seconds_per_number
+
+    def _say(self, says: list[Say], replace: bool = True) -> None:
+        """Say something, after anything the friend is saying now. With
+        ``replace``, it takes the place of anything still waiting that
+        the child hasn't heard, so only the newest thing waits."""
         if not says:
             return
         narrator = self.app.narrator
         explaining = any(say.kind == questions.EXPLANATION for say in says)
-        if not explaining:
+        dropped = (
+            replace
+            and self._explanation is not None
+            and narrator.is_waiting(self._explanation)
+        )
+        if dropped and not explaining:
+            # The explanation was waiting, and now won't be said.
             self._stop_counting()
-        narrator.say(*self.speeches(says))
+        utterance = narrator.say(*self.speeches(says), replace_waiting=replace)
         if explaining:
-            self._explanation = narrator.current
+            self._explanation = utterance
+            self._explanation_playing = False
             self.counting = Counting(
                 self.flow.fact.first,
-                follows_voice=narrator.state != narration.READING,
+                follows_voice=narrator.can_speak,
+                row_seconds=self._row_seconds(),
             )
 
     def _stop_counting(self) -> None:
-        """The friend is about to say something else before the counting
-        has finished, such as after an answer: every row is counted, and
+        """The explanation won't be said after all, such as after a
+        right answer while it was waiting: every row is counted, and
         the answer shows at the top, with nothing more to say."""
         counting = self.counting
         if counting is None or counting.done:
@@ -385,40 +425,76 @@ class RoundScreen(Scene):
                 self.flow.seen()
         self._update_counting(dt)
         self._say_pointed_choice(dt)
-        if self._pending and not busy:
-            pending, self._pending = self._pending, []
-            self._say(pending)
-        if self.phase == ANSWERING and self.kind == WAND:
-            can_help_more = self.flow.help_step < HelpStep.EXPLANATION
-            if self.wait.update(dt, busy or not can_help_more):
-                self._say([Say.line(TAKE_YOUR_TIME_LINE)])
+        if self.phase == ANSWERING:
+            self._update_wait(dt, busy)
         if self.phase == CHEERING:
             self._hold -= dt
             caught_up = abs(self.shown - self._target()) < 0.02
             if self._hold <= 0 and not busy and caught_up:
                 self._next()
 
+    def _step_key(self):
+        """What the wait prompt belongs to: each step of a shield spell,
+        or the whole of a wand question."""
+        if isinstance(self.flow, ShieldSpellFlow):
+            return self.flow.step
+        return None
+
+    def _update_wait(self, dt: float, busy: bool) -> None:
+        """After a quiet wait, the friend says the step's words once
+        (Queries 2 and 3)."""
+        key = self._step_key()
+        if key != self._wait_step:
+            # A new step of the spell: a new wait.
+            self.wait = WaitPrompt(self.app.tuning.friend_first_wait_seconds)
+            self._wait_step = key
+        says = self.flow.waiting_says()
+        if self.wait.update(dt, busy or not says):
+            self._say(says)
+
+    def answer_glow(self) -> float:
+        """How strongly the answer to copy glows: on and off, after a
+        child waits while copying (Query 3)."""
+        if not self.flow.glows_answer:
+            return 0.0
+        return self.wait.glow(self.app.settings.reduce_motion)
+
     def _say_pointed_choice(self, dt: float) -> None:
         """Resting on one of Help's three choices says its number, so a
-        child can hear 48 and 84 apart. The number is on the button, so
-        it is not captioned."""
+        child can hear 48 and 84 apart, straight away (RJC, Stage 4,
+        Prompt 4). The number is on the button, so it is not captioned.
+        It waits until the friend is quiet. It is an aside: the child
+        can choose while it is said, and the speaker button still
+        repeats the question."""
         pointed = None
-        if self.accepting() and self.flow.shows_choices:
+        quiet = not self.app.narrator.busy
+        if quiet and self.accepting() and self.flow.shows_choices:
             pointed = pointed_at(self.buttons, self.choice_buttons)
         pointed = self.dwell.update(dt, pointed)
         if pointed is not None:
             value = self.flow.choices[pointed]
             spoken = scripts.number(value).spoken
-            self.app.narrator.say(Speech('', spoken))
+            self.app.narrator.say(Speech('', spoken), aside=True)
 
     def _update_counting(self, dt: float) -> None:
         counting = self.counting
-        if counting is None or counting.done:
+        explanation = self._explanation
+        if counting is None or explanation is None:
             return
         narrator = self.app.narrator
-        current = narrator.current is not None and (
-            narrator.current is self._explanation
-        )
+        if narrator.is_waiting(explanation):
+            return  # it starts when the friend has finished
+        current = narrator.current is explanation
+        if current and not self._explanation_playing and counting.done:
+            # Said again, after the speaker button: count again.
+            counting = self.counting = Counting(
+                counting.rows,
+                follows_voice=narrator.can_speak,
+                row_seconds=self._row_seconds(),
+            )
+        self._explanation_playing = current
+        if counting.done:
+            return
         finished = not current or narrator.state in (
             narration.LINGERING,
             narration.IDLE,
@@ -434,8 +510,13 @@ class RoundScreen(Scene):
         if counting.lit > before:
             self._pop_row = counting.lit - 1
             self._pop_time = 0.0
-        if counting.done and isinstance(self.flow, WandQuestionFlow):
-            self._pending += self.flow.finish_explanation().says
+        flow = self.flow
+        if counting.done and isinstance(flow, WandQuestionFlow):
+            says = flow.finish_explanation().says
+            # "Now you type it in.", after the counting, unless the
+            # question is done or the friend already has more to say.
+            if not flow.done and not narrator.waiting:
+                self._say(says, replace=False)
 
     def _animate(self, dt: float) -> None:
         target = self._target()
@@ -483,9 +564,7 @@ class RoundScreen(Scene):
         if self.flow is not None:
             self._draw_panel(canvas, lay)
         shield = self.shown if self.kind == SHIELD else 1.0
-        scenery.draw_castle(
-            canvas, theme, assets, lay.castle, lay.shield, shield
-        )
+        scenery.draw_castle(canvas, theme, assets, lay, shield)
         if self.kind == WAND:
             scenery.draw_wand(
                 canvas, theme, assets, lay.wand_row, self.shown, self.total
@@ -558,6 +637,15 @@ class RoundScreen(Scene):
             box_height,
         )
         radius = theme.size('corner_radius') * 0.6
+        glow = self.answer_glow() if model else 0.0
+        if glow > 0:
+            reach = theme.size('glow')
+            canvas.draw_soft_rect(
+                theme.colour('highlight'),
+                box.inflate(2 * reach, 2 * reach),
+                round(255 * glow),
+                radius=radius + reach,
+            )
         fill = 'button' if model else 'background'
         canvas.draw_rect(theme.colour(fill), box, radius=radius)
         canvas.draw_rect(

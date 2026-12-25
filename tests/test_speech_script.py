@@ -82,6 +82,18 @@ def test_the_explanation_counts_up_one_row_at_a_time():
     assert one.spoken == 'One times one means one group of one spark.'
 
 
+def test_typed_digits_are_said_in_their_order():
+    """For swapped digits: "6 and 3 are the correct numbers to use"
+    (RJC, Stage 4, Prompt 4)."""
+    assert scripts.digits(63) == Speech('6 and 3', 'six and three')
+    assert scripts.digits(108) == Speech('1, 0, and 8', 'one, zero, and eight')
+    swapped = names.swapped_answers()
+    assert 24 in swapped and 63 in swapped and 180 in swapped
+    # 10 turned round is 01, and no typed answer starts with 0.
+    assert 10 not in swapped and 1 not in swapped
+    assert all(n < 1000 for n in swapped)
+
+
 def test_every_fact_has_its_question_answer_and_explanation():
     spoken = {s.spoken for s in scripts.every_fact_speech()}
     for value in range(scripts.LARGEST_NUMBER + 1):
@@ -106,7 +118,7 @@ def test_the_script_has_the_lines_carried_forward_from_stage_2():
         fact=scripts.fact(6, 7),
         turned=scripts.fact(7, 6),
     )
-    assert hint.caption.startswith('6 × 7 is the same as 7 × 6!')
+    assert hint.caption.startswith('6 × 7 is the same as 7 × 6')
     assert hint.spoken.startswith('six times seven is the same as seven')
     assert 'pause.goodbye' in SCRIPT
 
@@ -143,6 +155,58 @@ def test_a_line_can_be_spoken_differently_from_how_it_shows(tmp_path):
         'map.tower', wizard=Speech.same('Mo')
     )
     assert speech == Speech('Hi Mo', 'Hey')
+
+
+def test_a_line_can_have_several_ways_of_saying_it(tmp_path):
+    path = write_script(
+        tmp_path,
+        '[cheer.right]\nwords = [\n  "Well done!",\n  "Hi {wizard}!",\n]\n',
+    )
+    script = scripts.load_script(path)
+    line = script.line('cheer.right')
+    assert line.words == 'Well done!'  # the first way
+    assert len(line.ways) == 2 and line.gaps() == {'wizard'}
+    mo = Speech.same('Mo')
+    assert script.speeches('cheer.right', wizard=mo) == [
+        Speech.same('Well done!'),
+        Speech.same('Hi Mo!'),
+    ]
+    assert script.speech('cheer.right', 1, wizard=mo).caption == 'Hi Mo!'
+
+
+@pytest.mark.parametrize(
+    'text, message',
+    [
+        ('[a.b]\nwords = []\n', 'an empty list'),
+        ('[a.b]\nwords = ["Hi", 3]\n', 'must be some words'),
+        (
+            '[a.b]\nwords = ["Hi", "Yo"]\nspoken = ["Hey"]\n',
+            'one way of saying it for each of the 2',
+        ),
+        (
+            '[a.b]\nwords = ["Hi", "Yo"]\nspoken = "Hey"\n',
+            'one way of saying it for each',
+        ),
+    ],
+)
+def test_mistakes_in_a_list_of_ways_are_explained(tmp_path, text, message):
+    with pytest.raises(config.ConfigError, match=message):
+        scripts.load_script(write_script(tmp_path, text))
+
+
+def test_every_way_of_every_line_can_be_spoken():
+    """The voice clips are made for every way of saying a line, so the
+    friend never pauses on one of the cheers."""
+    player = names.player_gaps(CHARACTERS.approved_friends()[0])
+    spoken = {s.spoken for s in names.every_line(SCRIPT, CHARACTERS, player)}
+    for words, said in SCRIPT.line('cheer.right').ways:
+        assert said in spoken
+    swapped = SCRIPT.speech('wand.swapped', digits=scripts.digits(63))
+    assert swapped.spoken in spoken
+    assert swapped.caption == (
+        '6 and 3 are the correct numbers to use, but what order should '
+        'they be in?'
+    )
 
 
 def test_a_line_that_needs_a_name_says_so():

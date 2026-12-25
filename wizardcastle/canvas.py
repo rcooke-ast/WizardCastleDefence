@@ -12,6 +12,9 @@ import pygame
 CANVAS_WIDTH = 1920
 CANVAS_HEIGHT = 1200
 CANVAS_SIZE = (CANVAS_WIDTH, CANVAS_HEIGHT)
+# See-through shapes kept, ready to draw again, such as the fade over
+# each button while the friend speaks (Stage 4, Prompt 4).
+KEPT_SHAPES = 128
 
 
 class Canvas:
@@ -21,6 +24,7 @@ class Canvas:
         self.surface = surface
         self.scale = scale
         self._washes = {}
+        self._shapes = {}
 
     def px(self, value: float) -> int:
         """A logical length in whole pixels (at least 1 if not 0)."""
@@ -65,13 +69,23 @@ class Canvas:
         target = self.rect(rect)
         if target.width <= 0 or target.height <= 0 or alpha <= 0:
             return
-        layer = pygame.Surface(target.size, pygame.SRCALPHA)
-        pygame.draw.rect(
-            layer,
-            (*colour[:3], max(0, min(255, alpha))),
-            layer.get_rect(),
-            border_radius=self.px(radius) if radius else 0,
-        )
+        # The shape is drawn once and kept: only how see-through it is
+        # changes, so drawing many of them every frame stays quick.
+        corner = self.px(radius) if radius else 0
+        key = (target.size, tuple(colour[:3]), corner)
+        layer = self._shapes.get(key)
+        if layer is None:
+            if len(self._shapes) >= KEPT_SHAPES:
+                self._shapes.clear()
+            layer = pygame.Surface(target.size, pygame.SRCALPHA)
+            pygame.draw.rect(
+                layer,
+                (*colour[:3], 255),
+                layer.get_rect(),
+                border_radius=corner,
+            )
+            self._shapes[key] = layer
+        layer.set_alpha(max(0, min(255, alpha)))
         self.surface.blit(layer, target)
 
     def draw_circle(

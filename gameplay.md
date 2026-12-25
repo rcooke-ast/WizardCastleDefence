@@ -4,15 +4,15 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** twelfth draft, 24 December 2026, updated with RJC's answers to the Stage 4
-queries (`claude_prompts/WCD_basegame_stage4.md`) and the rounds as built. It follows
-question sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in Prompts 1
-to 8. Items under "Decided so far" are agreed. Smaller details elsewhere are Claude's
-proposals for RJC to change. Query 10, on a typed name that sounds wrong, is open here.
-Two details of the rounds are open in the Stage 4 document: what happens when a child
-waits in the shield round (Query 3), and swapped digits again and again (Query 4). New
-queries go in "Queries", near the end of this file, just before "Record of RJC's answers",
-each with its own heading.
+**Status:** fifteenth draft, 25 December 2026, updated with RJC's answers to the Stage 4
+queries, Prompts 2 to 4, and RJC's first playtest (`claude_prompts/WCD_basegame_stage4.md`
+and `claude_prompts/WCD_basegame_stage4_playtest.md`), and the rounds as built.
+It follows question sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in
+Prompts 1 to 8. Items under "Decided so far" are agreed. Smaller details elsewhere are
+Claude's proposals for RJC to change. No query is open in this file: Query 10 was
+answered (see the record). New queries go in "Queries", near the end of this file, just
+before "Record of RJC's answers", each with its own heading. A stage's own queries are in
+its stage document.
 
 ## The game in a few sentences
 
@@ -46,13 +46,23 @@ and a new kind of baddie.
 - **The round screen** (RJC, Stage 4, Query 1): the fact on the left, with the answer box
   in the question itself (`6 × 7 = ?`), the number pad in the middle, and the castle with
   its shield and the wand's sparks on the right, so the eyes move from the question, to
-  the pad, to the reward. The answer to copy is always on the top line, in a gold box, and
+  the pad, to the reward. The child's wizard stands at the castle gate, and the stone
+  spots in front of it, as in the battle. The answer to copy is always on the top line, in a gold box, and
   the child's answer on the line below. Nothing moves while the child is thinking. RJC is
   checking the pictures of every step.
 - **A child who waits on a question** (RJC, Stage 4, Query 2): after 15 seconds with
   nothing typed, the friend says once, "Take your time. You can press Help if you like.",
   and the Help button glows on and off until it is pressed or the question ends. The
-  friend doesn't say it again. With reduce motion on, Help glows steadily instead.
+  friend doesn't say it again. With reduce motion on, Help glows steadily instead. The
+  shield round has no Help button, so there the friend says the step's own words once:
+  "Take your time. Copy the answer from the top.", as the answer to copy glows on and
+  off, or "Take your time. Try it by yourself." (RJC, Stage 4, Query 3).
+- **Swapped digits twice** (RJC, Stage 4, Query 4): the first time, the friend says the
+  digits the child typed, in their order: "6 and 3 are the correct numbers to use, but
+  what order should they be in?" (RJC's words, Stage 4, Prompt 4), and it is not a
+  mistake. The second time on the same question, the friend says it again and Help moves
+  on by itself: the picture in the wand round, or the answer back to copy in the shield
+  round.
 - **No tricks and no split pictures.** Facts are committed to memory through repetition.
   The explanation shows the groups of sparks and counts them up one row at a time.
 - When a question is asked, the fact is always spoken as "six times seven". "Six groups of
@@ -128,13 +138,46 @@ and a new kind of baddie.
   voice can be changed at any time in `config/tuning.toml`, and recorded voices could
   replace it later (RJC, Stage 3, Prompt 2). Numbers are always said the British way
   ("one hundred and forty-four"), whichever voice speaks.
+- **The final voice** (RJC, Stage 4, Prompt 2): Joelle stays for playtesting and
+  preparation. Once the wizard names are chosen and `config/script.toml` is final, every
+  audio file will be made with Microsoft Azure text to speech, and kept in
+  `assets/audio/`. Those files are made ahead of time, so a name typed later can't be
+  said in that voice. For now, one player's name will be made with them: the child who
+  plays the most.
+- **The friend is never cut off** (RJC, Stage 4, Prompt 2). Anything said while the friend
+  is speaking waits until they have finished, so the child always hears the whole of what
+  to do next. Only the newest thing waits, so the friend never falls behind. Resting the
+  mouse on a choice speaks only once the friend is quiet. The one exception is pausing,
+  which stops the whole game, the friend included.
+- **The child listens first** (RJC, Stage 4, Prompt 4). While the friend is speaking, the
+  child can't answer or choose: the number pad, Help, the choices, the upgrades, and
+  "Keep going" and "Stop here" are faded and do nothing, and they brighten as soon as the
+  friend has finished, so it is clear whose turn it is. The speaker button and the pause
+  button always work, and so does the pause menu, so a child can always hear it again or
+  stop. Pressing the speaker button again and again while the friend speaks says the
+  words again only once, after the friend has finished. Hearing a choice's number or what
+  an upgrade does, by resting on it, never makes the child wait. Whether school check
+  practice works the same way is to be discussed then (Stage 10).
+- **The friend takes their time** (RJC, Stage 4, Prompt 4). There is a pause of about a
+  second between two things the friend says, such as "Let's charge the shield! Are you
+  ready?" and the first fact, and a short pause between sentences. When counting up in
+  Help's explanation, the friend says no more than about one number a second. The
+  caption shows one message at a time. All three timings are in the tuning file.
+- **Variety** (RJC, Stage 4, Prompt 4). Praise, encouragement, and celebrations have
+  several ways of saying them, such as "Well done!", "Brilliant!", and "What a wizard!",
+  and "Next question.", "Let's try another one!", and "Here comes another question!". The
+  friend picks one at random, never the same one twice in a row, so the game feels fresh.
+  Instructions, such as "Now try it by yourself!", always use the same words, so a child
+  always knows what is being asked. RJC can add more ways to any line in
+  `config/script.toml`.
 - A friend's own sound plays when the friend introduces itself, not every time it speaks:
   when the child points at it to choose a friend, and when a new friend says hello. The
   friend then says its own word and what it is: "Meow... I'm a cat!" (RJC, Stage 3,
   Prompt 2). Each friend's word is in `config/characters.toml`.
-- Nothing is recorded by hand. A line is spoken by the Mac's voice the first time it is
-  needed and then kept, so RJC can change any line, and a child's typed name is spoken
-  straight away (RJC, Stage 3, Query 1). The lines are in `config/script.toml`.
+- Nothing is recorded by hand. While the game is being made, a line is spoken by the
+  Mac's voice the first time it is needed and then kept, so RJC can change any line, and
+  a child's typed name is spoken straight away (RJC, Stage 3, Query 1). The lines are in
+  `config/script.toml`.
 - Captions show the friend's words in a speech bubble beside the friend, unless a player
   turns them off. Words already on the screen, such as a fact on a question screen, are
   not captioned twice. With the sound off, captions always show (RJC, Stage 3, Query 2).
@@ -195,8 +238,12 @@ and Back always works.
    RJC agreed the eight steps in Prompt 7. See "Wizard pictures, built from parts".
 5. **Names.** Pick a name for the wizard and the friend from a spoken list of pictures, or
    type one. Typed names are never corrected. A speaker button beside a typed name says it
-   aloud at any time while it is typed, so the child can check how it sounds, and change
-   it if they like (RJC, Stage 3, Prompt 2; see Query 10).
+   aloud at any time while it is typed, so the child can check how it sounds (RJC, Stage
+   3, Prompt 2). If it sounds wrong, the child can give it a second spelling, used only
+   for speaking: "say it like this" (RJC, Query 10). The name shows as the child spelled
+   it everywhere. The second spelling is hidden until it is wanted: after the name is
+   said, the friend asks whether it sounds right, and says how to change it with the
+   microphone button. The exact words are written in Stage 8, kept short and plain.
 6. **The story.** Three short spoken pictures: the castle, the baddies, and "the wizards
    need your help". The child can skip this.
 7. **First level.** The 1 times table level teaches each step, one at a time.
@@ -421,7 +468,9 @@ wizards of the times tables are made from the same parts.
 
 This is where new facts are taught. It follows RJC's design.
 
-- A shield round comes before every battle. The friend says "Let's charge the shield!"
+- A shield round comes before every battle. The friend says "Let's charge the shield!
+  Are you ready?" (RJC's words, Stage 4, Prompt 4), or another way of saying it, and
+  pauses for about a second before the first fact.
 - A round has **4 shield spells**. Each shield spell is one fact, in three steps:
   1. **See it.** The fact and its answer are shown at the top with their picture:
      `1 × 1 = 1`. The friend says "One times one is one. Now you try!"
@@ -433,11 +482,18 @@ This is where new facts are taught. It follows RJC's design.
   There is never a buzzer, a red cross, or the word "wrong". A copy that doesn't match
   gets "Look at the top. Type the same number."
 - A fact seen before the other way round says so after its answer: "Six times seven is
-  forty-two. Six times seven is the same as seven times six! Now you try!"
-- The shield round has no Help button, because the answer is there to copy.
-- Each finished shield spell makes the shield over the castle grow. When the round
-  is done, the friend says "You now have a protective shield! Now let's charge your
-  wands!"
+  forty-two. Six times seven is the same as seven times six! Now you try!" Here the fact
+  is being taught, so the hint comes straight away. In the wand round, it comes with Help
+  (see "Help").
+- The shield round has no Help button, because the answer is there to copy. A child who
+  waits hears the step's own words once (Query 3), and swapped digits a second time while
+  remembering bring the answer back to copy, as a slip does (Query 4).
+- Each finished shield spell makes the shield over the castle grow. Even at its smallest,
+  the shield covers the castle, the child's wizard at the gate, and the stone spots where
+  the other wizards stand, and charging makes it bigger still, out towards the forest and
+  the sky, as in the battle (RJC, Stage 4, Prompt 3). When the round is done, the friend
+  pauses, then says "You now have a protective shield! Now let's charge your wands!", or
+  another way of saying it.
 - **Which facts:** up to 2 new facts (4 in the 1 times table level), then facts that needed
   help recently, then facts taught recently, then facts the child knows. Before a mixed
   battle, the spells that are not new facts come from the returning wizard's table.
@@ -469,12 +525,20 @@ This is where facts are practised from memory.
 - The child answers on a big number pad, laid out like a phone (1, 2, 3 on the top row),
   with "rub out" and a tick to confirm. The typed answer shows large, and the child can
   change it before pressing the tick. Number keys, Backspace, and Enter work too.
-- **Swapped digits** (24 for 42) get "Those are the right numbers! Look at the order." This
-  does not count as a mistake. The 24 stays in the box, paler, to look at, and the next
-  digit typed starts a fresh answer.
-- A right answer gets a cheer from the friend ("Well done!", "Brilliant!") and a soft
-  chime, and one spark on the wand fills. After Help, the cheer is "Good try! You got
-  there."
+- **Swapped digits** (24 for 42) get "2 and 4 are the correct numbers to use, but what
+  order should they be in?" (RJC, Stage 4, Prompt 4): the digits as the child typed them,
+  so the answer isn't given away. This does not count as a mistake. The 24 stays in the
+  box, paler, to look at, and the next digit typed starts a fresh answer. Swapped digits a
+  second time on the same question bring the picture, after a pause, with "Here is a
+  picture to help." (Query 4).
+- A right answer gets a cheer from the friend ("Well done!", "Brilliant!", "What a
+  wizard!", and more) and a soft chime, and one spark on the wand fills. After Help, the
+  cheer praises keeping going ("Good try! You got there.", "Well done for keeping
+  going!"). Then the friend says the fact with its answer, so the child hears it once
+  more, and "Next question." or another way of saying it: "Well done! One times four is
+  four. Let's try another one!" (RJC, Stage 4, Prompts 3 and 4). This is the same after
+  every finished question in both rounds. After the last question of a round, the friend
+  goes on to what comes next instead.
 - Enter means the tick, unless the child has moved round the pad with the keyboard: then
   Enter presses the key with the focus ring.
 
@@ -484,18 +548,29 @@ There is one Help button. Each press goes one step further, and a mistake moves 
 next step by itself. Help stops as soon as the child gets the answer.
 
 1. **The picture.** Rows of sparks appear: `6 × 7` is six rows of seven. Small gaps after
-   every fifth spark and every fifth row show groups of five without counting.
+   every fifth spark and every fifth row show groups of five without counting. The friend
+   says "Here is a picture to help. If you need more help, just ask!" (RJC, Stage 4,
+   Prompt 4). For a fact seen before the other way round, the friend gives the
+   turn-around hint here instead of the first sentence: "7 × 11 is the same as 11 × 7. Do
+   you remember that one? If you need more help, just ask!" So the question itself is
+   only the fact, and the hint comes only when it helps (RJC, Stage 4, Prompt 4).
 2. **Three choices.** Three answers from the same times table replace the number keys (for
-   `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42. Pressing one
-   puts it in the answer box, and the tick confirms it, as with the number pad. Resting
-   the mouse on a choice, or moving to it with the keyboard, says its number.
+   `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42. The friend
+   asks "Which one of these options do you think is the correct answer?" (RJC's words,
+   Stage 4, Prompt 4). Pressing one puts it in the answer box, and the tick confirms it,
+   as with the number pad. Resting the mouse on a choice, or moving to it with the
+   keyboard, says its number straight away.
 3. **Please explain.** The friend says "Six times seven means six groups of seven sparks."
    Then: "Let's count up in sevens!" Each row lights up in turn, with its running total
-   written beside it, as the friend counts: "Seven... fourteen... twenty-one...
-   twenty-eight... thirty-five... forty-two! Six times seven is forty-two." Then `6 × 7 =
-   42` shows at the top, to copy, and the friend says "Now you type it in." Pressing Help
-   again says the explanation again. With reduce motion on, the rows light by brightening
-   only.
+   written beside it, as the friend counts, no faster than about one number a second:
+   "Seven... fourteen... twenty-one... twenty-eight... thirty-five... forty-two! Six times
+   seven is forty-two." Then `6 × 7 = 42` shows at the top, to copy, and the friend says
+   "Now you type it in." Pressing Help again says the explanation again. With reduce
+   motion on, the rows light by brightening only.
+
+The word on the Help button stays "Help" for now. RJC suggested "More help" and "Even
+more help" after each step, but they don't fit beside the Help picture at the larger
+text sizes: the stage document's Query 5.
 
 Help never costs the child anything they can see. The heatmap notes it, so the fact comes
 back sooner, later in the same session.
@@ -508,8 +583,10 @@ back sooner, later in the same session.
   the level, so there are no numbers.
 - The friend says "Your wand is full! Choose an upgrade." and then stays quiet. If the
   child waits a while (15 seconds), the friend explains the three choices. If they still
-  wait (30 seconds), the friend suggests one, chosen least so far, and it glows. Resting
-  the mouse on a choice, or moving to it with the keyboard, says what it does.
+  wait (30 seconds), the friend suggests one, chosen least so far, and it glows on and
+  off, as Help does, so it stands out (RJC, Stage 4, Prompt 4). Resting the mouse on a
+  choice, or moving to it with the keyboard, says what it does. The choices can't be
+  chosen until the friend has finished speaking.
 - Upgrades apply to all the wizards in the battle and show clearly, but they do not decide
   how the battle goes, because the battle balances itself. They give the child a choice
   and a sense of control.
@@ -592,8 +669,11 @@ back sooner, later in the same session.
   castle lights up with fireworks. The fireworks are soft glows that bloom and fade, never
   bright flashes (no more than three a second) and never loud bangs. With reduce motion
   on, the castle simply glows.
-- **A new wizard joins** after the celebration. The next baddie is shown in a friendly
-  way: "Next time, goblins are coming!"
+- **A new wizard joins** after the celebration. The friend praises the child first, then
+  says what comes next, then that help is here (RJC, Stage 4, Prompt 4): "You did it! The
+  castle is safe! Wait a moment, it looks like some trolls are coming to attack the
+  castle!" Then, after a pause: "Don't worry, Tam is here to help you! Let's get ready to
+  defend the castle!" Each part has several ways of saying it.
 - **The spell book** is a 12 by 12 times table grid that belongs to the child. Each fact
   lights up as the child gets to know it, and a lit fact never goes out: the book shows the
   best the child has ever reached (RJC, Stage 2, Query 2). Facts not yet known are plain,
@@ -718,6 +798,9 @@ and this table only records the starting values.
 | Stone spots inside the shield | 3, then 4 from level 3 |
 | How much each bump shrinks the shield | set in the battle stage |
 | Wait before the friend helps with an upgrade or placing | about 15 seconds, then 30 |
+| Pause between two things the friend says | 1 second |
+| Pause between two sentences | 0.3 seconds |
+| Counting up in Help's explanation | 1.25 seconds for each number |
 | Pause long enough to be left out of answer speed | 30 seconds |
 | School check practice pace steps | no timer, 12, 9, and 6 seconds |
 | Division opens | when all 78 facts are remembered on a later day |
@@ -785,7 +868,19 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | The round screen: the fact, then the pad, then the castle, left to right (Stage 4) | Agreed in Stage 4 (Query 1); RJC is checking the pictures |
 | One gentle word, and Help glowing on and off, when a child waits on a question (Stage 4) | Agreed in Stage 4 (Query 2) |
 | Help's choices and the upgrades spoken when the child rests on them | Proposed in Stage 4 |
-| A button to hear a typed name, and change its spelling (RJC, Stage 3) | Agreed; how the change works is Query 10 |
+| The step's own words, and the answer glowing, for a child who waits in the shield round (Stage 4) | Agreed in Stage 4 (Query 3) |
+| Help moving on after swapped digits a second time (Stage 4) | Agreed in Stage 4 (Query 4), to check in playtesting |
+| The friend never cut off: new words wait their turn (RJC, Stage 4) | Agreed in Stage 4, Prompt 2 |
+| The final audio made with Microsoft Azure, once the script is final (RJC, Stage 4) | Agreed in Stage 4, Prompt 2 |
+| A list of things for RJC to playtest at the end of each stage (RJC, Stage 4) | Agreed in Stage 4, Prompt 2 |
+| The fact said again after a right answer, then "Next question." (RJC, Stage 4) | Agreed in Stage 4, Prompt 3 |
+| The shield, even at its smallest, over the castle and every wizard (RJC, Stage 4) | Agreed in Stage 4, Prompt 3 |
+| No answering or choosing while the friend speaks (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. The speaker and pause buttons always work |
+| A pause between messages, and counting no faster than a number a second (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |
+| Several ways of saying praise, never the same twice in a row (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. Instructions keep one way |
+| The turn-around hint with Help's first step, not with the question (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |
+| "More help" and "Even more help" on the Help button (RJC, Stage 4) | Doesn't fit at the larger text sizes: Stage 4, Query 5 |
+| A button to hear a typed name, and change its spelling (RJC, Stage 3) | Agreed. A second spelling for speaking, hidden until the child wants it (Query 10) |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |
 | One narrator voice for every friend, with each friend's own sound | Agreed in Prompt 8 |
@@ -830,32 +925,31 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 ## Queries
 
 A new query gets its own heading here, with Claude's recommendation and an RJC line, and
-keeps its number until it is settled. Queries 1 to 9 were all settled by Prompt 7 (see the
-record below). Query 10 is open. It is needed by Stage 8, which builds the names screen,
-so it does not hold up the stages before.
-
-### Query 10: When a typed name sounds wrong
-
-RJC asked for a speaker button beside a name the child types, so the child can hear it
-and check how it sounds, and change it to a more phonetic spelling if they want to (Stage
-3, Prompt 2). The question is what that change does, because the same name is also shown
-on screen: on the "Who is playing?" screen, and in captions such as "Welcome back, Rowan!"
-
-Recommendation: keep the name as the child spells it for everything shown, and let the
-child, or a grown-up helping, type a second spelling that is used only for speaking, "say
-it like this". A child called Siobhan sees "Siobhan" everywhere, and hears "Shi-vawn". This
-is how `sounds_like` already works for the wizards' names. The second spelling sits
-behind a small "say it like this" button, so the names screen stays simple, and the
-speaker button says the name the new way straight away.
-
-The alternative is simpler: the child just types the name again, spelt the way it sounds,
-and that spelling is then shown everywhere too.
-
-RJC: I agree with your recommendation. But, it should not be displayed by default. If the child listens to their name and it sounds wrong to them, the voice over can say "Does that sound right? If not, you can change how we say the name by clicking on the microphone button, and write a phonetic spelling of the name that sounds right to you." The child can then type a second spelling that is used only for speaking, "say it like this". This is how `sounds_like` already works for the wizards' names. The second spelling sits behind a small "say it like this" button, so the names screen stays simple, and the speaker button says the name the new way straight away.
+keeps its number until it is settled. Queries 1 to 10 are all settled (see the record
+below), and no query is open here. Queries about one stage are in its stage document.
 
 ### Record of RJC's answers
 
 These are RJC's words, kept as written. The decisions above come from them.
+
+#### Query 10, answered after Stage 3
+
+Found in Stage 4, Prompt 4: RJC's answer was in the file from the end of Stage 3, and is
+recorded here now.
+
+- Query 10, When a typed name sounds wrong. Claude recommended keeping the name as the
+  child spells it for everything shown, with a second spelling used only for speaking,
+  "say it like this", behind a small button, as `sounds_like` works for the wizards'
+  names. RJC: "I agree with your recommendation. But, it should not be displayed by
+  default. If the child listens to their name and it sounds wrong to them, the voice over
+  can say "Does that sound right? If not, you can change how we say the name by clicking
+  on the microphone button, and write a phonetic spelling of the name that sounds right to
+  you." The child can then type a second spelling that is used only for speaking, "say it
+  like this". This is how `sounds_like` already works for the wizards' names. The second
+  spelling sits behind a small "say it like this" button, so the names screen stays
+  simple, and the speaker button says the name the new way straight away." (Recorded in
+  "First time playing". Stage 8 builds it, and writes the friend's words with the
+  child-copy skill: "phonetic spelling" will need plainer words for a child.)
 
 #### Prompt 7
 

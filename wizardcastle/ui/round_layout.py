@@ -7,8 +7,11 @@ Both rounds share one screen shape, so nothing moves between them:
   for the typed answer. Below that, the picture of sparks;
 - **in the middle,** the Help button and the number pad, or Help's three
   choices in place of the number keys;
-- **on the right,** the castle with its shield, and the wand's row of
-  sparks beneath it;
+- **on the right,** the castle, with the child's wizard at the gate and
+  the stone spots where the other wizards stand, all under the shield,
+  and the wand's row of sparks beneath. At its smallest, the shield
+  covers them all, and it grows bigger as it charges, towards the forest
+  and the sky, as in the battle (RJC, Stage 4, Prompt 3);
 - **along the top,** the speaker, the strip of steps, pause, and
   settings, as on every screen;
 - **in the bottom left corner,** the friend and its caption. Everything
@@ -19,6 +22,7 @@ The child's eyes move left to right: the question, then the pad, then
 the reward.
 """
 
+import math
 from dataclasses import dataclass
 
 import pygame
@@ -32,7 +36,7 @@ from wizardcastle.ui.number_pad import KEYS, key_rects
 SIDE = 40  # from the edge of the screen to the panel and the castle
 COLUMN_GAP = 40  # between the panel, the pad, and the castle
 CONTENT_TOP = 150  # below the corner buttons and the strip of steps
-PANEL_WIDTH = 860
+PANEL_WIDTH = 780
 CAPTION_LINES = 3  # the most lines a caption on these screens needs
 # A fact is never taller than this share of the panel, so the picture
 # below it has room for 12 rows.
@@ -59,7 +63,10 @@ class RoundLayout:
     choices: tuple[pygame.FRect, ...]  # Help's three choices
     castle_zone: pygame.FRect
     castle: pygame.FRect
-    shield: pygame.FRect  # the shield at its full size
+    gate_wizard: pygame.FRect  # the child's own wizard, at the gate
+    spots: tuple[pygame.FRect, ...]  # where the other wizards stand
+    shield_smallest: pygame.FRect  # covering the castle and wizards
+    shield_full: pygame.FRect  # fully charged
     wand_row: pygame.FRect
 
 
@@ -167,14 +174,36 @@ def round_layout(theme: Theme) -> RoundLayout:
         castle_zone.width,
         wand_height,
     )
+    # The castle, with the child's wizard at its gate, and the stone
+    # spots just in front of it, towards the forest, close together, so
+    # the shield has room to grow (as in the battle).
+    ground = wand_row.top - theme.spacing('l')  # where the wizards stand
     size = theme.size('castle')
     castle = pygame.FRect(0, 0, size, size)
-    castle.midbottom = (
-        castle_zone.centerx,
-        wand_row.top - theme.spacing('l'),
+    castle.bottomright = (castle_zone.right, ground - theme.spacing('m'))
+    wizard_size = theme.size('gate_wizard')
+    gate_wizard = pygame.FRect(0, 0, wizard_size, wizard_size)
+    gate_wizard.midbottom = (
+        castle.centerx - size * 0.05,
+        ground + theme.spacing('s'),
     )
-    shield = pygame.FRect(0, 0, castle_zone.width * 0.98, size * 1.22)
-    shield.midbottom = (castle.centerx, castle.bottom + theme.spacing('s'))
+    spot_width = theme.size('spot')
+    spots = []
+    for back, height in ((1.05, -theme.spacing('s')), (0.15, 0)):
+        spot = pygame.FRect(0, 0, spot_width, spot_width / 2)
+        spot.midbottom = (
+            castle.x - spot_width * back,
+            ground + height + theme.spacing('xs'),
+        )
+        spots.append(spot)
+    smallest, full = shield_rects(
+        castle_zone,
+        ground + theme.spacing('m'),
+        castle,
+        gate_wizard,
+        spots,
+        theme.spacing('m'),
+    )
     return RoundLayout(
         content,
         panel,
@@ -188,8 +217,60 @@ def round_layout(theme: Theme) -> RoundLayout:
         choices,
         castle_zone,
         castle,
-        shield,
+        gate_wizard,
+        tuple(spots),
+        smallest,
+        full,
         wand_row,
+    )
+
+
+def dome(centre_x: float, bottom: float, half_width: float, height: float):
+    """The rectangle of a shield dome standing on ``bottom``."""
+    return pygame.FRect(
+        centre_x - half_width, bottom - height, 2 * half_width, height
+    )
+
+
+def dome_height(
+    points, centre_x: float, bottom: float, half_width: float
+) -> float:
+    """How tall a dome must be to hold every point. A half ellipse fits
+    inside the shield picture, which is fuller near the ground, so a
+    point inside the half ellipse is under the shield."""
+    needed = 0.0
+    for x, y in points:
+        across = abs(x - centre_x) / half_width
+        needed = max(needed, (bottom - y) / math.sqrt(1 - across**2))
+    return needed
+
+
+def shield_rects(zone, bottom, castle, wizard, spots, margin):
+    """The shield at its smallest and fully charged.
+
+    Like the battle's shield (`assets/art_prompts/scene/
+    check_shield_layout.png`), the dome is centred just past the
+    castle's far side, so it reaches out towards the forest. At its
+    smallest it holds the castle, the child's wizard, and the stone
+    spots, with room to spare; fully charged, it fills the corner.
+    """
+    centre = zone.right + margin
+    things = [castle, wizard, *spots]
+    leftmost = min(thing.left for thing in things) - margin
+    # A margin past the leftmost corner, so it is well inside.
+    smallest_width = centre - leftmost + 2 * margin
+    corners = [
+        (x, thing.top - margin)
+        for thing in things
+        for x in (thing.left - margin, thing.right + margin)
+    ]
+    smallest_height = dome_height(corners, centre, bottom, smallest_width)
+    # Fully charged, it keeps a gap from the number pad.
+    full_width = max(centre - zone.left - margin, smallest_width)
+    full_height = max(bottom - zone.top, smallest_height)
+    return (
+        dome(centre, bottom, smallest_width, smallest_height),
+        dome(centre, bottom, full_width, full_height),
     )
 
 

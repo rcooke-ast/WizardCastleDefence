@@ -80,6 +80,12 @@ Every stage ends with:
 - an `accessibility-review` of anything a child will see or hear;
 - `screen-check` images looked at;
 - the log complete;
+- **a playtest list for RJC** (RJC, Stage 4, Prompt 2):
+  `claude_prompts/WCD_basegame_stageN_playtest.md`, with numbered things to try. Each
+  says how to start (`python -m tools.playtest`, which can start at any step with its own
+  save folder), what to do, and what to look and listen for, with an `RJC:` line for
+  feedback. Add a `--at` step to `tools/playtest.py` for anything new that is slow to
+  reach;
 - a short summary for RJC's review.
 
 Report honestly: if a test fails or a step was skipped, say so plainly.
