@@ -1,10 +1,12 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 4
 
 **Status:** all nine tasks done, 24 December 2026 (Prompt 1), with RJC's answers and
-playtest findings built in (Prompts 2 and 3). RJC played the 14 things to try, and the
-changes asked for are built (Prompt 4, 25 December 2026). One query is open: Query 5,
-below. Next, RJC tries the changes: the second part of
-`claude_prompts/WCD_basegame_stage4_playtest.md`, from task 15. The log is
+playtest findings built in (Prompts 2 to 6). RJC played the 14 things to try (Prompt 4),
+then the changes (Prompts 5 and 6): "The playability of this version is much better". No
+queries are open. RJC's Prompt 6 requests are built: the pause menu waits for the friend,
+and a spark flies from each right answer to the wand or the shield. A short fourth part of
+the playtest list, from task 28, is in `claude_prompts/WCD_basegame_stage4_playtest.md`.
+Work put off until later is in `deferred_work.md`. The log is
 `claude_prompts/logs/WCD_basegame_stage4_log.md`.
 
 **Stage 4 — Charging the shield and the wands (first playable).** The question screens,
@@ -193,42 +195,115 @@ with `screen-check` in both fonts, every text size, and every colour simulation.
 
 ## Queries
 
-Query 5 is open. A new query gets its own heading here, with Claude's recommendation and
-an RJC line, and keeps its number until it is settled. Queries 1 and 2 were settled in
-Prompt 1, and Queries 3 and 4 in Prompt 2 (see the record below).
-
-### Query 5: The word on the Help button, and "just ask"
-
-RJC asked (playtest task 5) whether the Help button should change to "More help" after
-the first step, and "Even more help" after the second, so a child knows there is more,
-with the friend saying so too. I built it, and it doesn't fit. The Help button is as wide
-as the number pad, with its picture beside the word:
-- "Even more help" is wider than the room beside the picture from the middle text size
-  up, in both fonts;
-- at the largest size in OpenDyslexic, even "More help" (419 units) is wider than the
-  whole button (416).
-
-So the button still says "Help" at every step, and after the picture the friend says RJC's
-words from the other feedback: "If you need more help, just ask!" A child can't ask out
-loud, though, and a child who takes words literally may try to.
-
-Recommendation: keep the one word "Help", the same at every step, and have the friend say
-exactly what to do: "Here is a picture to help. If you need more help, press Help again."
-The same word on the same button every time is easy to recognise for a child who reads
-little, and the friend's words say there is more.
-
-The other ways:
-- Make the Help button two rows high, with "More help" or "Even more help" under its
-  picture. The number keys would get smaller to make room (they must stay at least as big
-  as the corner buttons), and every size would need checking again.
-- Show "More help" only where it fits, and "Help" at the larger text sizes. Then the
-  button would say different things to different children.
-
-RJC: I agree with your recommendation. Let's keep the Help button the same at every step, and have the friend say exactly what to do: "Here is a picture to help. If you need more help, press Help again." This will make it clear for children who read little, and they will know there is more help available.
+No queries are open. A new query gets its own heading here, with Claude's recommendation
+and an RJC line, and keeps its number until it is settled. Queries 1 and 2 were settled in
+Prompt 1, Queries 3 and 4 in Prompt 2, and Query 5 in Prompt 5 (see the record below).
 
 ### Record of RJC's answers
 
 RJC's words, kept as written.
+
+#### Prompt 6
+
+RJC's third playtest, on the `RJC:` lines of tasks 25 to 27 of the playtest list, where
+they are kept as written:
+
+- Task 25, "press Help again": "Yes, this works well!"
+- Task 26, swapped digits said different ways: "Yes, this works well, too!"
+- Task 27, the new ways in the script and the deferred list: "The deferred work file looks
+  good to me. I will read the `script.toml` file and make any necessary edits to the
+  speech once we have a more advanced version of the game. Another point to consider, I
+  think the pause menu doesn't fade while the friend is speaking. Should we make this fade
+  so that the player must wait until the friend finishes speaking before they can interact
+  with the pause menu? This would be consistent with the rest of the game, where the
+  player cannot interact with the game until the friend has finished speaking. Finally, I
+  wonder if we should have a visual demonstration that the shield and wand are getting
+  charged. For example, when the `--reduce-motion` flag is not activated, a blue spark
+  could travel from the answer box to the shield when the answer is correct (note, the
+  shield shouldn't grow until the blue spark reaches the shield), and a yellow spark could
+  travel from the answer box (or the green tick button) to the next empty wand spark when
+  the wand is charging and the answer is correct. This would give the player a visual
+  representation of their progress in charging the shield and wand, and might reinforce
+  the learning experience. What do you think about this idea?"
+
+What Claude thinks, and what was done:
+
+- **The pause menu: yes.** In Prompt 4, Claude left the pause menu out of the waiting, so
+  a child could always stop. But stopping the game is the pause button's job, and that
+  still never waits. Inside the menu, the same rule as everywhere else is easier to learn,
+  and it means a child hears what the two choices are before choosing. That matters most
+  for "Stop here", which closes the game. The wait is short: Joelle takes 3.2 seconds to
+  ask "The game is paused. Keep going, or stop here?" (Done: "Keep going", "Stop here",
+  Enter, and Escape all wait for the friend. The pause button, Escape on the game screens,
+  and the speaker button never wait. With no sound, the caption shows for 5.1 seconds
+  first, which is added to item 1 of `deferred_work.md`.)
+- **The spark: a good idea, built as described.** It is motion with a purpose, in the
+  `motion-design` sense: it shows cause and effect ("my answer did that"), and it makes
+  one right answer equal one spark, which is a clear one-to-one link for a child with
+  dyscalculia. It happens after the answer, so nothing moves while the child is thinking.
+  What was built:
+  - With the chime, a spark leaves the answer's box (the same place in both rounds, and
+    where the right answer is, so it starts there rather than at the tick). It flies in a
+    gentle arc over the number pad, eased so it starts and lands softly, in 0.9 seconds.
+  - **Wand:** a gold spark, larger than the wand's sparks and with a soft gold glow, so it
+    is easy to follow across the faded pad. It shrinks into the next empty spark as it
+    arrives, and the wand's spark is full the moment it lands.
+  - **Shield:** a blue spark with a soft blue glow, which fades into the shield's edge. The
+    shield grows only once it has arrived, as RJC asked. Copying an answer sends no
+    spark: the shield grows once for each finished spell.
+  - It flies during the friend's cheer, so it adds no waiting. Measured with Joelle: 8.3
+    seconds from the tick to the next question in the wand round and 9.9 in the shield
+    round, the same with the spark as without it.
+  - With reduce motion on, nothing flies, and the wand and the shield change at once, as
+    before.
+  - The blue spark is RJC's gold spark drawn in the shield's blues (from the shield step's
+    picture), with a brief in `assets/art_prompts/effects/spark_shield.txt` for RJC to
+    redraw it if wanted.
+  - Two things to watch with children, added to `deferred_work.md` (item 12) and to Stage
+    7 in `PLAN.md`: whether the spark pulls the eye away from the fact while the friend
+    says it, and whether it still feels like a reward after many questions.
+- RJC's read through the script stays in `deferred_work.md` (item 3).
+
+#### Prompt 5
+
+- Query 5, The word on the Help button, and "just ask". Claude recommended keeping the one
+  word "Help" at every step, with the friend saying "If you need more help, press Help
+  again." RJC: "I agree with your recommendation. Let's keep the Help button the same at
+  every step, and have the friend say exactly what to do: "Here is a picture to help. If
+  you need more help, press Help again." This will make it clear for children who read
+  little, and they will know there is more help available." (Done: the friend's words
+  after the picture, and after the turn-around hint, are now "If you need more help, press
+  Help again.")
+- RJC's second playtest, on the `RJC:` lines of tasks 15 to 24 of the playtest list,
+  where they are kept as written:
+  - Tasks 15, 18, 19, 20, and 21: "This all works well!", "Yes, both of these are
+    excellent. Let's keep these as they are.", "This is much better. [...]", "The way the
+    code works at the moment is perfect.", and "Yes, it is easy to spot the glowing
+    upgrade." (Nothing to change. The three choices' words and the counting stay as they
+    are.)
+  - Task 16, the pace of a round: "This seems about right to me. I'll playtest with
+    children as well to see if they feel it is a bit slow or too fast for them." (Noted for
+    Stage 7, in `deferred_work.md` and `PLAN.md`.)
+  - Task 17, swapped digits: "This works well. Another (additional) phrasing could be: "6
+    and 3 are the correct numbers to use, but which number comes first?"" (Done: it is the
+    second of five ways.)
+  - Task 22, the end of a level: "Yes, this works well. I made a minor change, but I think
+    this is clear now. I will need to read through all of the `script.toml` file to make
+    several edits to the speech. [...] If there are any additional phrases that you think
+    would be good to include, please add them to the list in `script.toml` for me to
+    review. It might be good to have at least 5 for every phrase that can be used in the
+    game, except for the phrases that we want to keep consistent." (RJC's change, "Good
+    news! {wizard} has come to help you.", is kept. Every line that can vary now has at
+    least five ways: 22 lines, including the battle lines for Stage 5. Instructions and
+    explanations keep one way. RJC's read through the script is in `deferred_work.md`.)
+  - Task 23, no sound: "It's a little bit awkward with no sound, because the buttons are
+    faded and cannot be clicked until the friend has finished speaking [...] Please add
+    this to a new `deferred_work.md` file for future consideration. Any other times that
+    we defer work to the future can be included in this document as well." (Done:
+    `deferred_work.md`, with this as its first item and the ideas for it, and every item
+    carried forward from earlier stages. The `stage-workflow` skill and the stage template
+    now add to it.)
+  - Task 24, overall: "The playability of this version is much better version - thanks!"
 
 #### Prompt 4
 
@@ -405,3 +480,4 @@ prompt itself is under "Prompts" below. What each asked for, and what was done:
 3. One more suggestion. After the friend says "Now you try" and the player then enters the correct answer, it says "Well done!" or something similar. I think it should also speak the times table that was correct, so the player hears the answer as well. For example, it might say: "Well done! 1 x 4 = 4. Next question." And then the screen moves to the next question. Also, the minimum sized shield should really encompass the castle and the wizard's standing outside the castle. When the shield is charging, it should get even bigger than that, so we need for the minimum size of the shield to be bigger than the castle and the player + wizard specialists. Once these are implemented, I will playtest the 14 things to try, and send some feedback for further editting.
 4. I have responded to the feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well. If you have any further queries/questions about the feedback, please ask them in the Queries section of this document and I will respond.
 5. I have responded to your Query 5, and I have also responded to the playtest feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well overall so far. If you have any further queries/questions about the feedback, please ask them in the Queries section of this document and I will respond.
+6. I have provided some additional feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well overall so far. If you have any further queries/questions about the feedback, or would like me to try out the game again, please ask queries in the Queries section of this document and I will respond or request additional feedback in the playtest document and I will fill it in.

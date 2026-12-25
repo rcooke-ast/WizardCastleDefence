@@ -31,7 +31,8 @@ or mistaken action.
   finished, so the fade itself says "listen, then it's your turn". Give a screen's
   `ButtonGroup` `waits_for=self.friend_speaking`. The speaker, pause, and settings
   buttons (`Scene.speaker_button()`, `pause_button()`, `settings_button()`) never wait,
-  and neither does the pause menu.
+  so the game can always be paused. The pause menu's "Keep going" and "Stop here", and
+  Escape there, wait like everything else (RJC, Stage 4, Prompt 6).
 - **No time pressure:** inputs are never expired by a timer.
   The only exception is the optional school check practice mode (see
   `claude_prompts/setup.md`).

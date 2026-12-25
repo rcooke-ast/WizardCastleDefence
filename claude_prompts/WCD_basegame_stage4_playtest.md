@@ -17,8 +17,9 @@ conda run -n py313 python -m tools.playtest --at wand       # straight to a wand
 conda run -n py313 python -m tools.playtest --level 12 --at wand
 ```
 
-- `--at` can be `shield`, `wand`, `upgrade`, `battle`, or `celebration`. A pretend child
-  who is always right plays the battles before it, so the game is just as it would be.
+- `--at` can be `shield`, `wand`, `hint` (a wand round that starts with a fact seen the
+  other way round), `upgrade`, `battle`, or `celebration`. A pretend child who is always
+  right plays the battles before it, so the game is just as it would be.
 - `--level` starts at the beginning of a level, from 1 to 12.
 - `--window` plays in a window instead of full screen.
 - Settings, for one run: `--font opendyslexic`, `--text-size extra_large` (or `small`,
@@ -333,3 +334,93 @@ Is the game calmer, clearer, and fresher? Anything that now feels too slow, or a
 you'd like to add or change?
 
 RJC: The playability of this version is much better version - thanks!
+
+## Third playtest: the changes from Prompt 5
+
+A short one: your answer to Query 5, and the new ways of saying things.
+
+### 25. "Press Help again"
+
+Start: `python -m tools.playtest --level 12 --at wand`
+
+Do: press Help once, then wait for the friend.
+
+Look and listen for: the picture, and "Here is a picture to help. If you need more help,
+press Help again." The button still says "Help".
+
+RJC: Yes, this works well!
+
+### 26. Swapped digits, said different ways
+
+Start: `python -m tools.playtest --level 12 --at wand`
+
+Do: on two or three questions, answer with the digits the wrong way round once.
+
+Look and listen for: a different way each time, such as your "...but which number comes
+first?", always naming the digits you typed and never giving the answer away.
+
+RJC: Yes, this works well, too!
+
+### 27. The new ways in the script, and the deferred list
+
+Do: when you have a moment (no need to play), look at `config/script.toml`. Every line
+that can vary now has at least five ways (22 lines, including the battle lines for Stage
+5), for you to keep, change, or delete. Then look at `deferred_work.md`: is anything
+missing?
+
+RJC: The deferred work file looks good to me. I will read the `script.toml` file and make any necessary edits to the speech once we have a more advanced version of the game. Another point to consider, I think the pause menu doesn't fade while the friend is speaking. Should we make this fade so that the player must wait until the friend finishes speaking before they can interact with the pause menu? This would be consistent with the rest of the game, where the player cannot interact with the game until the friend has finished speaking. Finally, I wonder if we should have a visual demonstration that the shield and wand are getting charged. For example, when the `--reduce-motion` flag is not activated, a blue spark could travel from the answer box to the shield when the answer is correct (note, the shield shouldn't grow until the blue spark reaches the shield), and a yellow spark could travel from the answer box (or the green tick button) to the next empty wand spark when the wand is charging and the answer is correct. This would give the player a visual representation of their progress in charging the shield and wand, and might reinforce the learning experience. What do you think about this idea?
+
+## Fourth playtest: the changes from Prompt 6
+
+Your two ideas from task 27: the pause menu waits for the friend, and a spark flies from
+each right answer.
+
+### 28. The pause menu waits too
+
+Start: `python -m tools.playtest --at wand`
+
+Do: press pause (or Escape) while the friend is still speaking. Straight away, try "Keep
+going", "Stop here", Enter, and Escape. Then wait for the friend, and press "Keep going".
+
+Look and listen for: the pause menu opening at once, every time. "Keep going" and "Stop
+here" faded while the friend asks "The game is paused. Keep going, or stop here?" (about
+3 seconds), with nothing happening when you press them, and the speaker button still
+working. Then both brighten and work, and so does Escape.
+
+RJC:
+
+### 29. A gold spark to the wand
+
+Start: `python -m tools.playtest --level 12 --at wand`
+
+Do: answer three or four questions right, one of them after pressing Help.
+
+Look and listen for: with the chime, a gold spark with a soft glow leaving the answer's
+box and flying in a gentle arc over the number pad to the next empty spark on the wand,
+which fills only when the spark arrives, by becoming it. It takes under a second, during
+the friend's cheer, so the next question shouldn't come any later than before. Is it easy
+to follow? Does it pull your eye away from the fact while the friend says it?
+
+RJC:
+
+### 30. A blue spark to the shield
+
+Start: `python -m tools.playtest --fresh`
+
+Do: play the first shield round.
+
+Look and listen for: after each "remember it" answer, a blue spark flying to the edge of
+the shield, fading into it, and only then the shield growing. Copying an answer doesn't
+send a spark, because the shield grows once for each finished spell.
+
+RJC:
+
+### 31. Reduce motion
+
+Start: `python -m tools.playtest --at wand --reduce-motion`
+
+Do: answer two questions right.
+
+Look and listen for: no spark flying, and the wand's spark full at once, as before.
+
+RJC:

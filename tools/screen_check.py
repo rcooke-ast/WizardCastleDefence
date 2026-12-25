@@ -107,14 +107,24 @@ def test_screen_keyboard_focus(app: App) -> None:
 
 
 def pause_menu(app: App) -> None:
-    """The pause menu over the test screen, with its caption."""
+    """The pause menu over the test screen, with its caption. Its two
+    choices are faded while the friend asks (RJC, Stage 4, Prompt 6)."""
     app.pause()
+
+
+def pause_menu_ready(app: App) -> None:
+    """The pause menu once the friend has asked: the choices bright."""
+    app.pause()
+    for _ in range(60 * 10):
+        if not app.narrator.holding:
+            break
+        app.tick()
 
 
 def goodbye(app: App) -> None:
-    """After "Stop here": the friend finishes asking, then says goodbye
-    before closing."""
-    app.pause()
+    """After "Stop here", chosen once the friend has asked: the friend
+    says goodbye before closing."""
+    pause_menu_ready(app)
     app.stop_here()
     goodbyes = {words for words, _ in app.script.line('pause.goodbye').ways}
     for _ in range(60 * 10):
@@ -153,6 +163,7 @@ MOMENTS = {
     'test_screen_quiet': test_screen_quiet,
     'test_screen_focus': test_screen_keyboard_focus,
     'pause_menu': pause_menu,
+    'pause_menu_ready': pause_menu_ready,
     'goodbye': goodbye,
     'long_caption': long_caption,
     **play_moments.MOMENTS,

@@ -16,7 +16,8 @@ to undo if a stage is reverted.
    If the branch is still `main`, say so and ask RJC to create the stage's branch
    before any code changes.
 2. Read the stage in `PLAN.md`, the parts of `gameplay.md` it depends on, the Context
-   in `claude_prompts/setup.md`, and the stage before's log.
+   in `claude_prompts/setup.md`, the stage before's log, and anything due in
+   `deferred_work.md`.
 3. Write `claude_prompts/WCD_basegame_stageN.md` from `WCD_basegame_stageX.md`, keeping
    its headings:
    - **the general description;**
@@ -45,6 +46,10 @@ to undo if a stage is reverted.
 - **The plan:** `PLAN.md`, updated when the plan changes.
 - **Numbers that set the pace:** `config/tuning.toml`. Names and pictures:
   `config/characters.toml`, which RJC edits.
+- **Work put off until later:** `deferred_work.md` (RJC, Stage 4, Prompt 5). Whenever
+  something is deferred, by RJC or by Claude, add it there, with where it came from, why
+  it waits, and when to look at it again. When starting a stage, read it for anything
+  due, and when an item is done, move it to "Done", saying where.
 
 ## Doing the work
 
@@ -71,7 +76,8 @@ Keep `claude_prompts/logs/WCD_basegame_stageN_log.md`, adding to it as you go:
 - what was done, and the files changed;
 - the tests run, with their results;
 - the checks done;
-- decisions made, and anything left open.
+- decisions made, and anything left open (anything deferred to a later stage also goes
+  in `deferred_work.md`).
 
 ## Finishing a stage
 

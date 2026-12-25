@@ -8,6 +8,8 @@ branch at the start of each stage. Each stage will get its own document, based o
   This plan does not repeat it.
 - **Background and principles** are in the Context section of
   [`claude_prompts/setup.md`](claude_prompts/setup.md).
+- **Work put off until later** is listed in [`deferred_work.md`](deferred_work.md), each
+  item with the stage to look at it again (RJC, Stage 4, Prompt 5).
 - **Technical starting point:** the game runs on this computer only (a Mac), using Python
   3.13 and pygame-ce 2.5.8, which are already installed in the `py313` environment.
   Spoken narration can be made offline with the Mac's built-in UK English voices.
@@ -136,9 +138,9 @@ to start, with a setting). Recorded human voices could replace the voice later.
 ## Stage 4 — Charging the shield and the wands (first playable)
 
 **Built** (24 December 2026), with RJC's Prompt 2 and 3 answers and playtest findings.
-RJC played the 14 things to try and asked for changes (Prompt 4, 25 December 2026), now
-built. Waiting for RJC to try them (the second part of
-`claude_prompts/WCD_basegame_stage4_playtest.md`) and to answer Query 5: see
+RJC played the 14 things to try and asked for changes (Prompt 4, 25 December 2026), and
+then tried the changes (Prompt 5): "The playability of this version is much better". All
+five queries are answered, and RJC's Prompt 5 and 6 requests are built. See
 `claude_prompts/WCD_basegame_stage4.md` and its log.
 
 The question screens, which are the heart of the learning.
@@ -168,8 +170,14 @@ The question screens, which are the heart of the learning.
   no faster than a number a second; praise and celebrations have several ways of saying
   them, never the same twice in a row; RJC's words for swapped digits and the three
   choices; the turn-around hint with Help's first step; the upgrade suggestion glowing on
-  and off; and the celebration in RJC's order. "More help" on the Help button doesn't fit
-  at the larger text sizes (Query 5).
+  and off; and the celebration in RJC's order. The Help button says "Help" at every step,
+  and the friend says "If you need more help, press Help again." (Query 5).
+- After RJC's second playtest (Prompt 5): at least five ways of saying every line that
+  can vary, for RJC to review, and `deferred_work.md`, the list of work put off until
+  later, starting with playing with no sound.
+- After RJC's third playtest (Prompt 6): the pause menu's choices wait for the friend, as
+  everywhere else, and a spark flies from each right answer to the wand (gold) or the
+  shield (blue), which changes only when it arrives.
 - A `playtest-simulation` walk-through of the finished screen.
 
 **Skills:** `question-screen`, `quantity-visuals`, `input-navigation`, `child-copy`,
@@ -178,7 +186,11 @@ The question screens, which are the heart of the learning.
 **RJC input:** Queries 1 to 4 are answered. RJC played it in Prompt 2 ("it worked
 well"), and found the friend's words being cut off on the upgrade screen, now fixed. RJC
 played the list of 14 things to try in Prompt 4 ("the game feels good to play"), and the
-changes asked for are built. Next: Query 5, and the second part of the playtest list.
+changes asked for are built. RJC tried the changes in Prompt 5 ("much better"),
+answered Query 5, and asked for more ways of saying things and a list of deferred work,
+now done. RJC tried those in Prompt 6 ("this works well") and asked for the pause menu to
+wait and for a spark to fly to the shield and the wand, now built. RJC will read through
+the whole script later, once the game is further on.
 
 ## Stage 5 — Battle engine
 
@@ -234,6 +246,11 @@ the final art.
   possible, and asks them about the baddies, the wizard names, and whether every player
   being called a wizard feels right, or some would like to be a witch (RJC, Prompt 7).
 - Turn what was learned into fixes, and update `gameplay.md`.
+- Watch for the things `deferred_work.md` saves for this try-out: whether the pauses
+  between questions feel too slow or too fast (RJC will ask), whether children are
+  puzzled when a key does nothing while the friend speaks, whether they count the
+  wand's sparks as part of the answer, and whether the spark that flies from a right
+  answer is easy to follow and still feels like a reward.
 
 **Skills:** `playtest-session`, `playtest-simulation`.
 
@@ -314,6 +331,9 @@ baddies after the try-out in Stage 7.
 - To discuss with RJC: whether the child waits for the friend to finish speaking before
   answering in school check practice, as everywhere else (RJC, Stage 4, Prompt 4), since
   the candle times each question.
+- Playing with no sound: the buttons wait while a caption is shown for reading, which RJC
+  found awkward, most of all when the question itself isn't captioned (RJC, Stage 4,
+  Prompt 5). See `deferred_work.md` for ideas.
 
 **Skills:** `settings-profiles`, `theme-tokens`, `question-screen`, `castle-defence-design`,
 `motion-design`, `accessibility-review`, `screen-check`.

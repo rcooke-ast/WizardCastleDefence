@@ -34,6 +34,7 @@ from wizardcastle.speech import names, script as scripts
 from wizardcastle.speech.script import Speech
 from wizardcastle.text import _Ruler
 from wizardcastle.ui import caption, round_layout, scenery
+from wizardcastle.ui.flight import FLIGHT_SECONDS
 
 
 def said(app):
@@ -134,6 +135,7 @@ def test_nothing_can_be_answered_while_the_friend_speaks(pygame_ready):
     assert narrator.waiting[-1] is narrator.last
     click_button(app, pause)
     assert isinstance(app.scenes.top, PauseMenu)
+    friend_finished(app)  # the pause menu waits for the friend too
     key(app, pygame.K_ESCAPE)
     # Once the friend has finished, the keys brighten and work.
     screen = wait_to_answer(app)
@@ -269,11 +271,13 @@ def test_swapped_digits_get_a_kind_second_look(pygame_ready):
     screen = set_wand_question(app, Fact(6, 7))
     record = said(app)
     type_answer(app, 24)
-    # RJC's words (Stage 4, Prompt 4), with the digits typed.
-    assert captions(record) == [
-        '2 and 4 are the correct numbers to use, but what order should '
-        'they be in?'
-    ]
+    # RJC's words (Stage 4, Prompts 4 and 5), or another way, with the
+    # digits as typed.
+    assert len(captions(record)) == 1
+    assert captions(record)[0] in ways(
+        app, 'wand.swapped', digits=scripts.digits(24)
+    )
+    assert captions(record)[0].count('2 and 4') == 1
     assert screen.entry.digits == '24' and screen.entry.tried
     assert screen.flow.help_step == HelpStep.NONE
     wait_to_answer(app)
@@ -342,7 +346,7 @@ def test_a_turned_around_fact_gets_its_hint_with_help(pygame_ready):
     assert screen.flow.shows_picture
     assert captions(record) == [
         '7 × 11 is the same as 11 × 7. Do you remember that one?',
-        'If you need more help, just ask!',
+        'If you need more help, press Help again.',
     ]
 
 
@@ -495,9 +499,10 @@ def test_two_swaps_bring_the_picture_on_the_screen(pygame_ready):
     type_answer(app, 24)
     assert screen.flow.shows_picture
     assert screen.entry.digits == '24' and screen.entry.tried
+    # The friend says exactly how to get more help (RJC, Query 5).
     assert captions(record)[-2:] == [
         'Here is a picture to help.',
-        'If you need more help, just ask!',
+        'If you need more help, press Help again.',
     ]
     assert app.profile.play['question'] == {'help_step': 1}
 
@@ -536,6 +541,7 @@ def test_pause_works_at_every_moment(pygame_ready):
     app = start_game()
     key(app, pygame.K_ESCAPE)  # while the friend is still speaking
     assert isinstance(app.scenes.top, PauseMenu)
+    friend_finished(app)  # "Keep going, or stop here?"
     key(app, pygame.K_ESCAPE)
     screen = wait_to_answer(app)
     type_answer(app, screen.flow.fact.answer)
@@ -644,10 +650,8 @@ def test_the_stand_in_captions_never_hide_the_choices(
         messages += [
             s.caption for s in script.speeches('level.new_wizard', **gaps)
         ]
-    messages += [
-        script.speech('stand_in.battle').caption,
-        script.speech('battle.after').caption,
-    ]
+    messages.append(script.speech('stand_in.battle').caption)
+    messages += [s.caption for s in script.speeches('battle.after')]
     for words in messages:
         bubble = caption.bubble_rect(_Ruler(), app.theme, words)
         assert bubble.top > lowest, words
@@ -716,6 +720,119 @@ def test_every_step_draws_at_both_sizes(pygame_ready, size):
     for _ in range(3):
         screen.press_help()
         app.run(max_frames=2, realtime=False)
+    answer_right(app)
+    app.run(max_frames=10, realtime=False)  # the spark, as it flies
+    assert screen.flight is not None
+
+
+# --- The spark that flies from the answer (Prompt 6) ------------------
+
+
+def test_a_blue_spark_flies_to_the_shield_before_it_grows(pygame_ready):
+    """RJC, Stage 4, Prompt 6: a blue spark travels from the answer's
+    box to the shield, and the shield doesn't grow until it arrives."""
+    app = start_game()
+    screen = wait_to_answer(app)
+    type_answer(app, screen.flow.fact.answer)  # copied
+    answer_right(app)  # remembered: the shield spell is finished
+    flight = screen.flight
+    assert flight is not None and flight.fades_out  # into the shield
+    lay = screen.layout
+    assert screen._answer_box(lay).collidepoint(flight.start)
+    smallest = lay.shield_smallest
+    across = (flight.end.x - smallest.centerx) / (smallest.width / 2)
+    up = (smallest.bottom - flight.end.y) / smallest.height
+    assert across**2 + up**2 == pytest.approx(1)  # on its edge
+    assert lay.castle_zone.collidepoint(flight.end)
+    advance(app, FLIGHT_SECONDS * 0.8)
+    assert screen.charged == 0 and screen.shown == 0  # not yet
+    advance(app, FLIGHT_SECONDS * 0.3)
+    assert screen.flight is None and screen.charged == 1
+    advance(app, 0.5)
+    assert screen.shown > 0  # now the shield grows
+
+
+def test_a_gold_spark_flies_to_the_next_empty_wand_spark(pygame_ready):
+    """RJC, Stage 4, Prompt 6: a gold spark travels from the answer's
+    box to the next empty spark on the wand, and becomes it."""
+    app = start_game()
+    screen = to_wand_round(app)
+    answer_right(app)
+    flight = screen.flight
+    assert flight is not None and not flight.fades_out
+    assert screen._answer_box(screen.layout).collidepoint(flight.start)
+    centres = scenery.wand_sparks(
+        screen.theme, screen.layout.wand_row, screen.total
+    )[1]
+    assert flight.end == pygame.Vector2(centres[0])
+    advance(app, FLIGHT_SECONDS * 0.8)
+    assert screen.shown == 0  # the wand's spark is still empty
+    advance(app, FLIGHT_SECONDS * 0.3)
+    assert screen.flight is None
+    assert screen.shown == 1  # full at once: the flying spark became it
+    answer_right(app)
+    assert screen.flight.end == pygame.Vector2(centres[1])
+
+
+def test_with_reduce_motion_no_spark_flies(pygame_ready):
+    app = start_game()
+    app.settings.reduce_motion = True
+    screen = to_wand_round(app)
+    answer_right(app)
+    assert screen.flight is None
+    app.tick(1 / 60)
+    assert screen.shown == 1  # the wand's spark is full at once
+
+
+def test_turning_on_reduce_motion_lands_the_spark(pygame_ready):
+    app = start_game()
+    screen = to_wand_round(app)
+    answer_right(app)
+    assert screen.flight is not None
+    app.settings.reduce_motion = True
+    app.tick(1 / 60)
+    assert screen.flight is None and screen.shown == 1
+
+
+def test_the_next_question_waits_for_the_spark(pygame_ready):
+    """The spark flies while the friend cheers, so it adds no waiting.
+    But a spark still flying would hold the next question back."""
+    app = start_game()
+    screen = to_wand_round(app)
+    answer_right(app)
+    screen.flight.seconds = 60.0  # a very slow spark, for the test
+    friend_finished(app)
+    advance(app, 3.0)
+    assert screen.phase == CHEERING
+    screen.flight.land()
+    wait_to_answer(app)
+    assert screen.finished == screen.charged == 1
+
+
+@pytest.mark.parametrize(
+    'chosen',
+    [
+        theme.Theme(font=font, text_size=size)
+        for font in theme.FONT_FILES
+        for size in theme.TEXT_SIZES
+    ],
+    ids=str,
+)
+def test_the_spark_lands_in_the_castle_corner(pygame_ready, chosen):
+    """At every text size, the spark lands on the shield's edge inside
+    the castle's corner, or on a spark in the wand's row."""
+    lay = round_layout.round_layout(chosen)
+    for level in (0, 0.25, 0.5, 0.75):
+        shield = scenery.shield_rect(
+            lay.shield_smallest, lay.shield_full, level
+        )
+        landing = scenery.shield_landing(shield)
+        assert lay.castle_zone.collidepoint(landing), (level, landing)
+        assert not any(key.collidepoint(landing) for key in lay.keys.values())
+    size, centres = scenery.wand_sparks(chosen, lay.wand_row, 6)
+    assert size > 0 and len(centres) == 6
+    for centre in centres:
+        assert lay.wand_row.collidepoint(centre)
 
 
 # --- The upgrade ------------------------------------------------------

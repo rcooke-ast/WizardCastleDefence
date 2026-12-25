@@ -42,8 +42,10 @@ Each friend's word ("Meow") is `says` in `config/characters.toml`.
   its own clip.
 - **Several ways of saying a line** (RJC, Stage 4, Prompt 4): `words` can be a list. The
   narrator's `speech(id)` picks one at random, never the same as last time for that line.
-  Use this for praise, encouragement, and celebrations, never for instructions, which
-  keep one way so a child always hears the same words for the same thing.
+  Give praise, encouragement, greetings, and celebrations at least five ways (RJC, Stage
+  4, Prompt 5), for RJC to review. Instructions and explanations keep one way, so a child
+  always hears the same words for the same thing, and a varied line that ends with an
+  instruction ends with the same words every time.
   `Script.speeches(id)` gives every way, so every way gets its clip and is checked.
 - Show on-screen words from the script too (`app.script.line(id).words`), so the words
   shown and the words spoken cannot drift apart.

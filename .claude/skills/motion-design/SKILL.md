@@ -12,7 +12,10 @@ confirm an action, or gently celebrate. Purely decorative motion is a distractio
 ## Principles
 
 - **Purposeful only.** Animate to show cause and effect (a tap landed, an answer
-  was accepted, a reward earned) or to guide the eye to what matters next.
+  was accepted, a reward earned) or to guide the eye to what matters next. The
+  model is the spark that flies from a right answer to the wand or the shield (RJC,
+  Stage 4, Prompt 6): short, eased, during the friend's cheer, and the thing it
+  charges changes only when it arrives.
 - **No competing motion while the child is thinking.** When a question is on
   screen, keep everything else still. One thing moves at a time.
 - **Gentle and calm.** Prefer slow, soft easing and modest movement over fast,

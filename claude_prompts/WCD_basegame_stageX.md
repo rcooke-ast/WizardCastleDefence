@@ -13,7 +13,7 @@
 
 ## Context
 
-> Refer to any relevant context files that will be used for this stage of the development.
+> Refer to any relevant context files that will be used for this stage of the development, including anything due now in `deferred_work.md`. Anything this stage puts off until later is added to `deferred_work.md`.
 
 ## Playtest
 

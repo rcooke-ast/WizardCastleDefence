@@ -11,7 +11,7 @@ pictures from the briefs in `art_prompts/` (see `art_prompts/README.txt`).
 | `images/friends/` | The ten animal friends |
 | `images/wizard_parts/` | The parts every wizard is built from, like a paper doll |
 | `images/scene/` | The castle, the field, the map, and other scenery |
-| `images/effects/` | Sparks, bubbles, the puff, the shield, and the spell symbols |
+| `images/effects/` | Sparks (gold, and a blue one for the shield), bubbles, the puff, the shield, and the spell symbols |
 | `images/icons/` | The pictures on the buttons |
 | `fonts/` | Andika (the default) and OpenDyslexic, with their licences |
 | `audio/sfx/` | Sound effects (from Stage 11) |

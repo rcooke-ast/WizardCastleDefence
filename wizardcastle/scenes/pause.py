@@ -1,12 +1,19 @@
 """The pause menu: "keep going" or "stop here", over a softened screen.
 
-It opens from every screen, with the pause button or the Escape key, and
-nothing moves underneath while it is open. The friend stops speaking and
-asks "Keep going, or stop here?", and the menu has its own speaker
-button. "Keep going" does not replay what the friend was saying, but the
-speaker button still repeats it. "Stop here" saves, and closes the game
-after the friend says goodbye (gameplay.md, "The core loop"). Both
-choices are equally welcome. The words come from config/script.toml.
+It opens from every screen, with the pause button or the Escape key, at
+any moment, and nothing moves underneath while it is open. The friend
+stops speaking and asks "Keep going, or stop here?", and the menu has
+its own speaker button. "Keep going" does not replay what the friend was
+saying, but the speaker button still repeats it. "Stop here" saves, and
+closes the game after the friend says goodbye (gameplay.md, "The core
+loop"). Both choices are equally welcome. The words come from
+config/script.toml.
+
+As everywhere else, the child listens first (RJC, Stage 4, Prompt 6):
+"Keep going" and "Stop here" are faded and do nothing until the friend
+has asked, and so does the Escape key. So a child hears what the two
+choices are before choosing, and can't close the game by accident.
+Opening the menu never waits.
 """
 
 import pygame
@@ -63,6 +70,7 @@ class PauseMenu(Scene):
             + [self.speaker_button()],
             audio=app.audio,
             focus=0,
+            waits_for=self.friend_speaking,
         )
         self.heading = words('pause.heading').words
         self._backdrop = None
@@ -90,7 +98,9 @@ class PauseMenu(Scene):
 
     def handle_event(self, event) -> None:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            self.keep_going()
+            # Escape is "Keep going", so it waits for the friend too.
+            if not self.buttons.waiting:
+                self.keep_going()
             return
         self.buttons.handle_event(event)
 

@@ -10,6 +10,8 @@ kept clearly apart from any fact's picture, in size and in place (the
 quantity-visuals skill).
 """
 
+import math
+
 import pygame
 
 from wizardcastle.canvas import CANVAS_WIDTH, Canvas
@@ -17,8 +19,12 @@ from wizardcastle.theme import Theme
 from wizardcastle.ui import layout
 
 SHIELD = 'effects/shield'
-SPARK = 'effects/spark'
+SPARK = 'effects/spark'  # gold: the wand's sparks
+SHIELD_SPARK = 'effects/spark_shield'  # blue: a spark for the shield
 EMPTY_SPARK = 'effects/spark_empty'
+# How far up the shield's edge a flying spark meets it, in degrees from
+# the ground (RJC, Stage 4, Prompt 6).
+LANDING_ANGLE = 45
 WAND = 'icons/icon_step_wand'
 CASTLE = 'scene/castle'
 SPOT = 'scene/spot'
@@ -158,6 +164,42 @@ def draw_castle(
     )
 
 
+def shield_landing(shield: pygame.FRect) -> tuple[float, float]:
+    """Where a spark flying from the answer meets the shield: on its
+    edge, halfway up, on the side that faces the number pad.
+
+    The shield is a dome over the castle, standing on the ground, so
+    this is a point on the half ellipse inside its rectangle. It is just
+    inside the shield picture, which is fuller than the half ellipse.
+    """
+    across = math.cos(math.radians(LANDING_ANGLE))
+    up = math.sin(math.radians(LANDING_ANGLE))
+    return (
+        shield.centerx - shield.width / 2 * across,
+        shield.bottom - shield.height * up,
+    )
+
+
+def wand_sparks(
+    theme: Theme, row: pygame.FRect, total: int
+) -> tuple[float, list[tuple[float, float]]]:
+    """The size of each spark in the wand's row, and where each one's
+    centre is, from the first to fill to the last."""
+    spark = theme.size('wand_spark')
+    gap = theme.spacing('xs')
+    wand_size = row.height - 2 * gap
+    left = row.x + theme.spacing('s')
+    start = left + wand_size + theme.spacing('s')
+    room = row.right - theme.spacing('s') - start
+    step = min(spark + gap, room / max(total, 1))
+    size = min(spark, step - gap)
+    centres = [
+        (start + number * step + size / 2, row.centery)
+        for number in range(total)
+    ]
+    return size, centres
+
+
 def draw_wand(
     canvas: Canvas,
     theme: Theme,
@@ -176,26 +218,19 @@ def draw_wand(
         width=theme.size('outline'),
         radius=radius,
     )
-    spark = theme.size('wand_spark')
-    gap = theme.spacing('xs')
-    wand_size = row.height - 2 * gap
-    left = row.x + theme.spacing('s')
+    wand_size = row.height - 2 * theme.spacing('xs')
     picture(
         canvas,
         assets,
         WAND,
-        (left, row.centery),
+        (row.x + theme.spacing('s'), row.centery),
         wand_size,
         anchor='midleft',
     )
-    start = left + wand_size + theme.spacing('s')
-    room = row.right - theme.spacing('s') - start
-    step = min(spark + gap, room / max(total, 1))
-    size = min(spark, step - gap)
+    size, centres = wand_sparks(theme, row, total)
     empty = assets.image(EMPTY_SPARK, canvas.px(size), canvas.px(size))
     full = assets.image(SPARK, canvas.px(size), canvas.px(size))
-    for number in range(total):
-        centre = (start + number * step + size / 2, row.centery)
+    for number, centre in enumerate(centres):
         canvas.blit(empty, centre, anchor='center')
         share = max(0.0, min(1.0, filled - number))
         if share >= 1:

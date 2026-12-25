@@ -4,9 +4,11 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** fifteenth draft, 25 December 2026, updated with RJC's answers to the Stage 4
-queries, Prompts 2 to 4, and RJC's first playtest (`claude_prompts/WCD_basegame_stage4.md`
-and `claude_prompts/WCD_basegame_stage4_playtest.md`), and the rounds as built.
+**Status:** seventeenth draft, 25 December 2026, updated with RJC's answers to the Stage
+4 queries, Prompts 2 to 6, and RJC's three playtests
+(`claude_prompts/WCD_basegame_stage4.md` and
+`claude_prompts/WCD_basegame_stage4_playtest.md`), and the rounds as built. Work put off
+until later is listed in `deferred_work.md`.
 It follows question sessions in Prompts 1, 2, 7, and 8, and RJC's answers and requests in
 Prompts 1 to 8. Items under "Decided so far" are agreed. Smaller details elsewhere are
 Claude's proposals for RJC to change. No query is open in this file: Query 10 was
@@ -59,8 +61,8 @@ and a new kind of baddie.
   off, or "Take your time. Try it by yourself." (RJC, Stage 4, Query 3).
 - **Swapped digits twice** (RJC, Stage 4, Query 4): the first time, the friend says the
   digits the child typed, in their order: "6 and 3 are the correct numbers to use, but
-  what order should they be in?" (RJC's words, Stage 4, Prompt 4), and it is not a
-  mistake. The second time on the same question, the friend says it again and Help moves
+  what order should they be in?", or "...but which number comes first?" (RJC's words,
+  Stage 4, Prompts 4 and 5), or another way of saying it, and it is not a mistake. The second time on the same question, the friend says it again and Help moves
   on by itself: the picture in the wand round, or the answer back to copy in the shield
   round.
 - **No tricks and no split pictures.** Facts are committed to memory through repetition.
@@ -153,8 +155,11 @@ and a new kind of baddie.
   child can't answer or choose: the number pad, Help, the choices, the upgrades, and
   "Keep going" and "Stop here" are faded and do nothing, and they brighten as soon as the
   friend has finished, so it is clear whose turn it is. The speaker button and the pause
-  button always work, and so does the pause menu, so a child can always hear it again or
-  stop. Pressing the speaker button again and again while the friend speaks says the
+  button always work, so a child can always hear it again, or stop the game at any
+  moment. In the pause menu, "Keep going" and "Stop here" (and the Escape key) wait for
+  the friend too, as everywhere else, so the child hears the two choices before choosing
+  and can't close the game by accident (RJC, Stage 4, Prompt 6). Pressing the speaker
+  button again and again while the friend speaks says the
   words again only once, after the friend has finished. Hearing a choice's number or what
   an upgrade does, by resting on it, never makes the child wait. Whether school check
   practice works the same way is to be discussed then (Stage 10).
@@ -163,13 +168,16 @@ and a new kind of baddie.
   ready?" and the first fact, and a short pause between sentences. When counting up in
   Help's explanation, the friend says no more than about one number a second. The
   caption shows one message at a time. All three timings are in the tuning file.
-- **Variety** (RJC, Stage 4, Prompt 4). Praise, encouragement, and celebrations have
-  several ways of saying them, such as "Well done!", "Brilliant!", and "What a wizard!",
-  and "Next question.", "Let's try another one!", and "Here comes another question!". The
-  friend picks one at random, never the same one twice in a row, so the game feels fresh.
-  Instructions, such as "Now try it by yourself!", always use the same words, so a child
-  always knows what is being asked. RJC can add more ways to any line in
-  `config/script.toml`.
+- **Variety** (RJC, Stage 4, Prompts 4 and 5). Praise, encouragement, greetings, and
+  celebrations have at least five ways of saying them each, such as "Well done!",
+  "Brilliant!", and "What a wizard!", and "Next question.", "Let's try another one!", and
+  "Here comes another question!". The friend picks one at random, never the same one twice
+  in a row, so the game feels fresh. Instructions, such as "Now try it by yourself!", and
+  lines that explain something new, such as what a mixed battle is, always use the same
+  words, so a child always knows what is being asked. A varied line that ends with an
+  instruction, such as "Keep going, or stop here?", ends with the same words every time.
+  RJC will read through every line in `config/script.toml` once the game is further on
+  (`deferred_work.md`).
 - A friend's own sound plays when the friend introduces itself, not every time it speaks:
   when the child points at it to choose a friend, and when a new friend says hello. The
   friend then says its own word and what it is: "Meow... I'm a cat!" (RJC, Stage 3,
@@ -488,7 +496,9 @@ This is where new facts are taught. It follows RJC's design.
 - The shield round has no Help button, because the answer is there to copy. A child who
   waits hears the step's own words once (Query 3), and swapped digits a second time while
   remembering bring the answer back to copy, as a slip does (Query 4).
-- Each finished shield spell makes the shield over the castle grow. Even at its smallest,
+- Each finished shield spell makes the shield over the castle grow. First a blue spark
+  flies from the answer to the shield, and the shield grows when it arrives (RJC, Stage 4,
+  Prompt 6; see "A question" below). Even at its smallest,
   the shield covers the castle, the child's wizard at the gate, and the stone spots where
   the other wizards stand, and charging makes it bigger still, out towards the forest and
   the sky, as in the battle (RJC, Stage 4, Prompt 3). When the round is done, the friend
@@ -526,8 +536,9 @@ This is where facts are practised from memory.
   with "rub out" and a tick to confirm. The typed answer shows large, and the child can
   change it before pressing the tick. Number keys, Backspace, and Enter work too.
 - **Swapped digits** (24 for 42) get "2 and 4 are the correct numbers to use, but what
-  order should they be in?" (RJC, Stage 4, Prompt 4): the digits as the child typed them,
-  so the answer isn't given away. This does not count as a mistake. The 24 stays in the
+  order should they be in?" (RJC, Stage 4, Prompt 4), or another way of saying it, such
+  as "...but which number comes first?" (RJC, Prompt 5): the digits as the child typed
+  them, so the answer isn't given away. This does not count as a mistake. The 24 stays in the
   box, paler, to look at, and the next digit typed starts a fresh answer. Swapped digits a
   second time on the same question bring the picture, after a pause, with "Here is a
   picture to help." (Query 4).
@@ -539,6 +550,13 @@ This is where facts are practised from memory.
   four. Let's try another one!" (RJC, Stage 4, Prompts 3 and 4). This is the same after
   every finished question in both rounds. After the last question of a round, the friend
   goes on to what comes next instead.
+- **The spark you earned** (RJC, Stage 4, Prompt 6). With the chime, a spark leaves the
+  answer's box and flies in a gentle arc over the number pad: a gold spark to the next
+  empty spark on the wand, or, in the shield round, a blue spark to the shield. The wand's
+  spark fills, or the shield grows, only when it arrives, so the child sees their answer
+  charge it: one right answer, one spark. It takes under a second and flies while the
+  friend cheers, so it adds no waiting, and nothing else moves. With reduce motion on,
+  nothing flies, and the wand and the shield change at once.
 - Enter means the tick, unless the child has moved round the pad with the keyboard: then
   Enter presses the key with the focus ring.
 
@@ -549,11 +567,12 @@ next step by itself. Help stops as soon as the child gets the answer.
 
 1. **The picture.** Rows of sparks appear: `6 × 7` is six rows of seven. Small gaps after
    every fifth spark and every fifth row show groups of five without counting. The friend
-   says "Here is a picture to help. If you need more help, just ask!" (RJC, Stage 4,
-   Prompt 4). For a fact seen before the other way round, the friend gives the
-   turn-around hint here instead of the first sentence: "7 × 11 is the same as 11 × 7. Do
-   you remember that one? If you need more help, just ask!" So the question itself is
-   only the fact, and the hint comes only when it helps (RJC, Stage 4, Prompt 4).
+   says "Here is a picture to help. If you need more help, press Help again." (RJC, Stage
+   4, Prompt 4, and Query 5). For a fact seen before the other way round, the friend
+   gives the turn-around hint here instead of the first sentence: "7 × 11 is the same as
+   11 × 7. Do you remember that one? If you need more help, press Help again." So the
+   question itself is only the fact, and the hint comes only when it helps (RJC, Stage 4,
+   Prompt 4).
 2. **Three choices.** Three answers from the same times table replace the number keys (for
    `6 × 7`: 36, 42, and 48). They are never trick answers, such as 24 for 42. The friend
    asks "Which one of these options do you think is the correct answer?" (RJC's words,
@@ -568,9 +587,10 @@ next step by itself. Help stops as soon as the child gets the answer.
    "Now you type it in." Pressing Help again says the explanation again. With reduce
    motion on, the rows light by brightening only.
 
-The word on the Help button stays "Help" for now. RJC suggested "More help" and "Even
-more help" after each step, but they don't fit beside the Help picture at the larger
-text sizes: the stage document's Query 5.
+The Help button says "Help" at every step, so it is easy to recognise for a child who
+reads little, and the friend says exactly how to get more help (RJC, Stage 4, Query 5).
+"More help" and "Even more help" were tried, but don't fit beside the Help picture at the
+larger text sizes.
 
 Help never costs the child anything they can see. The heatmap notes it, so the fact comes
 back sooner, later in the same session.
@@ -876,10 +896,14 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | The fact said again after a right answer, then "Next question." (RJC, Stage 4) | Agreed in Stage 4, Prompt 3 |
 | The shield, even at its smallest, over the castle and every wizard (RJC, Stage 4) | Agreed in Stage 4, Prompt 3 |
 | No answering or choosing while the friend speaks (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. The speaker and pause buttons always work |
+| The pause menu's choices waiting for the friend too (RJC, Stage 4) | Agreed in Stage 4, Prompt 6 |
+| A spark flying from the answer to the shield or the wand (RJC, Stage 4) | Agreed in Stage 4, Prompt 6, to check with children |
 | A pause between messages, and counting no faster than a number a second (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |
 | Several ways of saying praise, never the same twice in a row (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. Instructions keep one way |
 | The turn-around hint with Help's first step, not with the question (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |
-| "More help" and "Even more help" on the Help button (RJC, Stage 4) | Doesn't fit at the larger text sizes: Stage 4, Query 5 |
+| "More help" and "Even more help" on the Help button (RJC, Stage 4) | Didn't fit at the larger text sizes. RJC chose "Help" at every step, with the friend saying "press Help again" (Query 5) |
+| At least five ways of saying every line that can vary (RJC, Stage 4) | Agreed in Stage 4, Prompt 5, for RJC to review |
+| A list of work put off until later (RJC, Stage 4) | Agreed in Stage 4, Prompt 5: `deferred_work.md` |
 | A button to hear a typed name, and change its spelling (RJC, Stage 3) | Agreed. A second spelling for speaking, hidden until the child wants it (Query 10) |
 | Full screen, drawn for this Mac's 16:10 screen | Agreed in Prompt 8 |
 | "Stop here" in the pause menu too, closing the game after a goodbye | Agreed in Prompt 8 |

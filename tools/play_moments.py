@@ -71,6 +71,15 @@ def until_turn(app: App) -> None:
         app.tick(STEP)
 
 
+def halfway(app: App) -> None:
+    """Move on until the spark from a right answer is halfway there."""
+    screen = app.scenes.top
+    for _ in range(round(3 / STEP)):
+        if screen.flight is None or screen.flight.progress >= 0.5:
+            break
+        app.tick(STEP)
+
+
 def press_help(app: App, times: int) -> RoundScreen:
     """Press Help, waiting for the friend each time, as a child must."""
     screen = app.scenes.top
@@ -156,15 +165,30 @@ def shield_waiting(app: App) -> None:
         app.tick(STEP)
 
 
+def shield_spark(app: App) -> None:
+    """A spell is right: a blue spark flies from the answer's box to the
+    shield, which grows when it arrives (RJC, Stage 4, Prompt 6). Caught
+    halfway."""
+    round_screen(app, SHIELD, Fact(3, 4), done=2)
+    until_answering(app)
+    type_answer(app, 12)
+    until_answering(app)
+    type_answer(app, 12)
+    halfway(app)
+
+
 def shield_done(app: App) -> None:
-    """The last spell is right: the shield is full, and the friend says
-    so."""
-    round_screen(app, SHIELD, Fact(3, 4), done=3)
+    """The last spell is right: the spark has arrived, and the shield
+    is full."""
+    screen = round_screen(app, SHIELD, Fact(3, 4), done=3)
     until_answering(app)
     type_answer(app, 12)
     until_answering(app)
     type_answer(app, 12)
-    advance(app, 1.5)
+    for _ in range(round(5 / STEP)):
+        if screen.flight is None and screen.shown > 0.99:
+            break
+        app.tick(STEP)
 
 
 # --- The wand round ---------------------------------------------------
@@ -203,16 +227,30 @@ def wand_swapped_twice(app: App) -> None:
     type_answer(app, 24)
     until_turn(app)
     type_answer(app, 24)
+    words = app.script.line
     until_caption(
-        app, 'Here is a picture to help. If you need more help, just ask!'
+        app, f'{words("help.picture").words} {words("help.more").words}'
     )
 
 
-def wand_cheer(app: App) -> None:
-    """A right answer: a cheer, and the third spark filling."""
+def wand_spark(app: App) -> None:
+    """A right answer: a gold spark flies from the answer's box to the
+    wand's third spark (RJC, Stage 4, Prompt 6). Caught halfway."""
     wand_question(app)
     type_answer(app, 42)
-    advance(app, 0.15)
+    halfway(app)
+
+
+def wand_cheer(app: App) -> None:
+    """A right answer: a cheer, and the spark has arrived, so the third
+    spark on the wand is full."""
+    wand_question(app)
+    type_answer(app, 42)
+    screen = app.scenes.top
+    for _ in range(round(3 / STEP)):
+        if screen.flight is None:
+            break
+        app.tick(STEP)
 
 
 def wand_focus(app: App) -> None:
@@ -373,12 +411,14 @@ MOMENTS = {
     'shield_remember': shield_remember,
     'shield_slip': shield_slip,
     'shield_waiting': shield_waiting,
+    'shield_spark': shield_spark,
     'shield_done': shield_done,
     'wand_listening': wand_listening,
     'wand_question': wand_question,
     'wand_typed': wand_typed,
     'wand_swapped': wand_swapped,
     'wand_swapped_twice': wand_swapped_twice,
+    'wand_spark': wand_spark,
     'wand_cheer': wand_cheer,
     'wand_focus': wand_focus,
     'wand_waiting': wand_waiting,

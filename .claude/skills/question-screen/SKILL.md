@@ -39,16 +39,22 @@ Each shield spell is one fact in three steps: **see it** (the fact and answer at
 top, with their picture), **copy it** (`1 × 1 = ?` in the centre, answer still showing),
 and **remember it** (the answer disappears and the child answers again). A slip on the
 third step brings the answer back to copy again. The shield grows with each finished
-spell.
+spell, when the blue spark from the answer reaches it (below).
 
 ## The wand round (remembering)
 
 After every finished question, in both rounds, the friend says a cheer, the fact with
 its answer, and "Next question." or another way of saying it: "Well done! One times four
 is four. Let's try another one!" (RJC, Stage 4, Prompts 3 and 4). The cheers and "next"
-lines have several ways each, chosen at random, never the same twice in a row
+lines have at least five ways each, chosen at random, never the same twice in a row
 (`cheer.right`, `cheer.good_try`, `shield.next`, `wand.next`). Instructions keep one
 way. The last question of a round leads into what comes next instead.
+
+With the chime, a spark flies from the answer's box in a gentle arc over the pad (RJC,
+Stage 4, Prompt 6): gold to the wand's next empty spark, blue to the shield. The wand's
+spark fills, or the shield grows, only when it arrives, and the next question waits for
+it, though it lands well within the cheer. With reduce motion on, nothing flies
+(`wizardcastle/ui/flight.py`, `RoundScreen._send_spark`).
 
 No picture at first, because this round is about memory. The empty sparks on the wand
 fill one per question. **Every question ends with the child giving the right answer**,
@@ -72,7 +78,10 @@ answer.
 - For a turn-around fact, the shield round says so as it teaches: "`3 × 4` is the same as
   `4 × 3`!" In the wand round, the question is only the fact, and the hint comes with
   Help's first step: "`7 × 11` is the same as `11 × 7`. Do you remember that one? If you
-  need more help, just ask!" (RJC, Stage 4, Prompt 4).
+  need more help, press Help again." (RJC, Stage 4, Prompt 4, and Query 5).
+- The Help button says "Help" at every step: "More help" doesn't fit at the larger text
+  sizes. After the picture, the friend says how to get more: "If you need more help,
+  press Help again." (RJC, Stage 4, Query 5).
 
 ## After the wand round
 

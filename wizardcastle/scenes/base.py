@@ -7,8 +7,9 @@ screen has the speaker button, from ``speaker_button`` (Stage 3).
 
 While the friend speaks, the child waits before answering or choosing
 (RJC, Stage 4, Prompt 4): a screen gives its buttons
-``waits_for=self.friend_speaking``. The speaker, pause, and settings
-buttons never wait, so the child can always hear it again, or stop.
+``waits_for=self.friend_speaking``. The pause menu's choices wait too
+(Prompt 6). The speaker, pause, and settings buttons never wait, so the
+child can always hear it again, or stop the game moving.
 """
 
 from typing import TYPE_CHECKING

@@ -27,6 +27,7 @@ PALETTES = {
         'button_hover': (250, 224, 156),
         'focus': (51, 135, 125),  # teal, from the hats; shows keyboard focus
         'highlight': (246, 203, 92),  # the glow behind the current step
+        'shield': (143, 196, 223),  # the blue of the shield and its sparks
         'sky': (214, 237, 246),  # the sky of the field picture
         'grass': (211, 231, 188),  # the grass of the field picture
     },
@@ -108,6 +109,7 @@ SIZES = {
     'gate_wizard': 125,  # the child's wizard at the castle gate
     'spot': 110,  # a stone spot, where a wizard stands
     'wand_spark': 54,  # each spark in the wand's row
+    'flying_spark': 80,  # a spark flying from a right answer
     'upgrade_button': 300,  # each of the three upgrade buttons
 }
 WASH_ALPHA = (

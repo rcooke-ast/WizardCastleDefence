@@ -416,7 +416,12 @@ def test_pause_stops_the_friend_and_keep_going_does_not_replay(pygame_ready):
     narrator.stop()
     click(app, layout.SPEAKER_BUTTON.center)
     assert narrator.caption.startswith('The game is paused.')
-    click(app, menu.buttons.buttons[0].rect.center)  # keep going
+    keep_going = menu.buttons.buttons[0].rect.center
+    click(app, keep_going)  # it waits for the friend (Prompt 6)
+    assert isinstance(app.scenes.top, PauseMenu)
+    while narrator.holding:
+        app.tick()
+    click(app, keep_going)
     assert not isinstance(app.scenes.top, PauseMenu)
     assert narrator.caption is None  # nothing is replayed
     click(app, layout.SPEAKER_BUTTON.center)
@@ -429,11 +434,16 @@ def test_stop_here_saves_says_goodbye_then_closes(pygame_ready):
     real_save = app.save
     app.save = lambda: (saved.append(1), real_save())
     app.pause()
-    click(app, app.scenes.top.buttons.buttons[1].rect.center)
+    stop_here = app.scenes.top.buttons.buttons[1].rect.center
+    # The child hears the two choices before choosing (Prompt 6).
+    click(app, stop_here)
+    assert saved == [] and not app.closing
+    assert app.narrator.caption.startswith('The game is paused.')
+    while app.narrator.holding:
+        app.tick()
+    click(app, stop_here)
     assert saved == [1]  # saved straight away
     assert app.closing
-    # The friend finishes asking, then says goodbye: never cut off.
-    assert app.narrator.caption.startswith('The game is paused.')
     click(app, layout.PAUSE_BUTTON.center)  # nothing works while closing
     goodbyes = [words for words, _ in app.script.line('pause.goodbye').ways]
     while app.narrator.caption not in goodbyes:

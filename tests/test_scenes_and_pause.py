@@ -3,6 +3,7 @@
 import pygame
 
 from tests.helpers import click, key, make_app
+from tests.play_helpers import friend_finished
 from wizardcastle.saves import SaveStore
 from wizardcastle.scenes.base import Scene
 from wizardcastle.scenes.foundations import FoundationsScreen
@@ -63,6 +64,7 @@ def test_escape_opens_and_closes_the_pause_menu(pygame_ready):
     key(app, pygame.K_ESCAPE)
     assert isinstance(app.scenes.top, PauseMenu)
     app.run(max_frames=2, realtime=False)  # it draws over the test screen
+    friend_finished(app)  # the child listens first (Prompt 6)
     key(app, pygame.K_ESCAPE)
     assert not isinstance(app.scenes.top, PauseMenu)
 
@@ -73,9 +75,34 @@ def test_the_pause_button_opens_the_pause_menu(pygame_ready):
     assert isinstance(app.scenes.top, PauseMenu)
 
 
+def test_the_pause_menu_waits_for_the_friend(pygame_ready):
+    """RJC, Stage 4, Prompt 6: as everywhere else, the child hears "Keep
+    going, or stop here?" before choosing. Opening the menu never waits,
+    and the speaker button always works."""
+    app = make_app()
+    assert app.narrator.holding  # the test screen's friend is speaking
+    key(app, pygame.K_ESCAPE)
+    menu = app.scenes.top
+    assert isinstance(menu, PauseMenu)  # opening never waits
+    group = menu.buttons
+    keep_going, stop_here, speaker = group.buttons
+    assert group.resting(keep_going) and group.resting(stop_here)
+    assert not group.resting(speaker)
+    click(app, keep_going.rect.center)
+    key(app, pygame.K_RETURN)
+    key(app, pygame.K_ESCAPE)
+    click(app, stop_here.rect.center)
+    assert app.scenes.top is menu and not app.closing
+    friend_finished(app)
+    assert not group.resting(keep_going)
+    key(app, pygame.K_ESCAPE)
+    assert not isinstance(app.scenes.top, PauseMenu)
+
+
 def test_keep_going_with_the_keyboard(pygame_ready):
     app = make_app()
     app.pause()
+    friend_finished(app)
     key(app, pygame.K_RETURN)  # "keep going" has the focus when the menu opens
     assert isinstance(app.scenes.top, FoundationsScreen)
 
@@ -96,6 +123,7 @@ def test_stop_here_saves_and_stops(pygame_ready, save_dir):
     app.pause()
     menu = app.scenes.top
     stop_here = menu.buttons.buttons[1]
+    friend_finished(app)
     click(app, stop_here.rect.center)
     assert app.running is False
     saved = SaveStore().load_profile(app.profile.id)

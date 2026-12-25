@@ -8,8 +8,12 @@ happens at each step is plain logic in
 what the child does.
 
 - Nothing moves while the child is thinking. The shield grows, and a
-  spark on the wand fills, only after a right answer, and gently. With
-  reduce motion on, they change at once.
+  spark on the wand fills, only after a right answer, and gently. First
+  a spark flies from the answer's box to it: blue to the shield, gold to
+  the wand's next empty spark (RJC, Stage 4, Prompt 6), and the shield
+  or the wand changes when it arrives. It flies while the friend cheers,
+  so it adds no waiting. With reduce motion on, nothing flies, and they
+  change at once.
 - The fact is written large and spoken, and never captioned, because it
   is already on the screen. The friend's other words are captioned.
 - The friend is never cut off (RJC, Stage 4, Prompt 2): what the friend
@@ -54,6 +58,7 @@ from wizardcastle.ui import (
     sparks,
 )
 from wizardcastle.ui.button import Button, ButtonGroup, Dwell, pointed_at
+from wizardcastle.ui.flight import Flight
 from wizardcastle.ui.number_pad import TICK_KEYS, AnswerEntry, NumberPad
 
 SHIELD = 'shield'
@@ -74,6 +79,8 @@ CHEERING = 'cheering'  # a right answer: a moment before moving on
 SHORTEST_CHEER = 0.8  # seconds the right answer shows, at least
 CATCH_UP = 4.0  # how quickly the shield and the wand catch up
 POP_SECONDS = 0.35  # how long a row grows for as it lights
+GLOW_SCALE = 1.6  # a flying spark's glow, as a share of its size
+GLOW_ALPHA = 130  # how strongly the glow shows (0 to 255)
 
 
 class RoundScreen(Scene):
@@ -93,6 +100,10 @@ class RoundScreen(Scene):
         self.phase = OPENING
         self.round_done = False
         self.finished = self.journey.question_number
+        # The questions whose spark has arrived. A right answer's spark
+        # is still flying until it does.
+        self.charged = self.finished
+        self.flight: Flight | None = None
         self.total = max(1, self.journey.round_length)
         self.shown = self._target()  # the shield or wand, as drawn
         self.wait = WaitPrompt(app.tuning.friend_first_wait_seconds)
@@ -310,6 +321,44 @@ class RoundScreen(Scene):
         self._say(says)
         self.phase = CHEERING
         self._hold = SHORTEST_CHEER
+        self._send_spark()
+
+    def _send_spark(self) -> None:
+        """The right answer charges the shield or the wand. A spark
+        flies there from the answer's box first, and the shield or the
+        wand changes when it arrives (RJC, Stage 4, Prompt 6). With
+        reduce motion on, it changes at once."""
+        if self.app.settings.reduce_motion:
+            self.charged = self.finished
+            return
+        lay = self.layout
+        start = self._answer_box(lay).center
+        if self.kind == SHIELD:
+            shield = scenery.shield_rect(
+                lay.shield_smallest, lay.shield_full, self.shown
+            )
+            end = scenery.shield_landing(shield)
+        else:
+            centres = scenery.wand_sparks(
+                self.theme, lay.wand_row, self.total
+            )[1]
+            end = centres[min(self.charged, len(centres) - 1)]
+        self.flight = Flight(start, end, fades_out=self.kind == SHIELD)
+
+    def _answer_box(self, lay, rect=None) -> pygame.FRect:
+        """The answer's box beside the fact on the line ``rect``: by
+        default the question's line, where the child's answer is."""
+        fact = self.flow.fact
+        rect = rect or lay.question_line
+        parts = facts.question_parts(fact.first, fact.second)
+        end = rect.x + facts.measure_fact(self.theme, parts, lay.fact_px)
+        width, height = lay.answer_box
+        return pygame.FRect(
+            end + self.theme.spacing('m'),
+            rect.centery - height / 2,
+            width,
+            height,
+        )
 
     def _next(self) -> None:
         if not self.round_done:
@@ -407,9 +456,11 @@ class RoundScreen(Scene):
     # -------------------------------------------------------
 
     def _target(self) -> float:
+        """The shield or the wand when it has caught up: with every
+        spark that has arrived."""
         if self.kind == SHIELD:
-            return self.finished / self.total
-        return float(self.finished)
+            return self.charged / self.total
+        return float(self.charged)
 
     def update(self, dt: float) -> None:
         if self.flow is None:
@@ -429,7 +480,9 @@ class RoundScreen(Scene):
             self._update_wait(dt, busy)
         if self.phase == CHEERING:
             self._hold -= dt
-            caught_up = abs(self.shown - self._target()) < 0.02
+            # The spark has arrived, and the shield or wand caught up.
+            arrived = self.flight is None
+            caught_up = arrived and abs(self.shown - self._target()) < 0.02
             if self._hold <= 0 and not busy and caught_up:
                 self._next()
 
@@ -519,6 +572,7 @@ class RoundScreen(Scene):
                 self._say(says, replace=False)
 
     def _animate(self, dt: float) -> None:
+        self._fly(dt)
         target = self._target()
         if self.app.settings.reduce_motion:
             self.shown = target
@@ -527,6 +581,22 @@ class RoundScreen(Scene):
             if abs(target - self.shown) < 0.01:
                 self.shown = target
         self._pop_time = min(POP_SECONDS, self._pop_time + dt)
+
+    def _fly(self, dt: float) -> None:
+        """Move the flying spark on. When it arrives, the shield starts
+        to grow, or the wand's spark is full: the flying spark has
+        become it."""
+        flight = self.flight
+        if flight is None:
+            return
+        if self.app.settings.reduce_motion:
+            flight.land()  # turned on mid-flight: arrive at once
+        flight.update(dt)
+        if flight.done:
+            self.flight = None
+            self.charged = self.finished
+            if self.kind == WAND:
+                self.shown = self._target()
 
     # --- Input
     # -----------------------------------------------------------
@@ -570,6 +640,49 @@ class RoundScreen(Scene):
                 canvas, theme, assets, lay.wand_row, self.shown, self.total
             )
         self.buttons.draw(canvas, theme, assets)
+        self._draw_flight(canvas, lay)
+
+    def _draw_flight(self, canvas: Canvas, lay) -> None:
+        """The flying spark, over everything, with a soft glow so it is
+        easy to follow across the pad: gold for the wand, blue for the
+        shield. A spark for the wand settles to the size of the wand's
+        sparks as it arrives, and its glow fades, so it becomes the
+        spark it fills. A spark for the shield fades into it."""
+        flight = self.flight
+        if flight is None:
+            return
+        strength = flight.strength()
+        if strength <= 0:
+            return
+        theme = self.theme
+        big = theme.size('flying_spark')
+        settled = 0.0
+        size = big
+        if self.kind == WAND:
+            settled = flight.settling()
+            small = scenery.wand_sparks(theme, lay.wand_row, self.total)[0]
+            size = big + (small - big) * settled
+        centre = flight.position()
+        glow = strength * (1.0 - settled)
+        if glow > 0:
+            reach = big * GLOW_SCALE
+            colour = 'shield' if self.kind == SHIELD else 'highlight'
+            canvas.draw_soft_rect(
+                theme.colour(colour),
+                pygame.FRect(0, 0, reach, reach).move_to(center=centre),
+                round(GLOW_ALPHA * glow),
+                radius=reach / 2,
+            )
+        name = scenery.SHIELD_SPARK if self.kind == SHIELD else scenery.SPARK
+        image = self.app.assets.image(name, canvas.px(big), canvas.px(big))
+        if size != big:
+            pixels = canvas.px(size)
+            image = pygame.transform.smoothscale(image, (pixels, pixels))
+        elif strength < 1:
+            image = image.copy()
+        if strength < 1:
+            image.set_alpha(round(255 * strength))
+        canvas.blit(image, centre, anchor='center')
 
     def _draw_panel(self, canvas: Canvas, lay) -> None:
         theme = self.theme
@@ -622,20 +735,14 @@ class RoundScreen(Scene):
         theme = self.theme
         fact = self.flow.fact
         px = lay.fact_px
-        end = facts.draw_fact(
+        facts.draw_fact(
             canvas,
             theme,
             facts.question_parts(fact.first, fact.second),
             (rect.x, rect.centery),
             px,
         )
-        box_width, box_height = lay.answer_box
-        box = pygame.FRect(
-            end + theme.spacing('m'),
-            rect.centery - box_height / 2,
-            box_width,
-            box_height,
-        )
+        box = self._answer_box(lay, rect)
         radius = theme.size('corner_radius') * 0.6
         glow = self.answer_glow() if model else 0.0
         if glow > 0:

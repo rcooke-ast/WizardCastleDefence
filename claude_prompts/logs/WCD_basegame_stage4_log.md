@@ -921,3 +921,244 @@ speaking ... a general principle that should be applied throughout the game".
   - the child's own wizard at the gate (Stage 8).
 - Nothing from Prompts 3 and 4 is committed. `tools/playtest.py`,
   `tests/test_playtest_tool.py`, and `assets/art_prompts/` are still not in git.
+
+## 25 December 2026: Prompt 5
+
+RJC answered Query 5 (as recommended) and played the second playtest list, tasks 15 to 24
+("The playability of this version is much better"). RJC's words are quoted in the stage
+document's record. RJC had committed everything from Prompts 3 and 4 ("working on stage
+4"), and changed one line of the script: "Good news! {wizard} has come to help you." That
+change is kept.
+
+### "Press Help again" (Query 5)
+
+- `help.more` is now "If you need more help, press Help again." The friend says it after
+  "Here is a picture to help.", and after the turn-around hint.
+- The Help button still says "Help" at every step. The tests check RJC's exact words, and
+  the screen-check moment reads them from the script.
+
+### At least five ways (tasks 17 and 22)
+
+RJC: "It might be good to have at least 5 for every phrase that can be used in the game,
+except for the phrases that we want to keep consistent."
+- **22 lines now have at least five ways:**
+  - in this stage: the cheers (15), "good try" (6), the two "next" lines (8 each),
+    `shield.start`, `shield.done`, `wand.start`, the three waiting lines, `wand.swapped`
+    (RJC's two ways first), the three end-of-level lines, `battle.after` (every way ends
+    "Keep going, or stop here?"), and `pause.goodbye`;
+  - for later stages: `back.welcome`, `names.lovely`, `battle.charge_shield`,
+    `battle.turned`, `battle.beaten`, and `school.finished`.
+- **Lines that keep one way:** the instructions, Help's words (RJC: "Let's keep these as
+  they are"), the upgrades, the pause menu, and the lines that explain something new,
+  such as `battle.mixed` and `battle.coming_back`. The script's header says why.
+- **New cheers about effort,** to balance the ones about the child: "Great thinking!", "You
+  remembered it!", and "Super work!".
+- **New ways for swapped digits:** "{digits} are the right numbers! What order do they go
+  in?", "So close! {digits} are the right numbers. Which one comes first?", and "You've
+  got the right numbers, {digits}. What order should they be in?". Each names the digits
+  and asks about the order, without giving the answer.
+- `tools/make_voice.py` made 306 new clips with Joelle: 1,755 in all, none missing, and
+  78,983 characters (about a sixth of Azure's free month).
+
+### Deferred work (task 23)
+
+- **`deferred_work.md`** (new, at the top of the project). It starts with RJC's finding:
+  with no sound, the buttons wait while a caption is shown for reading. Looking into it
+  found two causes:
+  - the question isn't captioned (it is written large), so nothing shows, yet the buttons
+    wait 1.5 seconds;
+  - the speaker button glows only while the voice is heard, not while a caption is shown
+    for reading.
+
+  Three ideas are listed, smallest first. RJC said it can wait, so nothing is changed.
+- **Gathered into it:** every item carried forward in the stage logs, and the
+  accessibility review's points from Prompt 4, each with when to look at it again. There
+  are 11 in all, including the pace between questions, which RJC will try with children in
+  Stage 7.
+- **Pointers to it:** `PLAN.md` (the notes at the top, Stage 7's things to watch, and Stage
+  10's no-sound item), `gameplay.md`, the `stage-workflow` skill (read it when a stage
+  starts, and add to it whenever work is deferred), and the stage template.
+
+### Checks
+
+- **Tests:** `conda run -n py313 python -m pytest -q` gives 907 passed, 1 warning (lines
+  not used yet), on three runs. The tests that had the swapped-digits words written in
+  now accept any of its ways, and the stand-in caption test checks every way of
+  `battle.after`. The caption tests already check every way of every line, so all the new
+  ways fit at every text size and font.
+- **Style:** `ruff format --check` and `ruff check` pass.
+- **Screen-check:** all 34 moments redrawn. The changed ones, at the largest OpenDyslexic
+  size, fit: swapped digits, "press Help again", the hint, the battle's stand-in, the
+  celebration, and the goodbye.
+- **Accessibility:** "press Help again" fixes the should-fix from Prompt 4. The new ways
+  follow the `child-copy` rules: short, everyday words, and never "wrong" or "quick".
+  Every varied line that ends in an instruction ends with the same words.
+
+### Files changed in Prompt 5
+
+- **New:** `deferred_work.md`.
+- **Config:** `config/script.toml`.
+- **Tests:** `tests/test_round_screen.py`. **Tools:** `tools/play_moments.py`.
+- **Documents:**
+  - `gameplay.md` (sixteenth draft) and `PLAN.md`;
+  - the stage document (Query 5 settled, and the record of Prompt 5);
+  - the third part of the playtest list (tasks 25 to 27);
+  - the `question-screen`, `narration-pipeline`, and `stage-workflow` skills, and the
+    stage template.
+
+### Left open
+
+- RJC's third playtest (tasks 25 to 27), and RJC's later read through the script.
+- No queries are open. Everything put off until later is in `deferred_work.md`.
+- Nothing from Prompt 5 is committed. `assets/art_prompts/` is still not in git.
+
+## 25 December 2026: Prompt 6
+
+RJC played the third playtest, tasks 25 to 27: "Press Help again" and the swapped-digits
+ways work well, and the deferred list "looks good". In task 27, RJC asked two things:
+whether the pause menu should fade while the friend speaks, like the rest of the game, and
+what Claude thinks of a spark that travels from the answer to the shield (blue) or the
+wand (yellow), with the shield growing only when it arrives. RJC's words are quoted in the
+stage document's record, with Claude's view on both. Nothing else had changed since
+Prompt 5 (checked by the files' times and `git diff`).
+
+### The pause menu waits for the friend
+
+- `wizardcastle/scenes/pause.py`: the menu's buttons have `waits_for=self.friend_speaking`,
+  so "Keep going" and "Stop here" are faded, and Enter and clicks do nothing, until the
+  friend has asked "The game is paused. Keep going, or stop here?". Escape there means
+  "Keep going", so it waits too. The speaker button never waits.
+- Opening the menu never waits: the pause button and Escape on every screen still work at
+  any moment, and pausing still stops the friend at once.
+- Measured: Joelle takes 3.2 seconds to ask. With no sound, the caption shows for 5.1
+  seconds first (1.5, and 0.4 for each of 9 words), which is added to item 1 of
+  `deferred_work.md`.
+
+### A spark from each right answer
+
+- **`wizardcastle/ui/flight.py` (new):** `Flight`, plain logic with no drawing. A spark
+  flies from a start to an end in 0.9 seconds, on a curve that rises above the straight
+  line by a fifth of the distance, eased so it starts and lands softly. It fades in over
+  the first 15%. A spark for the shield fades out over the last 25%. `settling()` says
+  how far it has settled into its place over the last 30%. `land()` arrives at once.
+- **`wizardcastle/scenes/round.py`:**
+  - `charged` counts the questions whose spark has arrived. The shield and the wand are
+    drawn from it, not from `finished`, so they change only when the spark arrives.
+  - `_send_spark()`, after every right answer: the spark starts at the answer's box
+    (`_answer_box`, which the drawing now uses too, so they always agree). A wand spark
+    ends on the next empty spark (`scenery.wand_sparks`). A shield spark ends on the
+    shield's edge, halfway up the side facing the pad (`scenery.shield_landing`, 45
+    degrees). With reduce motion on, nothing flies, and `charged` moves on at once.
+  - `_fly()`: moves the spark on. When it lands, the wand's spark is full at once (the
+    flying spark has become it), and the shield starts to grow, gently, as before. If
+    reduce motion is turned on mid-flight, it lands at once.
+  - The next question waits until the spark has arrived and the shield or wand has caught
+    up. With Joelle's real clips this never adds time: the spark and the shield's growth
+    take about 2 seconds, and the cheer is longer.
+  - `_draw_flight()`: drawn over everything, 80 units across (`flying_spark`, against the
+    wand's 54), with a see-through glow behind it: `highlight` gold for the wand, and a
+    new theme colour, `shield` (the shield step's blue, #8FC4DF), for the shield. A wand
+    spark shrinks to the wand's size as it settles, and its glow fades. The glow is one
+    size, so the shape cache isn't refilled every frame. Only the settling spark is
+    scaled each frame.
+- **The first version was too hard to see.** At the wand's size, with no glow, the gold
+  spark nearly vanished against the faded gold keys, and the pale blue one was faint on
+  cream. The larger size and the glow fixed both. Every colour-vision simulation and
+  greyscale shows the spark clearly, thanks to its navy outline.
+- **`wizardcastle/ui/scenery.py`:** `wand_sparks()` (the size and place of each wand
+  spark, shared by the drawing and the flight), `shield_landing()`, `SHIELD_SPARK`, and
+  `LANDING_ANGLE`.
+- **The blue spark:** `assets/images/effects/spark_shield.svg` and `.png`, RJC's
+  `spark.svg` with its two golds changed to the shield step's blues (#C2E6F6 and #8FC4DF).
+  A `diff` with the colours masked shows the drawings are otherwise identical. The PNG was
+  made with `tools/svg_to_png.py`. A brief,
+  `assets/art_prompts/effects/spark_shield.txt`, and a line in the briefs' README let RJC
+  redraw it if wanted.
+
+### Tests
+
+- `tests/test_flight.py` (new, 7 tests): start and end, the arc rising, starting and
+  landing softly, time counted in seconds and not frames, fading in and fading only into
+  the shield, landing at once, and the easing.
+- `tests/test_round_screen.py`:
+  - a blue spark flies from the answer's box to the shield's edge, and the shield doesn't
+    grow until it arrives;
+  - a gold spark flies to the next empty wand spark, which is full when it lands, and the
+    next one goes to the second spark;
+  - no spark flies with reduce motion on, and turning it on mid-flight lands the spark;
+  - the next question waits for a spark still flying;
+  - at every font and text size, the shield landing is in the castle's corner and clear
+    of the keys, and every wand spark is in the wand's row;
+  - the drawing test now draws a spark in flight, at both screen sizes.
+- `tests/test_scenes_and_pause.py`: a new test that the pause menu waits for the friend.
+  Clicks, Enter, and Escape all do nothing until the friend has asked; opening never
+  waits; the speaker button always works.
+- Tests that closed the pause menu straight away now wait for the friend, and two of them
+  now also check that pressing too early does nothing (`test_speech_narrator.py`).
+- **Mutation checks:** each rule was removed in turn from a copy, and a test failed every
+  time: the menu's `waits_for` and the Escape check (1 failure each), the next question
+  waiting for the spark (1), and the shield and wand waiting for the spark (2). The files
+  were restored and compared with their backups.
+
+### Tools
+
+- New screen-check moments: `shield_spark` and `wand_spark` (caught halfway) and
+  `pause_menu_ready` (the choices bright). `wand_cheer` and `shield_done` now wait for the
+  spark to land, so they still show the full spark and the full shield. `goodbye` now
+  chooses "Stop here" after the friend has asked, as a child would have to.
+
+### Checks
+
+- **Tests:** `conda run -n py313 python -m pytest -q` gives 928 passed, 1 warning (lines
+  not used yet), on three runs. That is 21 more than Prompt 5.
+- **Style:** `ruff format --check` ("89 files already formatted") and `ruff check` ("All
+  checks passed!"). Comments and docstrings keep to 72 characters.
+- **Screen-check:** all 37 moments redrawn and looked at. The spark is easy to follow
+  over the pad at every text size and in both fonts, and in every colour simulation. The
+  pause menu is faded while the friend asks, and bright after.
+- **Frame time,** drawn off-screen at this Mac's full resolution (the hidden window
+  opened at only 1024 by 768 in this session, so it couldn't be compared with Prompt 4):
+  a wand question 4.7 ms a frame, the gold spark flying 5.4 ms, and the blue spark with
+  the shield growing 6.7 ms. All are well inside 16.7 ms.
+- **The time between questions,** with Joelle's real clips and the same random seeds:
+  8.3 seconds in the wand round and 9.9 in the shield round, the same with the spark and
+  with reduce motion on (no spark). So the spark adds no waiting. (Prompt 4 measured 9.8
+  for the shield, before Prompt 5's new ways of saying things.)
+- **Accessibility review** (`accessibility-review`), of the spark and the pause menu:
+  - The spark passes. It shows cause and effect and one answer giving one spark. It moves
+    only after the answer, never while the child thinks, and is the only thing moving. It
+    is short, eased, and never flashes, and arrives with the chime, so the feedback is
+    seen and heard. Its colour isn't the only meaning, because the gold and blue sparks
+    go to different places. Reduce motion loses nothing.
+  - The pause menu passes. Pausing is still instant. The child hears both choices before
+    choosing, and can't close the game by accident. The wait is short, and the fade shows
+    why.
+  - Nice-to-have, deferred: with no sound, the pause menu waits 5.1 seconds for reading
+    (item 1). Watch with children whether the spark pulls the eye from the fact, and
+    whether it still feels like a reward later on (item 12, next to item 7).
+  - Verdict: ready for a child to use.
+
+### Files changed in Prompt 6
+
+- **New:** `wizardcastle/ui/flight.py`, `tests/test_flight.py`,
+  `assets/images/effects/spark_shield.svg` and `.png`, and
+  `assets/art_prompts/effects/spark_shield.txt`.
+- **Code:** `wizardcastle/scenes/round.py`, `pause.py`, and `base.py` (its docstring),
+  `wizardcastle/ui/scenery.py`, and `wizardcastle/theme.py` (`shield` and
+  `flying_spark`).
+- **Tests:** `tests/test_round_screen.py`, `test_scenes_and_pause.py`, and
+  `test_speech_narrator.py`. **Tools:** `tools/play_moments.py` and `screen_check.py`.
+- **Documents:**
+  - `gameplay.md` (seventeenth draft), `PLAN.md`, and `deferred_work.md` (item 1, and the
+    new item 12);
+  - the stage document (status, and the record of Prompt 6);
+  - the fourth part of the playtest list (tasks 28 to 31), and `hint` added to its list
+    of steps;
+  - `assets/README.md` and `assets/art_prompts/README.txt`;
+  - the `question-screen`, `input-navigation`, and `motion-design` skills.
+
+### Left open
+
+- RJC's fourth playtest (tasks 28 to 31), and RJC's later read through the script.
+- No queries are open. Everything put off until later is in `deferred_work.md`.
+- Nothing from Prompts 5 and 6 is committed. `assets/art_prompts/` is still not in git.
