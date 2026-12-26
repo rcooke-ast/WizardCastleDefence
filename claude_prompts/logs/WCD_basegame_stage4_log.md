@@ -1162,3 +1162,81 @@ Prompt 5 (checked by the files' times and `git diff`).
 - RJC's fourth playtest (tasks 28 to 31), and RJC's later read through the script.
 - No queries are open. Everything put off until later is in `deferred_work.md`.
 - Nothing from Prompts 5 and 6 is committed. `assets/art_prompts/` is still not in git.
+
+## 26 December 2026: Prompt 7
+
+RJC committed Prompts 5 and 6 ("working on stage 4", 51c9d45) and played the fourth
+playtest, tasks 28 to 31. All four work as hoped: "This works perfectly", "This is
+fantastic!". RJC's words are quoted in the stage document's record. The only other change
+since Prompt 6 is the new prompt. `config/script.toml`, `gameplay.md`, `PLAN.md`, and
+`deferred_work.md` were unchanged, and there were no new `RJC:` lines elsewhere.
+
+### RJC's worry about the spark and the fact (task 29)
+
+RJC: "I am slightly worried that the spark might detract from the fact while the friend is
+speaking, but I think it is fine to leave it in for now. [...] we need to playtest it with
+children that are easily distracted to see if this affects their learning."
+
+- Nothing in the game changed: RJC asked to leave it in for now.
+- **Measured** with Joelle's real clips, over 54 right answers (6 seeds, each with its own
+  save folder): the time from the tick until the spark lands, until the shield or wand has
+  caught up, and until the friend starts saying the fact.
+  - Wand: the spark lands at 0.90 seconds, and the wand's spark is full then. The fact
+    starts at 2.25 seconds on average (1.95 to 2.73), 1.05 to 1.83 seconds later.
+  - Shield: the spark lands at 0.90 seconds, and the shield has finished growing at 1.50.
+    The fact starts at 2.26 seconds on average (1.98 to 2.77), 0.48 to 1.27 seconds
+    later.
+  - So nothing moves while the fact is said. What remains is where the child's eyes are
+    when it is said, which only children can show.
+- `deferred_work.md`, item 12: RJC's words, the measurement, what to watch for, and three
+  ideas if it does distract. `PLAN.md`, Stage 7: watch it with children who are easily
+  distracted. `gameplay.md` (eighteenth draft): the decisions table says the spark is kept
+  after RJC's playtest, to try in Stage 7.
+
+### A correction to Prompt 6's timing
+
+The script that timed the gap between questions in Prompts 4 to 6 started six games that
+shared one save folder. After the first game finished the round, the others started at its
+end, so the averages came from one round (9 answers), not six. Run again with a save
+folder for each game (54 answers):
+- wand round: 8.0 seconds on average (7.1 to 8.6), against the 8.3 reported;
+- shield round: 9.9 seconds (9.0 to 11.3), as reported;
+- the same with the spark as with reduce motion on (no spark), so Prompt 6's conclusion
+  stands: the spark adds no waiting.
+
+`deferred_work.md`, item 2, now gives these numbers.
+
+### Checks
+
+- **Tests:** `conda run -n py313 python -m pytest -q` gives 928 passed, 1 warning, on the
+  committed code (no code changed in this prompt).
+- **Style:** `ruff format --check` ("89 files already formatted") and `ruff check` ("All
+  checks passed!").
+- No screen changed, so no screen-check was needed.
+
+### Finishing Stage 4
+
+Everything the `stage-workflow` skill asks for at the end of a stage is done:
+- all tests passing (928, above);
+- accessibility reviews of everything a child sees or hears (Prompts 1, 4, and 6);
+- screen-check pictures of all 37 moments, looked at (Prompt 6);
+- the log complete, and the playtest list played four times by RJC (31 tasks), with
+  nothing left to change;
+- every finding either built or in `deferred_work.md` with a stage to look at it again.
+
+Stage 4 is ready to finish when RJC is.
+
+### Files changed in Prompt 7
+
+- `deferred_work.md` (items 2 and 12), `PLAN.md` (Stage 4 and Stage 7), `gameplay.md`
+  (eighteenth draft: the status and one row of the decisions table).
+- The stage document (status, and the record of Prompt 7), and a closing note on the
+  playtest list.
+
+### Left open
+
+- No queries are open, and there is nothing new to try.
+- `assets/images/effects/spark_shield.svg` and `.png` (the blue spark) were left out of
+  commit 51c9d45, and RJC has since staged them for the next commit. Without them, a fresh
+  copy of the game would show a stand-in picture for the blue spark.
+  `assets/art_prompts/` is still not in git.

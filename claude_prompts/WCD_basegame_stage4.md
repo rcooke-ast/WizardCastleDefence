@@ -1,12 +1,13 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 4
 
 **Status:** all nine tasks done, 24 December 2026 (Prompt 1), with RJC's answers and
-playtest findings built in (Prompts 2 to 6). RJC played the 14 things to try (Prompt 4),
-then the changes (Prompts 5 and 6): "The playability of this version is much better". No
-queries are open. RJC's Prompt 6 requests are built: the pause menu waits for the friend,
-and a spark flies from each right answer to the wand or the shield. A short fourth part of
-the playtest list, from task 28, is in `claude_prompts/WCD_basegame_stage4_playtest.md`.
-Work put off until later is in `deferred_work.md`. The log is
+playtest findings built in (Prompts 2 to 7). RJC played the 14 things to try (Prompt 4),
+then the changes three times (Prompts 5 to 7). The fourth playtest (Prompt 7) found
+nothing to change: "This works perfectly", and "This is fantastic!". No queries are open,
+and there is nothing new to try, so **Stage 4 is ready to finish** whenever RJC is. Work
+put off until later, including trying the spark with children who are easily distracted,
+is in `deferred_work.md`. The playtest list is
+`claude_prompts/WCD_basegame_stage4_playtest.md`, and the log is
 `claude_prompts/logs/WCD_basegame_stage4_log.md`.
 
 **Stage 4 — Charging the shield and the wands (first playable).** The question screens,
@@ -203,7 +204,47 @@ Prompt 1, Queries 3 and 4 in Prompt 2, and Query 5 in Prompt 5 (see the record b
 
 RJC's words, kept as written.
 
-#### Prompt 6
+#### Prompt 7
+
+RJC's fourth playtest, on the `RJC:` lines of tasks 28 to 31 of the playtest list, where
+they are kept as written:
+
+- Task 28, the pause menu waits too: "This works perfectly. The pause menu opens
+  immediately, and the player cannot interact with the game until the friend has finished
+  speaking. The speaker button still works while the friend is speaking, which is good.
+  Overall, this is a great improvement to the game."
+- Task 29, a gold spark to the wand: "This works really well. I am slightly worried that
+  the spark might detract from the fact while the friend is speaking, but I think it is
+  fine to leave it in for now. The spark is easy to follow and adds a nice visual element
+  to the game. Overall, this is a great addition to the game, but we need to playtest it
+  with children that are easily distracted to see if this affects their learning."
+- Task 30, a blue spark to the shield: "This is fantastic! The blue spark flying to the
+  edge of the shield is a great visual representation of the player's progress in
+  charging the shield. It reinforces the learning experience and adds an engaging element
+  to the game. The timing of the spark and the shield growing is perfect, and it doesn't
+  detract from the fact while the friend is speaking. Overall, this is a great addition to
+  the game."
+- Task 31, reduce motion: "This works as expected, for both the shield round and the wand
+  round. The wand's spark fills at once, and the shield grows immediately after the spell
+  is finished. This is a good option for players who prefer less motion in the game."
+
+What was done:
+
+- Nothing in the game needed to change. The spark stays as it is, as RJC asked.
+- **RJC's worry about the fact (task 29), measured:** with Joelle's voice, over 54 right
+  answers, the friend starts saying the fact about 2.3 seconds after the tick. By then the
+  spark has always landed and the shield has always finished growing: the wand's spark
+  1.1 to 1.8 seconds before the fact, and the shield 0.5 to 1.3 seconds before. So
+  nothing moves while the fact is said. What could still distract is where the eyes are:
+  the spark leads them to the right, while the fact is written on the left. That is the
+  thing to watch with children who are easily distracted.
+- `deferred_work.md`, item 12, now has RJC's words, the measurement, what to watch for in
+  Stage 7, and three ideas if it does distract, smallest first: start the spark once the
+  fact has been said, make it quicker and smaller, or let a setting turn it off on its own.
+  Stage 7 in `PLAN.md` says to watch it with children who are easily distracted.
+- Stage 4 is ready to finish: every task is done, every playtest finding is built or
+  deferred with a stage to look at it again, and the end-of-stage checks are done (see the
+  log).
 
 RJC's third playtest, on the `RJC:` lines of tasks 25 to 27 of the playtest list, where
 they are kept as written:
@@ -481,3 +522,5 @@ prompt itself is under "Prompts" below. What each asked for, and what was done:
 4. I have responded to the feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well. If you have any further queries/questions about the feedback, please ask them in the Queries section of this document and I will respond.
 5. I have responded to your Query 5, and I have also responded to the playtest feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well overall so far. If you have any further queries/questions about the feedback, please ask them in the Queries section of this document and I will respond.
 6. I have provided some additional feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well overall so far. If you have any further queries/questions about the feedback, or would like me to try out the game again, please ask queries in the Queries section of this document and I will respond or request additional feedback in the playtest document and I will fill it in.
+7. I have provided some additional feedback in the file `claude_prompts/WCD_basegame_stage4_playtest.md`. Please read my responses and implement any changes to the game based on this feedback. I have also playtested the game, and it worked well overall so far. If you have any further queries/questions about the feedback, or would like me to try out the game again, please ask queries in the Queries section of this document and I will respond or you can request additional feedback in the playtest document and I will fill it in.
+8. All files committed. Please note, I do not plan adding the `assets/art_prompts/` folder to the git repo, as it is only for prompts and not for the game itself. We can now close this stage. Please prepare the stage 5 document, and include any queries that you would like clarified.

@@ -4,8 +4,8 @@ This is the single source of truth for how the game plays. Other documents, incl
 `PLAN.md` and the stage documents, point here instead of repeating it. When a gameplay
 decision changes, it changes here.
 
-**Status:** seventeenth draft, 25 December 2026, updated with RJC's answers to the Stage
-4 queries, Prompts 2 to 6, and RJC's three playtests
+**Status:** eighteenth draft, 26 December 2026, updated with RJC's answers to the Stage
+4 queries, Prompts 2 to 7, and RJC's four playtests
 (`claude_prompts/WCD_basegame_stage4.md` and
 `claude_prompts/WCD_basegame_stage4_playtest.md`), and the rounds as built. Work put off
 until later is listed in `deferred_work.md`.
@@ -897,7 +897,7 @@ Claude's suggestions, and RJC's own ideas marked (RJC).
 | The shield, even at its smallest, over the castle and every wizard (RJC, Stage 4) | Agreed in Stage 4, Prompt 3 |
 | No answering or choosing while the friend speaks (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. The speaker and pause buttons always work |
 | The pause menu's choices waiting for the friend too (RJC, Stage 4) | Agreed in Stage 4, Prompt 6 |
-| A spark flying from the answer to the shield or the wand (RJC, Stage 4) | Agreed in Stage 4, Prompt 6, to check with children |
+| A spark flying from the answer to the shield or the wand (RJC, Stage 4) | Agreed in Stage 4, Prompt 6, and kept after RJC's playtest (Prompt 7). To try with children who are easily distracted (Stage 7) |
 | A pause between messages, and counting no faster than a number a second (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |
 | Several ways of saying praise, never the same twice in a row (RJC, Stage 4) | Agreed in Stage 4, Prompt 4. Instructions keep one way |
 | The turn-around hint with Help's first step, not with the question (RJC, Stage 4) | Agreed in Stage 4, Prompt 4 |

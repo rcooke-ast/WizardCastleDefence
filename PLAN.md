@@ -140,7 +140,8 @@ to start, with a setting). Recorded human voices could replace the voice later.
 **Built** (24 December 2026), with RJC's Prompt 2 and 3 answers and playtest findings.
 RJC played the 14 things to try and asked for changes (Prompt 4, 25 December 2026), and
 then tried the changes (Prompt 5): "The playability of this version is much better". All
-five queries are answered, and RJC's Prompt 5 and 6 requests are built. See
+five queries are answered, and RJC's Prompt 5 and 6 requests are built. RJC's fourth
+playtest (Prompt 7) found nothing to change, so Stage 4 is ready to finish. See
 `claude_prompts/WCD_basegame_stage4.md` and its log.
 
 The question screens, which are the heart of the learning.
@@ -189,8 +190,10 @@ played the list of 14 things to try in Prompt 4 ("the game feels good to play"),
 changes asked for are built. RJC tried the changes in Prompt 5 ("much better"),
 answered Query 5, and asked for more ways of saying things and a list of deferred work,
 now done. RJC tried those in Prompt 6 ("this works well") and asked for the pause menu to
-wait and for a spark to fly to the shield and the wand, now built. RJC will read through
-the whole script later, once the game is further on.
+wait and for a spark to fly to the shield and the wand, now built. RJC tried those in
+Prompt 7 ("This works perfectly", "This is fantastic!"), with one worry to check with
+children: whether the spark draws attention from the fact. RJC will read through the
+whole script later, once the game is further on.
 
 ## Stage 5 — Battle engine
 
@@ -250,7 +253,8 @@ the final art.
   between questions feel too slow or too fast (RJC will ask), whether children are
   puzzled when a key does nothing while the friend speaks, whether they count the
   wand's sparks as part of the answer, and whether the spark that flies from a right
-  answer is easy to follow and still feels like a reward.
+  answer is easy to follow, still feels like a reward, and leaves the eyes free for the
+  fact, above all for children who are easily distracted (RJC, Stage 4, Prompt 7).
 
 **Skills:** `playtest-session`, `playtest-simulation`.
 

@@ -387,7 +387,7 @@ here" faded while the friend asks "The game is paused. Keep going, or stop here?
 3 seconds), with nothing happening when you press them, and the speaker button still
 working. Then both brighten and work, and so does Escape.
 
-RJC:
+RJC: This works perfectly. The pause menu opens immediately, and the player cannot interact with the game until the friend has finished speaking. The speaker button still works while the friend is speaking, which is good. Overall, this is a great improvement to the game.
 
 ### 29. A gold spark to the wand
 
@@ -401,7 +401,7 @@ which fills only when the spark arrives, by becoming it. It takes under a second
 the friend's cheer, so the next question shouldn't come any later than before. Is it easy
 to follow? Does it pull your eye away from the fact while the friend says it?
 
-RJC:
+RJC: This works really well. I am slightly worried that the spark might detract from the fact while the friend is speaking, but I think it is fine to leave it in for now. The spark is easy to follow and adds a nice visual element to the game. Overall, this is a great addition to the game, but we need to playtest it with children that are easily distracted to see if this affects their learning.
 
 ### 30. A blue spark to the shield
 
@@ -413,7 +413,7 @@ Look and listen for: after each "remember it" answer, a blue spark flying to the
 the shield, fading into it, and only then the shield growing. Copying an answer doesn't
 send a spark, because the shield grows once for each finished spell.
 
-RJC:
+RJC: This is fantastic! The blue spark flying to the edge of the shield is a great visual representation of the player's progress in charging the shield. It reinforces the learning experience and adds an engaging element to the game. The timing of the spark and the shield growing is perfect, and it doesn't detract from the fact while the friend is speaking. Overall, this is a great addition to the game.
 
 ### 31. Reduce motion
 
@@ -423,4 +423,10 @@ Do: answer two questions right.
 
 Look and listen for: no spark flying, and the wand's spark full at once, as before.
 
-RJC:
+RJC: This works as expected, for both the shield round and the wand round. The wand's spark fills at once, and the shield grows immediately after the spell is finished. This is a good option for players who prefer less motion in the game.
+
+## After the fourth playtest (Prompt 7)
+
+Nothing new to try: the fourth playtest found nothing to change. Your worry about the spark
+and the fact (task 29) is saved for the try-out with children in Stage 7, in
+`deferred_work.md` (item 12), with a measurement and some ideas.

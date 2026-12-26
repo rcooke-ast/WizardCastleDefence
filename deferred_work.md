@@ -49,8 +49,9 @@ Ideas, smallest first:
 Stage 7, the first try-out with children.
 
 From pressing the tick to the next question being ready takes about 8 seconds in the wand
-round and 10 in the shield round. That is the cheer, the fact again, the "next" line, a
-second's pause, and the next question. RJC: "This seems about right to me. I'll playtest
+round and 10 in the shield round (8.0 seconds, from 7.1 to 8.6, and 9.9, from 9.0 to
+11.3, measured over 54 answers with Joelle's voice in Prompt 7). That is the cheer, the
+fact again, the "next" line, a second's pause, and the next question. RJC: "This seems about right to me. I'll playtest
 with children as well to see if they feel it is a bit slow or too fast for them." The
 pauses are `[speaking]` in `config/tuning.toml`, and shorter "next" lines in
 `config/script.toml` would help too.
@@ -138,13 +139,33 @@ picture would win back time before the battle adds more.
 
 ### 12. The spark from a right answer, with children
 
-**From:** RJC's third playtest, task 27 (Stage 4, Prompt 6). **When:** Stage 7, the first
-try-out with children, and the art in Stage 11.
+**From:** RJC's third playtest, task 27 (Stage 4, Prompt 6), and fourth playtest, task 29
+(Prompt 7). **When:** Stage 7, the first try-out with children, and the art in Stage 11.
 
 After a right answer, a spark flies from the answer's box to the wand or the shield (0.9
-seconds, in a gentle arc, with a soft glow). Things to watch with children: whether it is
-easy to follow, whether it pulls the eye away from the fact while the friend says it, and
-whether it still feels like a reward after a hundred questions. It touches item 7: one
+seconds, in a gentle arc, with a soft glow). RJC: "I am slightly worried that the spark
+might detract from the fact while the friend is speaking, but I think it is fine to leave
+it in for now. [...] we need to playtest it with children that are easily distracted to
+see if this affects their learning."
+
+Measured with Joelle's voice (54 right answers, Prompt 7): the friend starts saying the
+fact about 2.3 seconds after the tick (2.0 to 2.8). By then the spark has always landed,
+and the shield has always finished growing: the wand's spark 1.1 to 1.8 seconds before
+the fact, and the shield 0.5 to 1.3 seconds before. So nothing moves while the fact is
+said. What remains is where the child's eyes are: the spark leads them to the wand or the
+shield, on the right, while the fact is written on the left.
+
+Things to watch with children, above all those who are easily distracted: whether their
+eyes come back to the fact while the friend says it, whether they can say the fact
+afterwards, whether the spark is easy to follow, and whether it still feels like a reward
+after a hundred questions.
+
+Ideas, if it does distract, smallest first:
+- Start the spark when the friend has said the fact, as the "next" line begins, so the
+  eyes stay on the fact while it is said. The reward then comes about 2 seconds later.
+- A quicker, smaller spark, or no glow.
+- A setting to turn the spark off on its own, as reduce motion already does with
+  everything else that moves. It touches item 7: one
 spark leaving the answer may make it clearer that the wand's sparks count answers, not
 the fact's quantity, or it may not, so watch for both together. Its numbers are at the top
 of `wizardcastle/ui/flight.py` and `wizardcastle/scenes/round.py`. The blue spark is
