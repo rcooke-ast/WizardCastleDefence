@@ -1,14 +1,12 @@
 # Prompt file for Wizard Castle Defence software generation -- STAGE 4
 
-**Status:** all nine tasks done, 24 December 2026 (Prompt 1), with RJC's answers and
-playtest findings built in (Prompts 2 to 7). RJC played the 14 things to try (Prompt 4),
-then the changes three times (Prompts 5 to 7). The fourth playtest (Prompt 7) found
-nothing to change: "This works perfectly", and "This is fantastic!". No queries are open,
-and there is nothing new to try, so **Stage 4 is ready to finish** whenever RJC is. Work
-put off until later, including trying the spark with children who are easily distracted,
-is in `deferred_work.md`. The playtest list is
+**Status:** complete, 26 December 2026 (Prompt 8). All nine tasks were done on 24
+December (Prompt 1), with RJC's answers and four playtests built in (Prompts 2 to 7). The
+last playtest found nothing to change: "This works perfectly", and "This is fantastic!".
+Work put off until later is in `deferred_work.md`. The playtest list is
 `claude_prompts/WCD_basegame_stage4_playtest.md`, and the log is
-`claude_prompts/logs/WCD_basegame_stage4_log.md`.
+`claude_prompts/logs/WCD_basegame_stage4_log.md`. The next stage's document is
+`claude_prompts/WCD_basegame_stage5.md`.
 
 **Stage 4 — Charging the shield and the wands (first playable).** The question screens,
 which are the heart of the learning. A child will see them hundreds of times, so they
@@ -203,6 +201,20 @@ Prompt 1, Queries 3 and 4 in Prompt 2, and Query 5 in Prompt 5 (see the record b
 ### Record of RJC's answers
 
 RJC's words, kept as written.
+
+#### Prompt 8
+
+RJC: "All files committed. Please note, I do not plan adding the `assets/art_prompts/`
+folder to the git repo, as it is only for prompts and not for the game itself. We can now
+close this stage. Please prepare the stage 5 document, and include any queries that you
+would like clarified."
+
+What was done:
+- Stage 4 is closed, here, in `PLAN.md`, and in the log.
+- `assets/art_prompts/` stays out of git, as RJC chose. It is no longer mentioned as
+  something left to commit. `PLAN.md`, `gameplay.md`, `assets/README.md`, and the
+  `art-assets` skill now say it is kept on this Mac only.
+- `claude_prompts/WCD_basegame_stage5.md` is written, with four queries for RJC.
 
 #### Prompt 7
 

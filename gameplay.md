@@ -388,7 +388,8 @@ improved with practice played 62 battles in all (RJC, Stage 2, Query 5).
   simple temporary pictures for anything still missing, so the game always works.
 - **Picture briefs.** `assets/art_prompts/` has a plain-text brief for every picture the
   game needs, for RJC to paste into an image tool such as Claude online, with a
-  `README.txt` on the order and how to use them. There are briefs for the 24 baddie
+  `README.txt` on the order and how to use them. It is kept on this Mac only, not in git
+  (RJC, Stage 4, Prompt 8). There are briefs for the 24 baddie
   pictures, the 29 wizard parts, the ten friends, the scenery, the effects (sparks,
   bubbles, the shield, and each wizard's spell symbol), and the button pictures, and RJC
   has made them all. RJC drew Mo's spell symbol (`spell_01`) a second time in Prompt 6,

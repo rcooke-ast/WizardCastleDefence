@@ -16,7 +16,7 @@ pictures from the briefs in `art_prompts/` (see `art_prompts/README.txt`).
 | `fonts/` | Andika (the default) and OpenDyslexic, with their licences |
 | `audio/sfx/` | Sound effects (from Stage 11) |
 | `audio/voice/` | Voice clips the game makes itself (Stage 3), not kept in git |
-| `art_prompts/` | The picture briefs, and Claude's check pictures |
+| `art_prompts/` | The picture briefs, and Claude's check pictures, on this Mac only: RJC keeps them out of git (Stage 4, Prompt 8) |
 
 The twelve wizards have no folder: the game builds them from the wizard
 parts (Stage 8). Until then, each has a simple temporary picture.

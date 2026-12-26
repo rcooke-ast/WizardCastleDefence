@@ -19,10 +19,12 @@ branch at the start of each stage. Each stage will get its own document, based o
   touching the code.
 - **Picture briefs:** `assets/art_prompts/` has a plain-text brief for every picture the
   game needs, for RJC to give to an image tool such as Claude online, with a `README.txt`
-  on the order. The briefs for the wizard parts, the friends, the scenery, the effects,
-  and the buttons were written in Prompt 4, and Prompt 5 added the half-moon glasses, six
-  more friends, and the mirror button. By Prompt 6, RJC had made every picture in the
-  briefs, including a second try at Mo's spell symbol.
+  on the order. It is kept on this Mac only, not in git, because it is for making the
+  pictures and not part of the game (RJC, Stage 4, Prompt 8). The briefs for the wizard
+  parts, the friends, the scenery, the effects, and the buttons were written in Prompt 4,
+  and Prompt 5 added the half-moon glasses, six more friends, and the mirror button. By
+  Prompt 6, RJC had made every picture in the briefs, including a second try at Mo's spell
+  symbol.
 
 **Before Stage 1:** the eight new skills listed in the Skills section of
 `claude_prompts/setup.md` were created in Prompt 9, because every stage document names
@@ -137,12 +139,9 @@ to start, with a setting). Recorded human voices could replace the voice later.
 
 ## Stage 4 — Charging the shield and the wands (first playable)
 
-**Built** (24 December 2026), with RJC's Prompt 2 and 3 answers and playtest findings.
-RJC played the 14 things to try and asked for changes (Prompt 4, 25 December 2026), and
-then tried the changes (Prompt 5): "The playability of this version is much better". All
-five queries are answered, and RJC's Prompt 5 and 6 requests are built. RJC's fourth
-playtest (Prompt 7) found nothing to change, so Stage 4 is ready to finish. See
-`claude_prompts/WCD_basegame_stage4.md` and its log.
+**Done** (26 December 2026): see `claude_prompts/WCD_basegame_stage4.md` and its log.
+Built on 24 December, then changed after RJC's answers and four playtests (Prompts 2 to
+7). The last playtest found nothing to change.
 
 The question screens, which are the heart of the learning.
 
@@ -197,6 +196,11 @@ whole script later, once the game is further on.
 
 ## Stage 5 — Battle engine
 
+**Stage document written** (26 December 2026): `claude_prompts/WCD_basegame_stage5.md`,
+with four queries for RJC: whether a low shield ends a battle or pauses it, the targets
+for how battles feel, watching battles before Stage 6, and whether every baddie follows
+the same rules.
+
 The battle rules, with no graphics, so the "never lose" promise can be tested.
 
 - The field, path, spots, baddies, and waves.
@@ -233,6 +237,8 @@ The full loop of charge, place, and battle, for one level.
 - The end-of-level celebration: the wizards dance and the castle lights up with gentle
   fireworks, with no bright flashes or loud bangs.
 - Going back to charging when the shield is low, and stopping after each battle.
+- Drawing the still background once and keeping it, so the battle stays at 60 frames a
+  second at full resolution (`deferred_work.md`, item 11).
 
 **Skills:** `castle-defence-design`, `input-navigation`, `motion-design`, `audio-cues`,
 `accessibility-review`, `playtest-simulation`, `screen-check`.

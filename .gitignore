@@ -16,3 +16,7 @@ assets/audio/voice/
 
 # The editor's settings.
 .idea/
+
+# The picture briefs and Claude's check pictures, kept on this Mac only: they
+# are for making the pictures, not part of the game (RJC, Stage 4, Prompt 8).
+assets/art_prompts/

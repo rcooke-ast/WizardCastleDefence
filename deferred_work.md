@@ -131,7 +131,8 @@ month). The friends' sounds, such as the cat's meow, are made in code until then
 
 ### 11. Drawing the still background once
 
-**From:** Stage 4, Prompts 3 and 4 (frame rate). **When:** Stage 5, the battle engine.
+**From:** Stage 4, Prompts 3 and 4 (frame rate). **When:** Stage 6, the battle screen.
+(It was due in Stage 5, but that stage draws nothing, so it moved, Stage 4, Prompt 8.)
 
 Help's counting draws at 16.6 ms a frame at this Mac's full resolution, right at the 60
 frames a second limit. Drawing the field, the castle, and the shield once and keeping the

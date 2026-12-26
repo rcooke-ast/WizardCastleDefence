@@ -1240,3 +1240,60 @@ Stage 4 is ready to finish when RJC is.
   commit 51c9d45, and RJC has since staged them for the next commit. Without them, a fresh
   copy of the game would show a stand-in picture for the blue spark.
   `assets/art_prompts/` is still not in git.
+
+## 26 December 2026: Prompt 8
+
+RJC: "All files committed. Please note, I do not plan adding the `assets/art_prompts/`
+folder to the git repo, as it is only for prompts and not for the game itself. We can now
+close this stage. Please prepare the stage 5 document, and include any queries that you
+would like clarified."
+
+`git status` showed only `assets/art_prompts/` untracked, after RJC's commit "finishing
+stage 4" (1ef32d2). No code changed in this prompt, so the tests from Prompt 7 (928
+passed) still stand.
+
+### `assets/art_prompts/` stays out of git
+
+RJC keeps the picture briefs and Claude's check pictures on this Mac only. `PLAN.md`,
+`gameplay.md`, `assets/README.md`, and the `art-assets` skill now say so, and the Stage 5
+document says its layout picture is on this Mac only. Claude's memory notes it too, so it
+is no longer listed as something left to commit. At RJC's request, `.gitignore` now
+ignores `assets/art_prompts/`, so it no longer shows as untracked.
+
+### Stage 4 is complete
+
+All nine tasks are done, every query (1 to 5) is answered, and RJC played the playtest
+list four times (31 tasks), the last time finding nothing to change. Stage 4 is marked
+complete in its stage document and in `PLAN.md`. The end-of-stage checks are listed under
+Prompt 7, "Finishing Stage 4".
+
+Carried forward (each item in `deferred_work.md`, with its stage):
+- **To Stage 5:** the battle replaces the stand-in's "the wizards win straight away", and
+  the learning engine's note on what happens when the shield runs low.
+- **To Stage 6:** drawing the still background once (item 11, moved from Stage 5, which
+  draws nothing).
+- **To Stage 7:** the pace between questions, the spark and the fact, the wand's sparks,
+  and keys pressed while the friend speaks (items 2, 4, 7, and 12).
+- **To Stage 8:** the first-time pad instruction, the child's wizard at the gate, and
+  typed names (items 6, 8, and 9).
+- **To Stages 10 and 11:** playing with no sound, school check practice, the final audio
+  (items 1, 5, and 10), and, once the game is further on, RJC's read through the script
+  (item 3).
+
+### The Stage 5 document
+
+`claude_prompts/WCD_basegame_stage5.md` is written from the template, `PLAN.md`, and
+`gameplay.md`, with ten tasks and four queries for RJC:
+1. When the shield gets low, does the battle end, or pause? (`gameplay.md` says both.)
+   Recommended: it ends the battle, and the next battle carries on with the same wave.
+2. The targets for how battles feel, for the simulations. Recommended: about a minute,
+   two battles in three won outright, and about eight bumps from a full shield to a low
+   one.
+3. Watching the battles before Stage 6. Recommended: a plain viewer tool for RJC, and the
+   stand-in running the real battle unseen.
+4. Do all the baddies follow the same rules? Recommended: yes, three bubbles each and the
+   same pace, with only their pictures and ways of moving different.
+
+Nothing from this prompt is committed. A good point to commit is now, including the new
+`claude_prompts/WCD_basegame_stage5.md`. Then RJC creates the Stage 5 branch and answers
+the queries.

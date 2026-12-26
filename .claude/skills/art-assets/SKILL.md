@@ -25,7 +25,7 @@ Until final art exists, the game uses **procedural placeholders** drawn in code.
 - **Resolution:** author larger than displayed and let the asset pipeline scale
   down (it caches per size). RJC's pictures are SVG drawings, most with a PNG too:
   characters 1024×1024, icons and effects 512×512, and backgrounds 1920×1080 (see the
-  briefs in `assets/art_prompts/`).
+  briefs in `assets/art_prompts/`, which RJC keeps on this Mac only, out of git).
 - **Consistency:** a shared eye level, line weight, and lighting across a set so
   wizards, baddies, and animal friends read as one family. Baddies are silly, not
   scary, and differ from wizards by shape, not only colour.
